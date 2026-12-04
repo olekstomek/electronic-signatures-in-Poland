@@ -7,7 +7,7 @@ Najprościej rozróżnić je pytaniem: **czyj klucz podpisuje dokument i kto rę
 
 | | Podpis kwalifikowany (QES) | Podpis osobisty | Podpis zaufany |
 |---|---|---|---|
-| Gdzie jest klucz | w HSM u dostawcy (podpis zdalny) | w chipie e-dowodu | u państwa (pieczęć Ministerstwa Cyfryzacji) |
+| Gdzie jest klucz | w HSM u dostawcy (podpis zdalny – wariant z mObywatela) | w chipie e-dowodu | u państwa (pieczęć Ministerstwa Cyfryzacji) |
 | Na kogo jest certyfikat | na Ciebie (imię, nazwisko, PESEL) | na Ciebie (imię, nazwisko, PESEL) | na Ministerstwo Cyfryzacji; Twoje dane są w treści podpisu |
 | Podstawa prawna | eIDAS (UE) | prawo krajowe | prawo krajowe |
 | Moc prawna | równoważny podpisowi własnoręcznemu w całej UE | równoważny własnoręcznemu w kontaktach z administracją publiczną | w sprawach urzędowych; gov.pl wskazuje, że nie ma mocy prawnej w sprawach prywatnych |
@@ -28,7 +28,7 @@ a podpis zaufany jak potwierdzenie przelewu w PDF, które bank podpisuje swoją 
 ## Podpis osobisty
 
 - Wymaga e-dowodu z certyfikatem podpisu osobistego (trzeba o niego poprosić we wniosku o dowód i aktywować go przy odbiorze) oraz 6-cyfrowego kodu PIN2.
-- W aplikacji mObywatel usługa nazywa się „Podpisz dokument” i obsługuje pliki PDF do 10 MB. Wcześniej podpis osobisty był dostępny w programie e-dowód menedżer (komputer z czytnikiem) i w aplikacji eDO App od PWPW.
+- W aplikacji mObywatel usługa nazywa się „Podpisz dokument” i obsługuje pliki PDF do 10 MB. Podpis osobisty można też złożyć na komputerze z czytnikiem (oprogramowanie e-dowód od PWPW, m.in. „E-dowód podpis elektroniczny”) oraz w aplikacji eDO App od PWPW.
 - Klucz nie opuszcza chipu dowodu. W teście mObywatel i eDO App użyły tego samego klucza.
 - Używany wobec osób i firm prywatnych wymaga zgody drugiej strony na taką formę podpisu.
 
@@ -37,7 +37,7 @@ a podpis zaufany jak potwierdzenie przelewu w PDF, które bank podpisuje swoją 
 - Wymaga ważnego profilu zaufanego. Usługa na gov.pl jest bezpłatna.
 - Strona podpis.gov.pl przyjmuje pliki do 25 MB (do 5 plików, łącznie 25 MB) i obsługuje formaty PAdES, XAdES (otoczony i otaczający) oraz inne.
 - Według gov.pl podpis zaufany działa w sprawach urzędowych i w kontaktach z administracją, ale nie w sprawach prywatnych (np. umowy z firmą lub osobą prywatną).
-- Technicznie to **pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby: w teście dane podpisującego (imię, nazwisko, PESEL, identyfikator profilu) zostały zapisane tekstem w polu `/Reason` podpisu PAdES, a w XAdES – w podpisanym elemencie `PodpisZP`.
+- Technicznie to **pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby: w teście dane podpisującego (imię, nazwisko, PESEL, login ePUAP) zostały zapisane tekstem w polu `/Reason` podpisu PAdES, a w XAdES – w podpisanym elemencie `PodpisZP` (tam także numeryczny identyfikator profilu zaufanego).
 
 ## Źródła
 

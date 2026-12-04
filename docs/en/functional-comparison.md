@@ -11,7 +11,7 @@ Findings from the test (30 Nov 2026), complemented with observations from the ar
 | | Cencert | SIGILLUM | SimplySign | mSzafir | doPodpisu |
 |---|---|---|---|---|---|
 | Visible stamp on the document | image | image | text only | image | image |
-| Stamp position selectable | ✓ | ✓ | 4 corners only | ✓ | ✓ |
+| Stamp position selectable | ✓ | ✓ | 4 corners only (also per [IZ]) | ✓ | ✓ |
 | Extra confirmation in the mObywatel app | – | – | ✓ [IZ] | – | ✓ [IZ] |
 | Send the file by e-mail | link valid for 60 min [IZ] | – | – | – | attachment [IZ] |
 | Free extra | – | – | qualified validation report (WebNotarius) | – | – |
@@ -23,19 +23,19 @@ Notes:
 
 - **SimplySign's validation report** was confirmed in the test: the signed file came with a "qualified validation report of an electronically signed document" with a positive result, and the SHA-256 in the report matches the signed file.
 - **Cencert** did not add any stamp according to the October article. In the test of 30 Nov 2026 it already added an image stamp.
-- According to press reports, the order of providers on the mObywatel selection screen is random, so it is not a recommendation.
+- According to press reports, the order of providers on the mObywatel selection screen is random ([superbiz.se.pl](https://superbiz.se.pl/wiadomosci/mobywatelem-podpiszesz-dokumenty-w-calej-ue-ministerstwo-cyfryzacji-oglosilo-wazna-decyzje-aa-56do-27na-m32V.html), in Polish), so it is not a recommendation.
 
 ## Personal and trusted signature
 
 | | Personal signature – mObywatel | Personal signature – eDO App | Trusted signature – podpis.gov.pl |
 |---|---|---|---|
 | Stamp | icon + text | image | "Podpis zaufany" image |
-| Position selectable | ✗ (top-right corner, overlaps the document header) | ✓ | ✗ (top-right corner) |
+| Position selectable | ✗ (top-right corner, overlaps the document header) | ✓ | top-right corner in the test (overlaps the header); according to gov.pl the position can be changed in the document preview |
 | File limit | PDF up to 10 MB | – | up to 25 MB, up to 5 files |
 | Formats | PAdES | PAdES | PAdES, enveloped XAdES, enveloping XAdES and others |
 | Timestamp | ✗ | ✗ | ✗ |
 
-The trusted signature in the XAdES formats (enveloping and enveloped) produces an XML file with the PDF embedded inside, instead of a signed PDF. Opening the document requires a tool that extracts it (e.g. "Zobacz dokument" on podpis.gov.pl). Technical details: [technical-comparison.md](technical-comparison.md#10-trusted-signature-in-xades-format).
+The trusted signature in the XAdES formats (enveloping and enveloped) produces an XML file with the PDF embedded inside, instead of a signed PDF. To open the document it has to be extracted (on podpis.gov.pl: add the file and choose "Pobierz plik źródłowy" – download source file). Technical details: [technical-comparison.md](technical-comparison.md#10-trusted-signature-in-xades-format).
 
 ## Which QES provider to choose?
 

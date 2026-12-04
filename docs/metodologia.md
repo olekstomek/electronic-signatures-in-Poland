@@ -17,7 +17,7 @@
 
 | Poziom | Warunek | Analogia |
 |---|---|---|
-| B-B | podpis z atrybutem `signing-certificate-v2`, bez znacznika czasu | paragon bez daty |
+| B-B | `SubFilter` = `ETSI.CAdES.detached`, atrybut `signing-certificate-v2` (lub v1), brak atrybutu `signing-time` (czas w `/M`), bez znacznika czasu | paragon bez daty |
 | B-T | + znacznik czasu podpisu | paragon z pieczątką z datą |
 | B-LT | + dane walidacyjne (certyfikaty, OCSP/CRL) w słowniku DSS | paragon z kopią regulaminu sklepu z tego dnia |
 | B-LTA | + znacznik czasu dokumentu (DocTS) obejmujący DSS | całość zszyta i opieczętowana na lata |
@@ -38,7 +38,8 @@ Do pełnej walidacji można użyć demonstracyjnego walidatora Komisji Europejsk
 **Podpisane pliki nie są publikowane w tym repozytorium.** Każdy z nich zawiera dane osobowe podpisującego:
 
 - certyfikaty QES i podpisu osobistego mają w podmiocie imię, nazwisko i `serialNumber = PNOPL-<PESEL>`,
-- podpis zaufany zapisuje imię, nazwisko, PESEL i identyfikator profilu zaufanego tekstem w polu `/Reason` (PAdES) albo w elemencie `PodpisZP` (XAdES, wraz z loginem ePUAP),
+- podpis zaufany zapisuje imię, nazwisko, PESEL i login ePUAP tekstem w polu `/Reason` (PAdES) albo w elemencie `PodpisZP` (XAdES, dodatkowo z numerycznym identyfikatorem profilu zaufanego),
+- pole `/Name` słownika podpisu zawiera imię i nazwisko (podpis zaufany, SimplySign, podpis osobisty w mObywatelu),
 - sygnaturki graficzne pokazują imię i nazwisko.
 
 Tych danych nie da się usunąć bez unieważnienia podpisu, bo są objęte podpisem albo są częścią certyfikatu.

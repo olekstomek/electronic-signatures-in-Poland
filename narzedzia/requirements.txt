@@ -1,6 +1,6 @@
 pyhanko
 pikepdf
 asn1crypto
-reportlab
+reportlab==5.0.1
 lxml
 cryptography

@@ -11,7 +11,7 @@ Wnioski z testu (30.11.2026), uzupełnione o obserwacje z artykułu
 | | Cencert | SIGILLUM | SimplySign | mSzafir | doPodpisu |
 |---|---|---|---|---|---|
 | Sygnaturka na dokumencie | grafika | grafika | tylko tekst | grafika | grafika |
-| Wybór miejsca sygnaturki | ✓ | ✓ | tylko 4 narożniki | ✓ | ✓ |
+| Wybór miejsca sygnaturki | ✓ | ✓ | tylko 4 narożniki (potwierdza [IZ]) | ✓ | ✓ |
 | Dodatkowe potwierdzenie w aplikacji mObywatel | – | – | ✓ [IZ] | – | ✓ [IZ] |
 | Wysyłka pliku e-mailem | link ważny 60 min [IZ] | – | – | – | załącznik [IZ] |
 | Darmowy dodatek | – | – | raport kwalifikowanej walidacji (WebNotarius) | – | – |
@@ -23,19 +23,19 @@ Uwagi:
 
 - **Raport walidacji SimplySign** potwierdzono w teście: do podpisanego pliku dołączono „Raport kwalifikowanej walidacji dokumentu podpisanego elektronicznie” z wynikiem pozytywnym, a skrót SHA-256 w raporcie zgadza się z podpisanym plikiem.
 - **Cencert** według artykułu z października nie dodawał żadnej sygnaturki. W teście z 30.11.2026 dodał już sygnaturkę graficzną.
-- Kolejność dostawców na ekranie wyboru w mObywatelu jest według doniesień prasowych losowa, więc nie jest rekomendacją.
+- Kolejność dostawców na ekranie wyboru w mObywatelu jest według doniesień prasowych losowa ([superbiz.se.pl](https://superbiz.se.pl/wiadomosci/mobywatelem-podpiszesz-dokumenty-w-calej-ue-ministerstwo-cyfryzacji-oglosilo-wazna-decyzje-aa-56do-27na-m32V.html)), więc nie jest rekomendacją.
 
 ## Podpis osobisty i podpis zaufany
 
 | | Podpis osobisty – mObywatel | Podpis osobisty – eDO App | Podpis zaufany – podpis.gov.pl |
 |---|---|---|---|
 | Sygnaturka | ikona + tekst | grafika | grafika „Podpis zaufany” |
-| Wybór miejsca | ✗ (prawy górny róg, nachodzi na nagłówek dokumentu) | ✓ | ✗ (prawy górny róg) |
+| Wybór miejsca | ✗ (prawy górny róg, nachodzi na nagłówek dokumentu) | ✓ | w teście prawy górny róg (nachodzi na nagłówek); według gov.pl miejsce można zmienić w podglądzie dokumentu |
 | Limit pliku | PDF do 10 MB | – | do 25 MB, do 5 plików |
 | Formaty | PAdES | PAdES | PAdES, XAdES otoczony, XAdES otaczający i inne |
 | Znacznik czasu | ✗ | ✗ | ✗ |
 
-Podpis zaufany w formatach XAdES (otaczający i otoczony) daje plik XML z osadzonym PDF zamiast podpisanego PDF – do otwarcia dokumentu potrzebne jest narzędzie, które go wyodrębni (np. „Zobacz dokument” na podpis.gov.pl). Szczegóły techniczne: [porownanie-techniczne.md](porownanie-techniczne.md#10-podpis-zaufany-w-formacie-xades).
+Podpis zaufany w formatach XAdES (otaczający i otoczony) daje plik XML z osadzonym PDF zamiast podpisanego PDF – do otwarcia dokumentu trzeba go wyodrębnić (na podpis.gov.pl: dodać plik i wybrać „Pobierz plik źródłowy”). Szczegóły techniczne: [porownanie-techniczne.md](porownanie-techniczne.md#10-podpis-zaufany-w-formacie-xades).
 
 ## Którego dostawcę QES wybrać?
 

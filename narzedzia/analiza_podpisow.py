@@ -56,7 +56,10 @@ def name_dict(name, hide=False):
 
 
 def is_personal(cert):
-    return "serial_number" in cert.subject.native and str(cert.subject.native["serial_number"]).startswith("PNO")
+    """Certyfikat osoby fizycznej: ma imię/nazwisko albo numer seryjny podmiotu bez identyfikatora organizacji."""
+    subj = cert.subject.native
+    return ("given_name" in subj or "surname" in subj
+            or ("serial_number" in subj and "organization_identifier" not in subj))
 
 
 # --- minimalny parser DER (do QCStatements) ---

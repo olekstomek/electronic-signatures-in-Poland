@@ -26,7 +26,7 @@ Skróty w tabelach:
 | Dostawca | Enigma SOI | PWPW | Asseco Data Systems (Certum) | KIR | EuroCert | Ministerstwo Cyfryzacji (pieczęć) | MSWiA (e-dowód) | MSWiA (e-dowód) |
 | Rodzaj podpisu | QES | QES | QES | QES | QES | podpis zaufany | podpis osobisty | podpis osobisty |
 | Format PDF (`/SubFilter`) | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `adbe.pkcs7.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` |
-| Poziom PAdES (ocena) | **B-LT** | **B-LTA** | **B-LTA**¹ | **B-T** | poza profilem baseline² | B-B | B-B³ | B-B |
+| Poziom PAdES (ocena) | **B-LT** | **B-LTA** | **B-LTA**¹ | **B-T** | poza profilem baseline² | B-B | poza profilem baseline³ | B-B |
 | Algorytm klucza | ECDSA P-256 | RSA 3072 | RSA 3072 | RSA 3072 | RSA 2048 | RSA 2048 | ECDSA P-384 | ECDSA P-384 |
 | Funkcja skrótu | SHA-256 | SHA-384 | SHA-256 | SHA-256 | SHA-256 | SHA-256 | SHA-384 | SHA-384 |
 | Ważność certyfikatu | **15 min** | **1 h** | 24 h | 24 h | 24 h | 3 lata (certyfikat pieczęci) | ok. 10 lat (jak dowód) | ok. 10 lat (jak dowód) |
@@ -37,7 +37,7 @@ Skróty w tabelach:
 
 ¹ Plik zawiera CRL i znacznik czasu dokumentu, ale nie zawiera certyfikatu CA (Certum QCA G3 R35) – walidator musi go pobrać z sieci lub z listy zaufania.
 ² Brak atrybutu `signing-certificate-v2` i stary `SubFilter` – to „klasyczny” podpis PDF (PKCS#7) ze znacznikiem czasu, nie profil PAdES baseline.
-³ Zawiera atrybut `signing-time`, którego profil PAdES baseline nie dopuszcza (czas deklarowany powinien być w polu `/M` słownika podpisu).
+³ Struktura jak B-B, ale z atrybutem `signing-time`, którego profil PAdES baseline nie dopuszcza na żadnym poziomie (czas deklarowany powinien być w polu `/M` słownika podpisu).
 
 Wszystkie pliki zachowują oryginalne bajty wzorca bez zmian (podpis dopisany jako **aktualizacja inkrementalna**) i we wszystkich skrót dokumentu zgadza się z podpisem.
 
@@ -55,7 +55,7 @@ Wszystkie pliki zachowują oryginalne bajty wzorca bez zmian (podpis dopisany ja
 | Podpis osobisty (eDO App) | 2 | podpis | 9 472 B | 16% |
 
 Rezerwa to miejsce wypełnione zerami, w które wpisuje się podpis po policzeniu skrótu. Zbyt mała rezerwa grozi
-błędem przy dokładaniu znacznika czasu, zbyt duża tylko powiększa plik. Najciaśniej liczy doPodpisu (88%), najluźniej mSzafir (25 000 B na 7,6 kB podpisu).
+błędem przy dokładaniu znacznika czasu, zbyt duża tylko powiększa plik. Najciaśniej liczy doPodpisu (88% wykorzystania), a najwięcej bajtów rezerwuje mSzafir (25 000 B na 7,6 kB podpisu).
 
 ### Ślady bibliotek i ciekawostki
 
@@ -64,7 +64,7 @@ błędem przy dokładaniu znacznika czasu, zbyt duża tylko powiększa plik. Naj
 | SimplySign | `/Prop_Build`: `SFS-PAdES PdfBox`, producent „Asseco Data Systems”, wersja 6.5.2.0, kompilacja 2025-07-22, system Linux – czyli rozwiązanie oparte na Apache PDFBox (Java). |
 | doPodpisu | Dopisuje do `/Producer`: `modified using iText® Core 7.2.1 (AGPL version)` i zmienia `/ModDate` dokumentu. |
 | mSzafir | `/Prop_Build`: `Cryptomathic WYSIWYS Service 5.7.0`, `TrustedMode=True`. Wypełnia też `/Location` („Warszawa, Polska”) i `/ContactInfo` (`szafir@kir.pl`). |
-| Cencert | `/Filter` = `Adobe.PPKMS` (pozostali: `Adobe.PPKLite`), nazwa pola w stylu `Signature_1_Mon Nov 30 23:23:37 2026`, czas `/M` w UTC (`Z`). Nie zmienia drugiego elementu `/ID` w trailerze. |
+| Cencert | `/Filter` = `Adobe.PPKMS` (pozostali: `Adobe.PPKLite`), nazwa pola w stylu `Signature_1_Mon Nov 30 23:23:37 2026`, czas `/M` zapisany z literą `Z` (UTC; SIGILLUM i podpis zaufany też podają UTC, ale jako `+00'00'`). Nie zmienia drugiego elementu `/ID` w trailerze. |
 | Pozostali | Brak jawnych śladów biblioteki. |
 
 ## 3. Podpis kryptograficzny (CMS)
@@ -103,13 +103,13 @@ Inne walidatory mogą go akceptować. Warto to sprawdzić w walidatorze referenc
 Co z tego wynika:
 
 - **Wszystkie pięć certyfikatów QES** deklaruje, że jest kwalifikowany (`QcCompliance`), że klucz leży w kwalifikowanym urządzeniu (`QcSSCD`) i że służy do podpisu (`QcType=esign`).
-- **Certyfikaty jednorazowe.** U każdego dostawcy QES certyfikat został wystawiony tuż przed złożeniem podpisu: od 0 s (Cencert – początek ważności i znacznik czasu w tej samej sekundzie) do 56 s (mSzafir) przed znacznikiem czasu, a jego ważność wynosi od 15 minut do 24 godzin. To potwierdza model „certyfikat na jedną sesję podpisu”. Na podstawie jednego pliku na dostawcę nie da się stwierdzić, czy klucz jest generowany za każdym razem od nowa; to wymaga dwóch podpisów u tego samego dostawcy i porównania kluczy publicznych.
-- **SIGILLUM** jako jedyny dodaje rozszerzenie `valassured-ST-certs` (ETSI EN 319 412-1), które oznacza certyfikat krótkoterminowy: jest ważny krócej, niż trwa obsługa unieważnienia, więc formalnie nie wymaga sprawdzania statusu. Mimo to SIGILLUM dołącza odpowiedzi OCSP.
+- **Certyfikaty krótkoterminowe, wystawiane tuż przed podpisem.** U każdego dostawcy QES certyfikat został wystawiony tuż przed złożeniem podpisu: od 0 s (Cencert – początek ważności i znacznik czasu w tej samej sekundzie) do 56 s (mSzafir) przed znacznikiem czasu, a jego ważność wynosi od 15 minut do 24 godzin. Jest to zgodne z modelem „certyfikat na jedną sesję podpisu”, ale go nie dowodzi: certyfikat ważny 24 h mógłby w zasadzie posłużyć do kilku podpisów. Na podstawie jednego pliku na dostawcę nie da się też stwierdzić, czy klucz jest generowany za każdym razem od nowa; to wymaga dwóch podpisów u tego samego dostawcy i porównania kluczy publicznych.
+- **SIGILLUM** jako jedyny dodaje rozszerzenie `valassured-ST-certs` (ETSI EN 319 412-1), które oznacza certyfikat krótkoterminowy: jest ważny krócej, niż trwa obsługa unieważnienia, więc strona ufająca może zdecydować, że nie sprawdza jego statusu. Mimo to SIGILLUM dołącza odpowiedzi OCSP.
 - **mSzafir** jako jedyny wpisuje limit wartości transakcji (`QcLimitValue`, zakodowany jako 1 × 10⁴ PLN).
 - **Cencert i SIGILLUM** nie wpisują identyfikatora polityki ETSI (`QCP-n-qscd`), tylko własne OID-y polityk.
 - **Certyfikat SIGILLUM** nie zawiera w podmiocie atrybutu kraju (`C`), pozostałe zawierają `C=PL`.
 - **Wszystkie certyfikaty osobiste** (QES i podpis osobisty) zawierają w polu `serialNumber` identyfikator `PNOPL-<PESEL>` oraz imię i nazwisko. Patrz [metodologia.md](metodologia.md#prywatność).
-- **Podpis zaufany** nie jest podpisem osoby: podpis kryptograficzny składa Ministerstwo Cyfryzacji certyfikatem „Minister do spraw informatyzacji - pieczęć podpisu zaufanego” (polityka QCP-l, czyli certyfikat kwalifikowany dla osoby prawnej, bez `QcSSCD`). Dane osoby (imię, nazwisko, PESEL, identyfikator profilu zaufanego) są zapisane tekstem w polu `/Reason` słownika podpisu.
+- **Podpis zaufany** nie jest podpisem osoby: podpis kryptograficzny składa Ministerstwo Cyfryzacji certyfikatem „Minister do spraw informatyzacji - pieczęć podpisu zaufanego” (polityka QCP-l, czyli certyfikat kwalifikowany dla osoby prawnej, bez `QcSSCD`). Dane osoby (imię, nazwisko, PESEL i login ePUAP opisany jako „PZ ID”) są zapisane tekstem w polu `/Reason` słownika podpisu, a imię i nazwisko także w polu `/Name`.
 - **Podpis osobisty** w mObywatelu i w eDO App używa tego samego klucza z dowodu osobistego (identyczny klucz publiczny w obu plikach). Certyfikat nie ma QCStatements, więc nie jest certyfikatem kwalifikowanym.
 
 ## 5. Znaczniki czasu
@@ -128,7 +128,7 @@ Każdy dostawca QES używa własnego TSA. Wszystkie znaczniki liczą skrót SHA-
 
 | | Certyfikaty w DSS | OCSP | CRL | DocTS |
 |---|---|---|---|---|
-| Cencert | 6 (8,5 kB; część się powtarza) | 2 (2,9 kB), status `good` | – | – |
+| Cencert | 6 (8,5 kB; m.in. dwa certyfikaty CenCert QTSP CA – z 2017 i 2023 r. – oraz dwukrotnie certyfikat TSA) | 2 (2,9 kB), oba dla certyfikatu podpisującego, status `good` | – | – |
 | SIGILLUM | 7 (11,6 kB; cały łańcuch z NCCert) | 2 (7,6 kB), status `good` | – | ✓ |
 | SimplySign | 2 (3,6 kB; podpisujący i TSA) | – | 1 (**79,6 kB**, 1 636 unieważnionych certyfikatów) | ✓ |
 | mSzafir | – | – | – | – |
@@ -147,7 +147,7 @@ mSzafir i doPodpisu nie zapisują danych walidacyjnych – program do PDF musi j
 | SimplySign | brak (tylko tekst) | Arial, okrojony (12,5 kB po kompresji) | tylko w narożniku strony |
 | mSzafir | JPEG 720×312, **88,7 kB** | – | grafika z tekstem jako obraz |
 | doPodpisu | PNG 908×257 (5,9 kB) + maska | Open Sans, okrojony (9,2 kB po kompresji) | najmniejszy przyrost wśród QES |
-| Podpis zaufany | PNG 570×297 (19,2 kB) + maska | Helvetica (nieosadzona) | stałe miejsce w prawym górnym rogu |
+| Podpis zaufany | PNG 570×297 (19,2 kB) + maska | Helvetica (nieosadzona) | domyślnie prawy górny róg, nachodzi na nagłówek; według gov.pl miejsce można zmienić w podglądzie |
 | Podpis osobisty (mObywatel) | ikona 96×96 | Roboto, okrojony | stałe miejsce w prawym górnym rogu, nachodzi na nagłówek |
 | Podpis osobisty (eDO App) | PNG 380×380 (14,4 kB) + maska 13,8 kB | – | |
 
@@ -156,14 +156,14 @@ Położenie sygnaturek: [grafiki/polozenie-podpisow.png](../grafiki/polozenie-po
 ## 8. Porównanie z artykułem Informatyka Zakładowego
 
 Artykuł [„Jak darmowe podpisy kwalifikowane wyglądają w 2026 roku”](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
-opisuje testy z 10.10.2026. Nasze wyniki z 30.11.2026:
+opisuje testy z 10.10.2026. Autor podpisywał inny plik (PDF 1.7 z obrazem JPG, 100 006 B), więc przyrosty są porównywalne tylko orientacyjnie. Nasze wyniki z 30.11.2026:
 
 | | Artykuł (10.10.2026) | Ten test (30.11.2026) |
 |---|---|---|
 | Cencert | brak sygnaturki, +27 412 B | **jest sygnaturka graficzna**, +95 292 B |
 | SIGILLUM | pełny font Open Sans, +185 744 B | to samo, +185 746 B |
 | SimplySign | sygnaturka tekstowa, CRL 69 878 B, +119 753 B | to samo, CRL 79 580 B, +134 295 B |
-| mSzafir | JPEG 720×312, +138 710 B | to samo, +142 892 B |
+| mSzafir | JPEG 720×312 (84 570 B), +138 710 B | JPEG 720×312 (88 659 B), +142 892 B |
 | doPodpisu | +36 073 B | +36 275 B |
 
 Wzrost pliku SimplySign wynika głównie z rosnącej listy CRL – obserwacja autora artykułu się potwierdza.
@@ -202,10 +202,10 @@ Pliki przeanalizowano skryptem [`narzedzia/analiza_xades.py`](../narzedzia/anali
 Wspólne obserwacje:
 
 - **Ten sam certyfikat co w PAdES** – pieczęć „Minister do spraw informatyzacji - pieczęć podpisu zaufanego” (RSA 2048, wystawca Centrum Kwalifikowane EuroCert).
-- **Dane podpisującego są ustrukturyzowane i podpisane.** W XAdES imię, nazwisko, PESEL, identyfikator profilu zaufanego i login ePUAP są w elemencie `PodpisZP/DaneZPOsobyFizycznej` wewnątrz `ClaimedRole`, czyli w podpisanych właściwościach. W PAdES te same dane są tylko tekstem w polu `/Reason`.
+- **Dane podpisującego są ustrukturyzowane i podpisane.** W XAdES imię, nazwisko, PESEL, numeryczny identyfikator profilu zaufanego i login ePUAP są w elemencie `PodpisZP/DaneZP/DaneZPOsobyFizycznej` wewnątrz `ClaimedRole`, czyli w podpisanych właściwościach (login także w `PodpisZP/DanePodpisu`). W PAdES część tych danych (bez numerycznego identyfikatora profilu) jest tylko tekstem w polu `/Reason`.
 - **Ta sama osobliwość RSA co w PAdES:** `DigestInfo` bez parametru `NULL`. Skróty obu referencji i skrót `SignedInfo` się zgadzają, ale ścisła weryfikacja (OpenSSL) odrzuca podpis. Skoro występuje we wszystkich trzech formatach, jest to cecha usługi podpisującej, a nie pojedynczego pliku.
 - **Plik PDF w środku jest identyczny z wzorcem** (SHA-256 zgodny), ale zakodowany w Base64, więc plik XAdES jest o ok. 43–45% większy od samego PDF.
-- **Oba warianty to XAdES-B-B** (bez znacznika czasu). Wariant otoczony używa starszych elementów `SigningCertificate` i `SignerRole` z XAdES 1.3.2; wariant otaczający – ich następców (`…V2`) z normy ETSI EN 319 132-1. Różne generatory albo konfiguracje dla obu wariantów.
+- **Oba warianty są bez znacznika czasu, ale tylko otaczający ma strukturę XAdES-B-B** z normy ETSI EN 319 132-1 (`SigningCertificateV2`, `SignerRoleV2`, `DataObjectFormat` z typem MIME). Wariant otoczony używa starszych elementów `SigningCertificate` i `SignerRole` z XAdES 1.3.2 (ETSI TS 101 903), których EN 319 132-1 na poziomie B-B nie dopuszcza, i nie ma `DataObjectFormat` – to podpis podstawowy wg starszej specyfikacji (XAdES-BES), poza profilem baseline. Oba warianty powstają więc w różnych generatorach albo konfiguracjach.
 
 | Plik | SHA-256 |
 |---|---|

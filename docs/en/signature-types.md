@@ -7,7 +7,7 @@ The easiest way to tell them apart is to ask: **whose key signs the document, an
 
 | | Qualified signature (QES) | Personal signature (*podpis osobisty*) | Trusted signature (*podpis zaufany*) |
 |---|---|---|---|
-| Where the key is | in the provider's HSM (remote signing) | in the e-ID card chip | with the state (seal of the Ministry of Digital Affairs) |
+| Where the key is | in the provider's HSM (remote signing – the mObywatel variant) | in the e-ID card chip | with the state (seal of the Ministry of Digital Affairs) |
 | Whom the certificate names | you (name, surname, PESEL) | you (name, surname, PESEL) | the Ministry; your data is in the signature content |
 | Legal basis | eIDAS (EU) | Polish law | Polish law |
 | Legal effect | equivalent to a handwritten signature across the EU | equivalent to a handwritten signature in dealings with public administration | for official matters; gov.pl states it has no legal effect in private matters |
@@ -28,7 +28,7 @@ and the trusted signature like a PDF transfer confirmation that the bank seals o
 ## Personal signature
 
 - Requires an e-ID card with a personal signature certificate (it has to be requested in the ID application and activated on collection) and a 6-digit PIN2.
-- In the mObywatel app the service is called "Podpisz dokument" (Sign a document) and accepts PDF files of up to 10 MB. Before that, the personal signature was available in the e-dowód menedżer desktop software (with a card reader) and in PWPW's eDO App.
+- In the mObywatel app the service is called "Podpisz dokument" (Sign a document) and accepts PDF files of up to 10 MB. The personal signature can also be made on a computer with a card reader (PWPW's e-dowód software, incl. "E-dowód podpis elektroniczny") and in PWPW's eDO App.
 - The key never leaves the ID card chip. In this test mObywatel and eDO App used the same key.
 - When used with private persons or companies, the other party has to agree to this form of signature.
 
@@ -37,7 +37,7 @@ and the trusted signature like a PDF transfer confirmation that the bank seals o
 - Requires a valid trusted profile. The gov.pl service is free.
 - podpis.gov.pl accepts files of up to 25 MB (up to 5 files, 25 MB in total) and supports PAdES, enveloped and enveloping XAdES, and other formats.
 - According to gov.pl, the trusted signature works for official matters and dealings with public administration, but not for private matters (e.g. contracts with a company or a private person).
-- Technically it is a **seal of the Ministry of Digital Affairs**, not a signature of the person: in this test the signer's data (name, surname, PESEL, trusted profile ID) was written as plain text in the `/Reason` field of the PAdES signature, and in XAdES in the signed `PodpisZP` element.
+- Technically it is a **seal of the Ministry of Digital Affairs**, not a signature of the person: in this test the signer's data (name, surname, PESEL, ePUAP login) was written as plain text in the `/Reason` field of the PAdES signature, and in XAdES in the signed `PodpisZP` element (which also holds the numeric trusted profile ID).
 
 ## Sources (in Polish)
 

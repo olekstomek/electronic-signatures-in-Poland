@@ -13,11 +13,11 @@ format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długotermino
 
 ## Najważniejsze wnioski
 
-1. **Wszyscy dostawcy QES wystawiają certyfikat jednorazowy** – ważny od 15 minut (Cencert) przez 1 godzinę (SIGILLUM) do 24 godzin (SimplySign, mSzafir, doPodpisu), wystawiony najwyżej minutę przed podpisem.
-2. **Poziom PAdES jest różny:** SIGILLUM i SimplySign osiągają B-LTA (gotowe do weryfikacji po latach), Cencert B-LT, mSzafir B-T, a doPodpisu używa starszego formatu `adbe.pkcs7.detached`, poza profilem PAdES baseline.
-3. **Rozmiar pliku rośnie od +36 kB (doPodpisu) do +186 kB (SIGILLUM).** Przyczyną są osadzone grafiki, nieokrojony font (SIGILLUM) albo pełna lista CRL (SimplySign).
-4. **Podpis zaufany to pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby. Dane podpisującego (z PESEL) są zapisane tekstem w polu `/Reason` (PAdES) albo w podpisanym elemencie `PodpisZP` (XAdES). We wszystkich trzech formatach podpis nie przechodzi ścisłej weryfikacji RSA w OpenSSL (brak parametru `NULL` w `DigestInfo`), choć skróty się zgadzają.
-5. **Podpis osobisty** w mObywatelu i eDO App używa tego samego klucza z chipu dowodu (ECDSA P-384), bez znacznika czasu. Wersja z mObywatela dodaje atrybut `signing-time`, którego profil PAdES baseline nie dopuszcza.
+1. **Wszyscy dostawcy QES wystawiają certyfikat krótkoterminowy tuż przed podpisem** (najwyżej minutę wcześniej) – ważny 15 minut (Cencert), 1 godzinę (SIGILLUM) albo 24 godziny (SimplySign, mSzafir, doPodpisu).
+2. **Poziom PAdES jest różny:** SIGILLUM i SimplySign osiągają B-LTA (gotowe do weryfikacji po latach; SimplySign bez certyfikatu CA w pliku), Cencert B-LT, mSzafir B-T, a doPodpisu używa starszego formatu `adbe.pkcs7.detached`, poza profilem PAdES baseline.
+3. **U dostawców QES rozmiar pliku rośnie od +36 kB (doPodpisu) do +186 kB (SIGILLUM).** Przyczyną są osadzone grafiki, nieokrojony font (SIGILLUM) albo pełna lista CRL (SimplySign).
+4. **Podpis zaufany to pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby. Dane podpisującego (z PESEL i loginem ePUAP) są zapisane tekstem w polu `/Reason` (PAdES) albo w podpisanym elemencie `PodpisZP` (XAdES). We wszystkich trzech formatach podpis nie przechodzi ścisłej weryfikacji RSA w OpenSSL (brak parametru `NULL` w `DigestInfo`), choć skróty się zgadzają.
+5. **Podpis osobisty** w mObywatelu i eDO App używa tego samego klucza z chipu dowodu (ECDSA P-384), bez znacznika czasu. Wersja z mObywatela dodaje atrybut `signing-time`, którego profil PAdES baseline nie dopuszcza, więc formalnie wypada poza ten profil.
 
 ![Położenie sygnaturek](grafiki/polozenie-podpisow.png)
 
@@ -45,7 +45,7 @@ wyniki analizy i skróty SHA-256 podpisanych plików. Szczegóły: [docs/metodol
 pip install -r narzedzia/requirements.txt
 
 # 1. wygeneruj wzorzec (lub użyj gotowego pliku z katalogu dokument-testowy)
-cd dokument-testowy && python3 generuj_dokument_testowy.py && sha256sum -c SHA256SUMS
+(cd dokument-testowy && python3 generuj_dokument_testowy.py && sha256sum -c SHA256SUMS)
 
 # 2. podpisz osobne kopie wzorca, zapisz je np. w katalogu podpisane/ (ignorowanym przez git)
 
@@ -64,6 +64,8 @@ Inna wersja ReportLab lub fontów może dać plik o innym skrócie – wtedy uż
 - [Podpisz dokument elektronicznie – gov.pl](https://www.gov.pl/gov/podpisz-dokument-elektronicznie---wykorzystaj-podpis-zaufany)
 - [ETSI EN 319 142-1 – PAdES baseline](https://developer.adobe.com/document-services/docs/assets/70fef5ab21077e8ef86384a148080a0d/ETSI_EN_319_142-1.pdf)
 - ETSI EN 319 412-1/-2/-5 – profile certyfikatów i QCStatements
+- ETSI EN 319 411-2 – polityki certyfikatów kwalifikowanych (QCP-n-qscd, QCP-l)
+- ETSI EN 319 132-1 – XAdES baseline
 
 Pozostałe źródła są podane w poszczególnych dokumentach.
 

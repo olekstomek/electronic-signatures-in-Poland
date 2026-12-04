@@ -17,7 +17,7 @@
 
 | Level | Condition | Analogy |
 |---|---|---|
-| B-B | signature with the `signing-certificate-v2` attribute, no timestamp | a receipt without a date |
+| B-B | `SubFilter` = `ETSI.CAdES.detached`, `signing-certificate-v2` (or v1) attribute, no `signing-time` attribute (time in `/M`), no timestamp | a receipt without a date |
 | B-T | + signature timestamp | a receipt with a date stamp |
 | B-LT | + validation data (certificates, OCSP/CRL) in the DSS dictionary | a receipt with a copy of that day's store terms |
 | B-LTA | + document timestamp (DocTS) covering the DSS | everything stapled and sealed for years |
@@ -38,7 +38,8 @@ For full validation, use the European Commission's demo validator (EU DSS) or Ad
 **The signed files are not published in this repository.** Each of them contains the signer's personal data:
 
 - QES and personal signature certificates contain the name, surname and `serialNumber = PNOPL-<PESEL>` in the subject,
-- the trusted signature stores the name, surname, PESEL and trusted profile ID as plain text in the `/Reason` field (PAdES) or in the `PodpisZP` element (XAdES, together with the ePUAP login),
+- the trusted signature stores the name, surname, PESEL and ePUAP login as plain text in the `/Reason` field (PAdES) or in the `PodpisZP` element (XAdES, additionally with the numeric trusted profile ID),
+- the `/Name` entry of the signature dictionary contains the name and surname (trusted signature, SimplySign, personal signature in mObywatel),
 - the visible stamps show the name and surname.
 
 This data cannot be removed without invalidating the signature, because it is covered by the signature or is part of the certificate.

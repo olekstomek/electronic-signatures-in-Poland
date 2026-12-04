@@ -28,7 +28,7 @@ Abbreviations:
 | Provider | Enigma SOI | PWPW | Asseco Data Systems (Certum) | KIR | EuroCert | Ministry of Digital Affairs (seal) | Ministry of the Interior (e-ID) | Ministry of the Interior (e-ID) |
 | Signature type | QES | QES | QES | QES | QES | trusted | personal | personal |
 | PDF format (`/SubFilter`) | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `adbe.pkcs7.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` |
-| PAdES level (assessed) | **B-LT** | **B-LTA** | **B-LTA**¹ | **B-T** | outside baseline profile² | B-B | B-B³ | B-B |
+| PAdES level (assessed) | **B-LT** | **B-LTA** | **B-LTA**¹ | **B-T** | outside baseline profile² | B-B | outside baseline profile³ | B-B |
 | Key algorithm | ECDSA P-256 | RSA 3072 | RSA 3072 | RSA 3072 | RSA 2048 | RSA 2048 | ECDSA P-384 | ECDSA P-384 |
 | Hash function | SHA-256 | SHA-384 | SHA-256 | SHA-256 | SHA-256 | SHA-256 | SHA-384 | SHA-384 |
 | Certificate validity | **15 min** | **1 h** | 24 h | 24 h | 24 h | 3 years (seal certificate) | approx. 10 years (like the ID card) | approx. 10 years (like the ID card) |
@@ -39,7 +39,7 @@ Abbreviations:
 
 ¹ The file contains a CRL and a document timestamp, but not the CA certificate (Certum QCA G3 R35) – a validator has to fetch it online or from a trusted list.
 ² No `signing-certificate-v2` attribute and the old `SubFilter` – this is a "classic" PDF signature (PKCS#7) with a timestamp, not the PAdES baseline profile.
-³ Contains the `signing-time` attribute, which the PAdES baseline profile does not allow (the claimed time should be in the `/M` entry of the signature dictionary).
+³ Structured like B-B, but with the `signing-time` attribute, which the PAdES baseline profile does not allow at any level (the claimed time should be in the `/M` entry of the signature dictionary).
 
 All files keep the original bytes of the reference document unchanged (the signature is appended as an **incremental update**), and in all of them the document digest matches the signature.
 
@@ -57,7 +57,7 @@ All files keep the original bytes of the reference document unchanged (the signa
 | Personal (eDO App) | 2 | signature | 9,472 B | 16% |
 
 The reserved space is a zero-filled placeholder into which the signature is written after the digest is computed. Too little space risks
-an error when a timestamp is added; too much only makes the file bigger. doPodpisu reserves the least (88% used), mSzafir the most (25,000 B for a 7.6 kB signature).
+an error when a timestamp is added; too much only makes the file bigger. doPodpisu has the tightest reservation (88% used), and mSzafir reserves the most bytes (25,000 B for a 7.6 kB signature).
 
 ### Library fingerprints and other details
 
@@ -66,7 +66,7 @@ an error when a timestamp is added; too much only makes the file bigger. doPodpi
 | SimplySign | `/Prop_Build`: `SFS-PAdES PdfBox`, producer "Asseco Data Systems", version 6.5.2.0, build date 2025-07-22, OS Linux – i.e. a solution based on Apache PDFBox (Java). |
 | doPodpisu | Appends `modified using iText® Core 7.2.1 (AGPL version)` to `/Producer` and changes the document's `/ModDate`. |
 | mSzafir | `/Prop_Build`: `Cryptomathic WYSIWYS Service 5.7.0`, `TrustedMode=True`. Also fills `/Location` ("Warszawa, Polska") and `/ContactInfo` (`szafir@kir.pl`). |
-| Cencert | `/Filter` = `Adobe.PPKMS` (others: `Adobe.PPKLite`), field name like `Signature_1_Mon Nov 30 23:23:37 2026`, `/M` time in UTC (`Z`). Does not update the second element of the trailer `/ID`. |
+| Cencert | `/Filter` = `Adobe.PPKMS` (others: `Adobe.PPKLite`), field name like `Signature_1_Mon Nov 30 23:23:37 2026`, `/M` time written with the letter `Z` (UTC; SIGILLUM and the trusted signature also use UTC, but as `+00'00'`). Does not update the second element of the trailer `/ID`. |
 | Others | No visible library fingerprints. |
 
 ## 3. Cryptographic signature (CMS)
@@ -106,13 +106,13 @@ The same issue appears in the XAdES signatures – see [section 10](#10-trusted-
 What this means:
 
 - **All five QES certificates** declare that they are qualified (`QcCompliance`), that the key is in a qualified device (`QcSSCD`) and that they are for signing (`QcType=esign`).
-- **Single-use certificates.** With every QES provider the certificate was issued just before signing: from 0 s (Cencert – start of validity and timestamp in the same second) to 56 s (mSzafir) before the timestamp, and it is valid for 15 minutes to 24 hours. This confirms the "one certificate per signing session" model. With one file per provider it cannot be determined whether the key is also generated anew every time; that requires two signatures from the same provider and a comparison of the public keys.
-- **SIGILLUM** is the only one that adds the `valassured-ST-certs` extension (ETSI EN 319 412-1), which marks a short-term certificate: it is valid for less time than revocation processing takes, so formally its status need not be checked. SIGILLUM still includes OCSP responses.
+- **Short-term certificates issued just before signing.** With every QES provider the certificate was issued just before signing: from 0 s (Cencert – start of validity and timestamp in the same second) to 56 s (mSzafir) before the timestamp, and it is valid for 15 minutes to 24 hours. This is consistent with a "one certificate per signing session" model but does not prove it: a 24-hour certificate could in principle be used for several signatures. With one file per provider it also cannot be determined whether the key is generated anew every time; that requires two signatures from the same provider and a comparison of the public keys.
+- **SIGILLUM** is the only one that adds the `valassured-ST-certs` extension (ETSI EN 319 412-1), which marks a short-term certificate: it is valid for less time than revocation processing takes, so a relying party can decide not to check its status. SIGILLUM still includes OCSP responses.
 - **mSzafir** is the only one that states a transaction value limit (`QcLimitValue`, encoded as 1 × 10⁴ PLN).
 - **Cencert and SIGILLUM** do not include the ETSI policy identifier (`QCP-n-qscd`), only their own policy OIDs.
 - **The SIGILLUM certificate** has no country attribute (`C`) in the subject; the others include `C=PL`.
 - **All personal certificates** (QES and personal signature) contain `PNOPL-<PESEL>` in the `serialNumber` field, plus the name and surname. See [methodology.md](methodology.md#privacy).
-- **The trusted signature** is not a signature of a person: the cryptographic signature is made by the Ministry of Digital Affairs with the certificate "Minister do spraw informatyzacji - pieczęć podpisu zaufanego" (policy QCP-l, i.e. a qualified certificate for a legal person, without `QcSSCD`). The person's data (name, surname, PESEL, trusted profile ID) is written as text in the `/Reason` field of the signature dictionary.
+- **The trusted signature** is not a signature of a person: the cryptographic signature is made by the Ministry of Digital Affairs with the certificate "Minister do spraw informatyzacji - pieczęć podpisu zaufanego" (policy QCP-l, i.e. a qualified certificate for a legal person, without `QcSSCD`). The person's data (name, surname, PESEL and the ePUAP login labelled "PZ ID") is written as text in the `/Reason` field of the signature dictionary, and the name and surname also in the `/Name` field.
 - **The personal signature** in mObywatel and in eDO App uses the same key from the ID card (identical public key in both files). The certificate has no QCStatements, so it is not a qualified certificate.
 
 ## 5. Timestamps
@@ -132,7 +132,7 @@ Narodowe Centrum Certyfikacji (NCCert) is the Polish national root CA operated b
 
 | | Certificates in DSS | OCSP | CRL | DocTS |
 |---|---|---|---|---|
-| Cencert | 6 (8.5 kB; some duplicated) | 2 (2.9 kB), status `good` | – | – |
+| Cencert | 6 (8.5 kB; incl. two CenCert QTSP CA certificates – from 2017 and 2023 – and the TSA certificate twice) | 2 (2.9 kB), both for the signer certificate, status `good` | – | – |
 | SIGILLUM | 7 (11.6 kB; full chain up to NCCert) | 2 (7.6 kB), status `good` | – | ✓ |
 | SimplySign | 2 (3.6 kB; signer and TSA) | – | 1 (**79.6 kB**, 1,636 revoked certificates) | ✓ |
 | mSzafir | – | – | – | – |
@@ -151,7 +151,7 @@ mSzafir and doPodpisu store no validation data – the PDF reader has to fetch i
 | SimplySign | none (text only) | Arial, subset (12.5 kB compressed) | page corners only |
 | mSzafir | JPEG 720×312, **88.7 kB** | – | text rendered into the image |
 | doPodpisu | PNG 908×257 (5.9 kB) + mask | Open Sans, subset (9.2 kB compressed) | smallest growth among QES |
-| Trusted | PNG 570×297 (19.2 kB) + mask | Helvetica (not embedded) | fixed position, top-right corner |
+| Trusted | PNG 570×297 (19.2 kB) + mask | Helvetica (not embedded) | top-right corner by default, overlaps the header; according to gov.pl the position can be changed in the preview |
 | Personal (mObywatel) | 96×96 icon | Roboto, subset | fixed position, top-right corner, overlaps the header |
 | Personal (eDO App) | PNG 380×380 (14.4 kB) + mask 13.8 kB | – | |
 
@@ -160,14 +160,14 @@ Stamp positions: [grafiki/signature-positions.png](../../grafiki/signature-posit
 ## 8. Comparison with the Informatyk Zakładowy article
 
 The article [„Jak darmowe podpisy kwalifikowane wyglądają w 2026 roku”](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
-(in Polish) describes tests from 10 Oct 2026. Our results from 30 Nov 2026:
+(in Polish) describes tests from 10 Oct 2026. The author signed a different file (PDF 1.7 with a JPG image, 100,006 B), so the growth figures are only roughly comparable. Our results from 30 Nov 2026:
 
 | | Article (10 Oct 2026) | This test (30 Nov 2026) |
 |---|---|---|
 | Cencert | no stamp, +27,412 B | **image stamp present**, +95,292 B |
 | SIGILLUM | full Open Sans font, +185,744 B | same, +185,746 B |
 | SimplySign | text stamp, CRL 69,878 B, +119,753 B | same, CRL 79,580 B, +134,295 B |
-| mSzafir | JPEG 720×312, +138,710 B | same, +142,892 B |
+| mSzafir | JPEG 720×312 (84,570 B), +138,710 B | JPEG 720×312 (88,659 B), +142,892 B |
 | doPodpisu | +36,073 B | +36,275 B |
 
 SimplySign's file growth is driven mainly by the growing CRL – the article author's observation is confirmed.
@@ -206,10 +206,10 @@ The files were analysed with [`narzedzia/analiza_xades.py`](../../narzedzia/anal
 Common observations:
 
 - **The same certificate as in PAdES** – the seal "Minister do spraw informatyzacji - pieczęć podpisu zaufanego" (RSA 2048, issued by Centrum Kwalifikowane EuroCert).
-- **The signer's data is structured and signed.** In XAdES the name, surname, PESEL, trusted profile ID and ePUAP login are in the `PodpisZP/DaneZPOsobyFizycznej` element inside `ClaimedRole`, i.e. in the signed properties. In PAdES the same data is just text in the `/Reason` field.
+- **The signer's data is structured and signed.** In XAdES the name, surname, PESEL, numeric trusted profile ID and ePUAP login are in the `PodpisZP/DaneZP/DaneZPOsobyFizycznej` element inside `ClaimedRole`, i.e. in the signed properties (the login also in `PodpisZP/DanePodpisu`). In PAdES part of this data (without the numeric profile ID) is just text in the `/Reason` field.
 - **The same RSA quirk as in PAdES:** `DigestInfo` without the `NULL` parameter. The digests of both references and of `SignedInfo` match, but strict verification (OpenSSL) rejects the signature. Since it occurs in all three formats, it is a property of the signing service rather than of a single file.
 - **The PDF inside is identical to the reference document** (SHA-256 matches), but Base64-encoded, so the XAdES file is approx. 43–45% larger than the PDF itself.
-- **Both variants are XAdES-B-B** (no timestamp). The enveloped variant uses the older `SigningCertificate` and `SignerRole` elements from XAdES 1.3.2; the enveloping variant uses their successors (`…V2`) from ETSI EN 319 132-1. The two variants are produced by different generators or configurations.
+- **Neither variant has a timestamp, but only the enveloping one has the XAdES-B-B structure** of ETSI EN 319 132-1 (`SigningCertificateV2`, `SignerRoleV2`, `DataObjectFormat` with a MIME type). The enveloped variant uses the older `SigningCertificate` and `SignerRole` elements from XAdES 1.3.2 (ETSI TS 101 903), which EN 319 132-1 does not allow at the B-B level, and has no `DataObjectFormat` – it is a basic signature under the older specification (XAdES-BES), outside the baseline profile. The two variants are therefore produced by different generators or configurations.
 
 | File | SHA-256 |
 |---|---|
