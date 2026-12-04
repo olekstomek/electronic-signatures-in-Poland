@@ -23,6 +23,7 @@ Notes:
 
 - **SimplySign's validation report** was confirmed in the test: the signed file came with a "qualified validation report of an electronically signed document" with a positive result, and the SHA-256 in the report matches the signed file.
 - **Cencert** did not add any stamp according to the October article. In the test of 30 Nov 2026 it already added an image stamp.
+- **doPodpisu – time zone bug (now fixed).** On 28 Oct 2026, three days after the switch from summer to winter time, the test author reported to EuroCert that the stamp showed a time 1 h later than the actual one. In the screenshot the signing time in Adobe is `10:23:07 +01:00`, while the stamp showed `11:23` without a zone – i.e. summer time (UTC+2) instead of the current UTC+1. In the test of 30 Nov 2026 the stamp shows `23:16 +01:00`, consistent with the timestamp, and now includes the zone. On the same day as the report, EuroCert announced a "major update" with planned maintenance on 28 Oct 2026, 22:00–00:00. Whether the fix was part of that update is unknown.
 - According to press reports, the order of providers on the mObywatel selection screen is random ([superbiz.se.pl](https://superbiz.se.pl/wiadomosci/mobywatelem-podpiszesz-dokumenty-w-calej-ue-ministerstwo-cyfryzacji-oglosilo-wazna-decyzje-aa-56do-27na-m32V.html), in Polish), so it is not a recommendation.
 
 ## Personal and trusted signature

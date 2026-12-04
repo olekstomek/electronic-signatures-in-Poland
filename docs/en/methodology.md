@@ -26,7 +26,7 @@ The levels in this report are an assessment based on the file structure, not the
 
 ## Limitations
 
-- **No online validation.** Certificate status in OCSP/CRL and the trust chain to the EU trusted lists (TSL) were not checked. Only integrity (digest match) and the mathematical correctness of the signature were verified.
+- **The repository tools work offline.** They do not check certificate status in OCSP/CRL or the trust chain to the EU trusted lists (TSL), only integrity and the mathematical correctness of the signature. Full validation was done separately in EU DSS and Adobe – see [validation-results.md](validation-results.md).
 - **One signature per provider.** It cannot be determined whether the key is generated for every signature or only the certificate.
 - **A single point in time.** Providers change their services (e.g. Cencert added a stamp between October and November 2026).
 - Features described in the Informatyk Zakładowy article (e.g. e-mail delivery) were not verified separately.

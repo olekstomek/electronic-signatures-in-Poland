@@ -86,7 +86,7 @@ Skrót dokumentu w podpisie zaufanym jest poprawny, a po odszyfrowaniu podpisu R
 atrybutów. Jednak struktura `DigestInfo` w podpisie PKCS#1 v1.5 **nie zawiera parametru `NULL`** w identyfikatorze
 algorytmu SHA-256 (`30 2f 30 0b 06 09 …` zamiast typowego `30 31 30 0d 06 09 … 05 00`).
 Ścisłe implementacje (OpenSSL przez bibliotekę `cryptography`, pyHanko) odrzucają taki podpis jako niepoprawny.
-Inne walidatory mogą go akceptować. Warto to sprawdzić w walidatorze referencyjnym (EU DSS) – patrz [methodology.md](methodology.md). Ta sama cecha występuje w podpisach XAdES – patrz [punkt 10](#10-podpis-zaufany-w-formacie-xades).
+EU DSS 6.5.1 i Adobe Acrobat Reader akceptują ten podpis – patrz [validation-results.md](validation-results.md). Ta sama cecha występuje w podpisach XAdES – patrz [punkt 10](#10-podpis-zaufany-w-formacie-xades).
 
 ## 4. Certyfikat podpisującego
 
@@ -205,7 +205,7 @@ Wspólne obserwacje:
 - **Dane podpisującego są ustrukturyzowane i podpisane.** W XAdES imię, nazwisko, PESEL, numeryczny identyfikator profilu zaufanego i login ePUAP są w elemencie `PodpisZP/DaneZP/DaneZPOsobyFizycznej` wewnątrz `ClaimedRole`, czyli w podpisanych właściwościach (login także w `PodpisZP/DanePodpisu`). W PAdES część tych danych (bez numerycznego identyfikatora profilu) jest tylko tekstem w polu `/Reason`.
 - **Ta sama osobliwość RSA co w PAdES:** `DigestInfo` bez parametru `NULL`. Skróty obu referencji i skrót `SignedInfo` się zgadzają, ale ścisła weryfikacja (OpenSSL) odrzuca podpis. Skoro występuje we wszystkich trzech formatach, jest to cecha usługi podpisującej, a nie pojedynczego pliku.
 - **Plik PDF w środku jest identyczny z wzorcem** (SHA-256 zgodny), ale zakodowany w Base64, więc plik XAdES jest o ok. 43–45% większy od samego PDF.
-- **Oba warianty są bez znacznika czasu, ale tylko otaczający ma strukturę XAdES-B-B** z normy ETSI EN 319 132-1 (`SigningCertificateV2`, `SignerRoleV2`, `DataObjectFormat` z typem MIME). Wariant otoczony używa starszych elementów `SigningCertificate` i `SignerRole` z XAdES 1.3.2 (ETSI TS 101 903), których EN 319 132-1 na poziomie B-B nie dopuszcza, i nie ma `DataObjectFormat` – to podpis podstawowy wg starszej specyfikacji (XAdES-BES), poza profilem baseline. Oba warianty powstają więc w różnych generatorach albo konfiguracjach.
+- **Oba warianty są bez znacznika czasu, ale tylko otaczający ma strukturę XAdES-B-B** z normy ETSI EN 319 132-1 (`SigningCertificateV2`, `SignerRoleV2`, `DataObjectFormat` z typem MIME). Wariant otoczony używa starszych elementów `SigningCertificate` i `SignerRole` z XAdES 1.3.2 (ETSI TS 101 903), których EN 319 132-1 na poziomie B-B nie dopuszcza, i nie ma `DataObjectFormat` – to podpis wg starszej specyfikacji, poza profilem baseline. EU DSS klasyfikuje go jako XAdES-EPES (zawiera `SignaturePolicyIdentifier`), patrz [validation-results.md](validation-results.md). Oba warianty powstają więc w różnych generatorach albo konfiguracjach.
 
 | Plik | SHA-256 |
 |---|---|

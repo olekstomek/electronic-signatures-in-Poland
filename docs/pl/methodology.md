@@ -26,7 +26,7 @@ Poziomy w raporcie to ocena na podstawie struktury pliku, a nie wynik certyfikow
 
 ## Ograniczenia
 
-- **Brak walidacji online.** Nie sprawdzano statusu certyfikatów w OCSP/CRL ani łańcucha zaufania do unijnych list zaufania (TSL). Sprawdzono tylko integralność (zgodność skrótu) i poprawność matematyczną podpisu.
+- **Analiza narzędziami z repozytorium działa offline.** Nie sprawdza statusu certyfikatów w OCSP/CRL ani łańcucha zaufania do unijnych list zaufania (TSL), tylko integralność i poprawność matematyczną podpisu. Pełną walidację wykonano osobno w EU DSS i Adobe – patrz [validation-results.md](validation-results.md).
 - **Jeden podpis na dostawcę.** Nie da się stwierdzić, czy klucz jest generowany przy każdym podpisie, czy tylko certyfikat.
 - **Jeden moment w czasie.** Dostawcy zmieniają swoje usługi (np. Cencert dodał sygnaturkę między październikiem a listopadem 2026).
 - Funkcje opisane w artykule Informatyka Zakładowego (np. wysyłka e-mailem) nie były osobno weryfikowane.

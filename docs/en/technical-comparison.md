@@ -88,7 +88,7 @@ The document digest in the trusted signature is correct, and decrypting the RSA 
 attributes. However, the `DigestInfo` structure in the PKCS#1 v1.5 signature **lacks the `NULL` parameter** in the SHA-256 algorithm
 identifier (`30 2f 30 0b 06 09 …` instead of the usual `30 31 30 0d 06 09 … 05 00`).
 Strict implementations (OpenSSL via the `cryptography` library, pyHanko) reject such a signature as invalid.
-Other validators may accept it. It is worth checking in the reference validator (EU DSS) – see [methodology.md](methodology.md).
+EU DSS 6.5.1 and Adobe Acrobat Reader accept this signature – see [validation-results.md](validation-results.md).
 The same issue appears in the XAdES signatures – see [section 10](#10-trusted-signature-in-xades-format).
 
 ## 4. Signer certificate
@@ -209,7 +209,7 @@ Common observations:
 - **The signer's data is structured and signed.** In XAdES the name, surname, PESEL, numeric trusted profile ID and ePUAP login are in the `PodpisZP/DaneZP/DaneZPOsobyFizycznej` element inside `ClaimedRole`, i.e. in the signed properties (the login also in `PodpisZP/DanePodpisu`). In PAdES part of this data (without the numeric profile ID) is just text in the `/Reason` field.
 - **The same RSA quirk as in PAdES:** `DigestInfo` without the `NULL` parameter. The digests of both references and of `SignedInfo` match, but strict verification (OpenSSL) rejects the signature. Since it occurs in all three formats, it is a property of the signing service rather than of a single file.
 - **The PDF inside is identical to the reference document** (SHA-256 matches), but Base64-encoded, so the XAdES file is approx. 43–45% larger than the PDF itself.
-- **Neither variant has a timestamp, but only the enveloping one has the XAdES-B-B structure** of ETSI EN 319 132-1 (`SigningCertificateV2`, `SignerRoleV2`, `DataObjectFormat` with a MIME type). The enveloped variant uses the older `SigningCertificate` and `SignerRole` elements from XAdES 1.3.2 (ETSI TS 101 903), which EN 319 132-1 does not allow at the B-B level, and has no `DataObjectFormat` – it is a basic signature under the older specification (XAdES-BES), outside the baseline profile. The two variants are therefore produced by different generators or configurations.
+- **Neither variant has a timestamp, but only the enveloping one has the XAdES-B-B structure** of ETSI EN 319 132-1 (`SigningCertificateV2`, `SignerRoleV2`, `DataObjectFormat` with a MIME type). The enveloped variant uses the older `SigningCertificate` and `SignerRole` elements from XAdES 1.3.2 (ETSI TS 101 903), which EN 319 132-1 does not allow at the B-B level, and has no `DataObjectFormat` – it is a signature under the older specification, outside the baseline profile. EU DSS classifies it as XAdES-EPES (it contains `SignaturePolicyIdentifier`), see [validation-results.md](validation-results.md). The two variants are therefore produced by different generators or configurations.
 
 | File | SHA-256 |
 |---|---|

@@ -18,6 +18,7 @@ format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długotermino
 3. **U dostawców QES rozmiar pliku rośnie od +36 kB (doPodpisu) do +186 kB (SIGILLUM).** Przyczyną są osadzone grafiki, nieokrojony font (SIGILLUM) albo pełna lista CRL (SimplySign).
 4. **Podpis zaufany to pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby. Dane podpisującego (z PESEL i loginem ePUAP) są zapisane tekstem w polu `/Reason` (PAdES) albo w podpisanym elemencie `PodpisZP` (XAdES). We wszystkich trzech formatach podpis nie przechodzi ścisłej weryfikacji RSA w OpenSSL (brak parametru `NULL` w `DigestInfo`), choć skróty się zgadzają.
 5. **Podpis osobisty** w mObywatelu i eDO App używa tego samego klucza z chipu dowodu (ECDSA P-384), bez znacznika czasu. Wersja z mObywatela dodaje atrybut `signing-time`, którego profil PAdES baseline nie dopuszcza, więc formalnie wypada poza ten profil.
+6. **Walidacja w EU DSS 6.5.1 potwierdziła** wszystkie pięć podpisów kwalifikowanych (QESig) i poziomy PAdES z analizy. Adobe Acrobat Reader po wygaśnięciu krótkoterminowych certyfikatów w pełni potwierdził tylko Cencert – szczegóły w [docs/pl/validation-results.md](docs/pl/validation-results.md).
 
 ![Położenie sygnaturek](images/signature-positions-pl.png)
 
@@ -28,6 +29,7 @@ format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długotermino
 | [docs/pl/signature-types.md](docs/pl/signature-types.md) | Czym różnią się podpis kwalifikowany, osobisty i zaufany |
 | [docs/pl/technical-comparison.md](docs/pl/technical-comparison.md) | Szczegółowe wyniki analizy technicznej |
 | [docs/pl/functional-comparison.md](docs/pl/functional-comparison.md) | Porównanie z perspektywy użytkownika |
+| [docs/pl/validation-results.md](docs/pl/validation-results.md) | Wyniki walidacji w EU DSS i Adobe Acrobat Reader |
 | [docs/pl/methodology.md](docs/pl/methodology.md) | Przebieg testu, ograniczenia i kwestie prywatności |
 | [test-document/](test-document/) | Wzorcowy PDF, skrypt, który go generuje, i suma SHA-256 |
 | [tools/analyze_pdf_signatures.py](tools/analyze_pdf_signatures.py) | Skrypt do analizy podpisów w PDF (maskuje dane osobowe) |
