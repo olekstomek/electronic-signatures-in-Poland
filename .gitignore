@@ -1,0 +1,10 @@
+# Podpisane pliki zawierają dane osobowe (PESEL) – nie commitować
+podpisane/
+*podpisan*.pdf
+*.xades
+*.xml
+
+# Wyniki lokalnych analiz
+wynik*.json
+
+__pycache__/

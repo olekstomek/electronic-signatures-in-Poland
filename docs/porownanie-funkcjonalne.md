@@ -1,0 +1,46 @@
+# Porównanie funkcjonalne
+
+Wnioski z testu (30.11.2026), uzupełnione o obserwacje z artykułu
+[Informatyka Zakładowego](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
+(testy z 10.10.2026). Elementy pochodzące tylko z artykułu są oznaczone **[IZ]**.
+
+## Podpis kwalifikowany w mObywatelu – pięciu dostawców
+
+| | Cencert | SIGILLUM | SimplySign | mSzafir | doPodpisu |
+|---|---|---|---|---|---|
+| Sygnaturka na dokumencie | grafika | grafika | tylko tekst | grafika | grafika |
+| Wybór miejsca sygnaturki | ✓ | ✓ | tylko 4 narożniki | ✓ | ✓ |
+| Dodatkowe potwierdzenie w aplikacji mObywatel | – | – | ✓ [IZ] | – | ✓ [IZ] |
+| Wysyłka pliku e-mailem | link ważny 60 min [IZ] | – | – | – | załącznik [IZ] |
+| Darmowy dodatek | – | – | raport kwalifikowanej walidacji (WebNotarius) | – | – |
+| Dane do walidacji długoterminowej w pliku | ✓ (OCSP) | ✓ (OCSP + znacznik dokumentu) | ✓ (CRL + znacznik dokumentu) | ✗ | ✗ |
+| Przyrost pliku | +95 kB | +186 kB | +134 kB | +143 kB | **+36 kB** |
+| Ważność certyfikatu | 15 min | 1 h | 24 h | 24 h | 24 h |
+
+Uwagi:
+
+- **Raport walidacji SimplySign** potwierdzono w teście: do podpisanego pliku dołączono „Raport kwalifikowanej walidacji dokumentu podpisanego elektronicznie” z wynikiem pozytywnym, a skrót SHA-256 w raporcie zgadza się z podpisanym plikiem.
+- **Cencert** według artykułu z października nie dodawał żadnej sygnaturki. W teście z 30.11.2026 dodał już sygnaturkę graficzną.
+- Kolejność dostawców na ekranie wyboru w mObywatelu jest według doniesień prasowych losowa, więc nie jest rekomendacją.
+
+## Podpis osobisty i podpis zaufany
+
+| | Podpis osobisty – mObywatel | Podpis osobisty – eDO App | Podpis zaufany – podpis.gov.pl |
+|---|---|---|---|
+| Sygnaturka | ikona + tekst | grafika | grafika „Podpis zaufany” |
+| Wybór miejsca | ✗ (prawy górny róg, nachodzi na nagłówek dokumentu) | ✓ | ✗ (prawy górny róg) |
+| Limit pliku | PDF do 10 MB | – | do 25 MB, do 5 plików |
+| Formaty | PAdES | PAdES | PAdES, XAdES otoczony, XAdES otaczający i inne |
+| Znacznik czasu | ✗ | ✗ | ✗ |
+
+Podpis zaufany w formacie XAdES też przetestowano, ale tych plików nie analizowano, bo również zawierały PESEL.
+
+## Którego dostawcę QES wybrać?
+
+Prawnie wszystkie podpisy kwalifikowane są równoważne. Różnice dotyczą wygody i jakości pliku wynikowego:
+
+- **Najmniejszy plik i staranna sygnaturka:** doPodpisu. Wadą jest brak danych do długoterminowej walidacji i stary format podpisu (`adbe.pkcs7.detached`).
+- **Najlepiej przygotowany do weryfikacji po latach:** SIGILLUM (pełny łańcuch certyfikatów, OCSP i znacznik czasu dokumentu), kosztem największego pliku.
+- **Raport walidacji gratis:** SimplySign, ale sygnaturka jest tylko tekstowa i tylko w narożniku.
+- **Najkrótsza ważność certyfikatu (15 min) i nowoczesna kryptografia (ECDSA):** Cencert.
+- **mSzafir:** solidny podpis ze znacznikiem czasu, ale bez danych do walidacji długoterminowej i z dużą grafiką JPEG.
