@@ -19,7 +19,7 @@ PAdES format, cryptography, certificates, timestamps, long-term validation data 
 4. **The trusted signature is a seal of the Ministry of Digital Affairs**, not a signature of the person. The signer's data (including the PESEL national ID number and the ePUAP login) is stored as plain text in the `/Reason` field (PAdES) or in the signed `PodpisZP` element (XAdES). In all three formats the signature fails strict RSA verification in OpenSSL (missing `NULL` parameter in `DigestInfo`), although the digests match.
 5. **The personal signature** in mObywatel and eDO App uses the same key from the ID card chip (ECDSA P-384), without a timestamp. The mObywatel version adds a `signing-time` attribute, which the PAdES baseline profile does not allow, so it formally falls outside that profile.
 
-![Signature stamp positions](grafiki/signature-positions.png)
+![Signature stamp positions](images/signature-positions-en.png)
 
 ## Contents
 
@@ -29,11 +29,11 @@ PAdES format, cryptography, certificates, timestamps, long-term validation data 
 | [docs/en/technical-comparison.md](docs/en/technical-comparison.md) | Detailed technical results |
 | [docs/en/functional-comparison.md](docs/en/functional-comparison.md) | Comparison from the user's perspective |
 | [docs/en/methodology.md](docs/en/methodology.md) | Test procedure, limitations and privacy |
-| [dokument-testowy/](dokument-testowy/) | Reference PDF, the script that generates it, and its SHA-256 |
-| [narzedzia/analiza_podpisow.py](narzedzia/analiza_podpisow.py) | PDF signature analysis script (masks personal data; output keys are in Polish) |
-| [narzedzia/analiza_xades.py](narzedzia/analiza_xades.py) | XAdES signature analysis script (prints no personal data) |
+| [test-document/](test-document/) | Reference PDF, the script that generates it, and its SHA-256 |
+| [tools/analyze_pdf_signatures.py](tools/analyze_pdf_signatures.py) | PDF signature analysis script (masks personal data; output keys are in Polish) |
+| [tools/analyze_xades.py](tools/analyze_xades.py) | XAdES signature analysis script (prints no personal data) |
 
-The Polish versions of the documents are in [docs/](docs/).
+The Polish versions of the documents are in [docs/pl/](docs/pl/).
 
 ## Why are the signed files not included?
 
@@ -44,16 +44,16 @@ the analysis results and the SHA-256 digests of the signed files. Details: [docs
 ## How to repeat the test
 
 ```bash
-pip install -r narzedzia/requirements.txt
+pip install -r tools/requirements.txt
 
-# 1. generate the reference document (or use the file from dokument-testowy/)
-(cd dokument-testowy && python3 generuj_dokument_testowy.py && sha256sum -c SHA256SUMS)
+# 1. generate the reference document (or use the file from test-document/)
+(cd test-document && python3 generate_test_document.py && sha256sum -c SHA256SUMS)
 
-# 2. sign separate copies of it and save them e.g. in podpisane/ (ignored by git)
+# 2. sign separate copies of it and save them e.g. in signed/ (ignored by git)
 
 # 3. analyse
-python3 narzedzia/analiza_podpisow.py dokument-testowy/qes_test_document.pdf podpisane/*.pdf > wynik.json
-python3 narzedzia/analiza_xades.py dokument-testowy/qes_test_document.pdf podpisane/*.xml > wynik-xades.json
+python3 tools/analyze_pdf_signatures.py test-document/qes_test_document.pdf signed/*.pdf > result.json
+python3 tools/analyze_xades.py test-document/qes_test_document.pdf signed/*.xml > result-xades.json
 ```
 
 The generator uses DejaVu fonts from `/usr/share/fonts/truetype/dejavu/` (package `fonts-dejavu-core`).

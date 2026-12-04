@@ -3,7 +3,7 @@
 Technical analysis of signatures in PDF files (PAdES / PKCS#7).
 
 Użycie / usage:
-    python3 analiza_podpisow.py ORYGINAL.pdf PODPISANY1.pdf [PODPISANY2.pdf ...] > wynik.json
+    python3 analyze_pdf_signatures.py ORYGINAL.pdf PODPISANY1.pdf [PODPISANY2.pdf ...] > result.json
 
 EN: Works offline (no OCSP/CRL lookups). The signer's personal data (name, PESEL,
 certificate serial number, personal key fingerprint, /Reason) is masked in the output.

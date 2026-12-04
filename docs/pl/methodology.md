@@ -1,17 +1,17 @@
 # Metodologia, ograniczenia i prywatność
 
-🇵🇱 **Polski** | 🇬🇧 [English](en/methodology.md)
+🇵🇱 **Polski** | 🇬🇧 [English](../en/methodology.md)
 
 ## Przebieg testu
 
-1. Wygenerowano wzorcowy dokument `dokument-testowy/qes_test_document.pdf` skryptem
-   [`generuj_dokument_testowy.py`](../dokument-testowy/generuj_dokument_testowy.py) (ReportLab 5.0.1, fonty DejaVu).
+1. Wygenerowano wzorcowy dokument `test-document/qes_test_document.pdf` skryptem
+   [`generate_test_document.py`](../../test-document/generate_test_document.py) (ReportLab 5.0.1, fonty DejaVu).
    Skrypt daje plik identyczny co do bajtu (SHA-256 `b4e505fa323195060e2933df3ed719289d144c7a4a88285036c9f7a9feb8098c`).
 2. Osobną kopię wzorca podpisano 30.11.2026:
    - u każdego z pięciu dostawców QES przez stronę podpis.mobywatel.gov.pl (z potwierdzeniem w aplikacji mObywatel i e-dowodem przez NFC),
    - podpisem osobistym w aplikacji mObywatel („Podpisz dokument”) i w aplikacji eDO App,
    - podpisem zaufanym na podpis.gov.pl w trzech formatach: PAdES, XAdES otaczający i XAdES otoczony.
-3. Pliki PDF przeanalizowano skryptem [`narzedzia/analiza_podpisow.py`](../narzedzia/analiza_podpisow.py), a pliki XAdES skryptem [`narzedzia/analiza_xades.py`](../narzedzia/analiza_xades.py).
+3. Pliki PDF przeanalizowano skryptem [`tools/analyze_pdf_signatures.py`](../../tools/analyze_pdf_signatures.py), a pliki XAdES skryptem [`tools/analyze_xades.py`](../../tools/analyze_xades.py).
 
 ## Jak ocenić poziom PAdES
 
@@ -32,6 +32,15 @@ Poziomy w raporcie to ocena na podstawie struktury pliku, a nie wynik certyfikow
 - Funkcje opisane w artykule Informatyka Zakładowego (np. wysyłka e-mailem) nie były osobno weryfikowane.
 
 Do pełnej walidacji można użyć demonstracyjnego walidatora Komisji Europejskiej (EU DSS) lub Adobe Acrobat Reader.
+
+## Jak sprawdzić podpis zaufany w EU DSS i Adobe
+
+Nasza analiza wykazała, że podpis RSA w podpisie zaufanym nie przechodzi ścisłej weryfikacji OpenSSL (brak `NULL` w `DigestInfo`).
+Czy akceptują go walidatory, z których korzystają ludzie i urzędy, można sprawdzić tak:
+
+1. **EU DSS (walidator referencyjny Komisji Europejskiej).** Najbezpieczniej uruchomić go lokalnie: pobrać pakiet demonstracyjny DSS (wersja standalone lub *dss-demo-bundle*) ze strony projektu DSS i otworzyć „Validate a signature”. Wersja online (`ec.europa.eu/digital-building-blocks/DSS/webapp-demo/validation`) też działa, ale wysyła plik na serwery Komisji Europejskiej – podpisany plik zawiera PESEL. W raporcie szczegółowym (*Detailed report*) należy sprawdzić blok *Cryptographic verification* / *Signature intact*: wynik `PASSED` oznacza, że DSS akceptuje taki `DigestInfo`.
+2. **Adobe Acrobat Reader.** Otworzyć PDF, panel „Podpisy”, „Weryfikuj wszystkie”. Komunikat o zmodyfikowanym lub uszkodzonym dokumencie oznaczałby odrzucenie podpisu, a „Dokument nie został zmodyfikowany” – akceptację kryptograficzną. Status tożsamości (zaufany / nieznany) to osobna kwestia: zależy od włączenia list zaufania UE w *Preferencje → Menedżer zaufania*.
+3. Pliki XAdES można sprawdzić w EU DSS tak samo jak PDF; Adobe ich nie obsługuje.
 
 ## Prywatność
 

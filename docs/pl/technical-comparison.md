@@ -1,14 +1,14 @@
 # Porównanie techniczne podpisów
 
-🇵🇱 **Polski** | 🇬🇧 [English](en/technical-comparison.md)
+🇵🇱 **Polski** | 🇬🇧 [English](../en/technical-comparison.md)
 
 Wyniki analizy plików podpisanych 30.11.2026 (ok. 23:00–23:50 czasu polskiego).
-Każdy plik powstał z tego samego wzorca `dokument-testowy/qes_test_document.pdf`
+Każdy plik powstał z tego samego wzorca `test-document/qes_test_document.pdf`
 (SHA-256 `b4e505fa…098c`, 67 037 bajtów), więc różnice wynikają wyłącznie z procesu podpisu.
 
-Analizę wykonano narzędziem [`narzedzia/analiza_podpisow.py`](../narzedzia/analiza_podpisow.py)
+Analizę wykonano narzędziem [`tools/analyze_pdf_signatures.py`](../../tools/analyze_pdf_signatures.py)
 (pyHanko, pikepdf, asn1crypto), **offline** – bez sprawdzania statusu certyfikatów w sieci.
-Opis metody i ograniczeń: [metodologia.md](metodologia.md).
+Opis metody i ograniczeń: [methodology.md](methodology.md).
 
 Skróty w tabelach:
 
@@ -86,7 +86,7 @@ Skrót dokumentu w podpisie zaufanym jest poprawny, a po odszyfrowaniu podpisu R
 atrybutów. Jednak struktura `DigestInfo` w podpisie PKCS#1 v1.5 **nie zawiera parametru `NULL`** w identyfikatorze
 algorytmu SHA-256 (`30 2f 30 0b 06 09 …` zamiast typowego `30 31 30 0d 06 09 … 05 00`).
 Ścisłe implementacje (OpenSSL przez bibliotekę `cryptography`, pyHanko) odrzucają taki podpis jako niepoprawny.
-Inne walidatory mogą go akceptować. Warto to sprawdzić w walidatorze referencyjnym (EU DSS) – patrz [metodologia.md](metodologia.md). Ta sama cecha występuje w podpisach XAdES – patrz [punkt 10](#10-podpis-zaufany-w-formacie-xades).
+Inne walidatory mogą go akceptować. Warto to sprawdzić w walidatorze referencyjnym (EU DSS) – patrz [methodology.md](methodology.md). Ta sama cecha występuje w podpisach XAdES – patrz [punkt 10](#10-podpis-zaufany-w-formacie-xades).
 
 ## 4. Certyfikat podpisującego
 
@@ -108,7 +108,7 @@ Co z tego wynika:
 - **mSzafir** jako jedyny wpisuje limit wartości transakcji (`QcLimitValue`, zakodowany jako 1 × 10⁴ PLN).
 - **Cencert i SIGILLUM** nie wpisują identyfikatora polityki ETSI (`QCP-n-qscd`), tylko własne OID-y polityk.
 - **Certyfikat SIGILLUM** nie zawiera w podmiocie atrybutu kraju (`C`), pozostałe zawierają `C=PL`.
-- **Wszystkie certyfikaty osobiste** (QES i podpis osobisty) zawierają w polu `serialNumber` identyfikator `PNOPL-<PESEL>` oraz imię i nazwisko. Patrz [metodologia.md](metodologia.md#prywatność).
+- **Wszystkie certyfikaty osobiste** (QES i podpis osobisty) zawierają w polu `serialNumber` identyfikator `PNOPL-<PESEL>` oraz imię i nazwisko. Patrz [methodology.md](methodology.md#prywatność).
 - **Podpis zaufany** nie jest podpisem osoby: podpis kryptograficzny składa Ministerstwo Cyfryzacji certyfikatem „Minister do spraw informatyzacji - pieczęć podpisu zaufanego” (polityka QCP-l, czyli certyfikat kwalifikowany dla osoby prawnej, bez `QcSSCD`). Dane osoby (imię, nazwisko, PESEL i login ePUAP opisany jako „PZ ID”) są zapisane tekstem w polu `/Reason` słownika podpisu, a imię i nazwisko także w polu `/Name`.
 - **Podpis osobisty** w mObywatelu i w eDO App używa tego samego klucza z dowodu osobistego (identyczny klucz publiczny w obu plikach). Certyfikat nie ma QCStatements, więc nie jest certyfikatem kwalifikowanym.
 
@@ -151,7 +151,7 @@ mSzafir i doPodpisu nie zapisują danych walidacyjnych – program do PDF musi j
 | Podpis osobisty (mObywatel) | ikona 96×96 | Roboto, okrojony | stałe miejsce w prawym górnym rogu, nachodzi na nagłówek |
 | Podpis osobisty (eDO App) | PNG 380×380 (14,4 kB) + maska 13,8 kB | – | |
 
-Położenie sygnaturek: [grafiki/polozenie-podpisow.png](../grafiki/polozenie-podpisow.png).
+Położenie sygnaturek: [images/signature-positions-pl.png](../../images/signature-positions-pl.png).
 
 ## 8. Porównanie z artykułem Informatyka Zakładowego
 
@@ -187,7 +187,7 @@ Same pliki nie są publikowane (zawierają dane osobowe), ale ich skróty pozwal
 ## 10. Podpis zaufany w formacie XAdES
 
 Na podpis.gov.pl ten sam wzorzec podpisano też jako XAdES otaczający i XAdES otoczony.
-Pliki przeanalizowano skryptem [`narzedzia/analiza_xades.py`](../narzedzia/analiza_xades.py).
+Pliki przeanalizowano skryptem [`tools/analyze_xades.py`](../../tools/analyze_xades.py).
 
 | | XAdES otaczający (*enveloping*) | XAdES otoczony (*enveloped*) |
 |---|---|---|

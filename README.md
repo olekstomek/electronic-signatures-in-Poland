@@ -19,39 +19,39 @@ format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długotermino
 4. **Podpis zaufany to pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby. Dane podpisującego (z PESEL i loginem ePUAP) są zapisane tekstem w polu `/Reason` (PAdES) albo w podpisanym elemencie `PodpisZP` (XAdES). We wszystkich trzech formatach podpis nie przechodzi ścisłej weryfikacji RSA w OpenSSL (brak parametru `NULL` w `DigestInfo`), choć skróty się zgadzają.
 5. **Podpis osobisty** w mObywatelu i eDO App używa tego samego klucza z chipu dowodu (ECDSA P-384), bez znacznika czasu. Wersja z mObywatela dodaje atrybut `signing-time`, którego profil PAdES baseline nie dopuszcza, więc formalnie wypada poza ten profil.
 
-![Położenie sygnaturek](grafiki/polozenie-podpisow.png)
+![Położenie sygnaturek](images/signature-positions-pl.png)
 
 ## Zawartość
 
 | Ścieżka | Opis |
 |---|---|
-| [docs/rodzaje-podpisow.md](docs/rodzaje-podpisow.md) | Czym różnią się podpis kwalifikowany, osobisty i zaufany |
-| [docs/porownanie-techniczne.md](docs/porownanie-techniczne.md) | Szczegółowe wyniki analizy technicznej |
-| [docs/porownanie-funkcjonalne.md](docs/porownanie-funkcjonalne.md) | Porównanie z perspektywy użytkownika |
-| [docs/metodologia.md](docs/metodologia.md) | Przebieg testu, ograniczenia i kwestie prywatności |
-| [dokument-testowy/](dokument-testowy/) | Wzorcowy PDF, skrypt, który go generuje, i suma SHA-256 |
-| [narzedzia/analiza_podpisow.py](narzedzia/analiza_podpisow.py) | Skrypt do analizy podpisów w PDF (maskuje dane osobowe) |
-| [narzedzia/analiza_xades.py](narzedzia/analiza_xades.py) | Skrypt do analizy podpisów XAdES (nie wypisuje danych osobowych) |
+| [docs/pl/signature-types.md](docs/pl/signature-types.md) | Czym różnią się podpis kwalifikowany, osobisty i zaufany |
+| [docs/pl/technical-comparison.md](docs/pl/technical-comparison.md) | Szczegółowe wyniki analizy technicznej |
+| [docs/pl/functional-comparison.md](docs/pl/functional-comparison.md) | Porównanie z perspektywy użytkownika |
+| [docs/pl/methodology.md](docs/pl/methodology.md) | Przebieg testu, ograniczenia i kwestie prywatności |
+| [test-document/](test-document/) | Wzorcowy PDF, skrypt, który go generuje, i suma SHA-256 |
+| [tools/analyze_pdf_signatures.py](tools/analyze_pdf_signatures.py) | Skrypt do analizy podpisów w PDF (maskuje dane osobowe) |
+| [tools/analyze_xades.py](tools/analyze_xades.py) | Skrypt do analizy podpisów XAdES (nie wypisuje danych osobowych) |
 
 ## Dlaczego nie ma tu podpisanych plików?
 
 Każdy podpisany plik zawiera imię, nazwisko i **PESEL** podpisującego (w certyfikacie albo w treści podpisu).
 Tych danych nie da się usunąć bez unieważnienia podpisu, dlatego repozytorium zawiera tylko wzorzec,
-wyniki analizy i skróty SHA-256 podpisanych plików. Szczegóły: [docs/metodologia.md](docs/metodologia.md#prywatność).
+wyniki analizy i skróty SHA-256 podpisanych plików. Szczegóły: [docs/pl/methodology.md](docs/pl/methodology.md#prywatność).
 
 ## Jak powtórzyć test
 
 ```bash
-pip install -r narzedzia/requirements.txt
+pip install -r tools/requirements.txt
 
-# 1. wygeneruj wzorzec (lub użyj gotowego pliku z katalogu dokument-testowy)
-(cd dokument-testowy && python3 generuj_dokument_testowy.py && sha256sum -c SHA256SUMS)
+# 1. wygeneruj wzorzec (lub użyj gotowego pliku z katalogu test-document)
+(cd test-document && python3 generate_test_document.py && sha256sum -c SHA256SUMS)
 
-# 2. podpisz osobne kopie wzorca, zapisz je np. w katalogu podpisane/ (ignorowanym przez git)
+# 2. podpisz osobne kopie wzorca, zapisz je np. w katalogu signed/ (ignorowanym przez git)
 
 # 3. przeanalizuj
-python3 narzedzia/analiza_podpisow.py dokument-testowy/qes_test_document.pdf podpisane/*.pdf > wynik.json
-python3 narzedzia/analiza_xades.py dokument-testowy/qes_test_document.pdf podpisane/*.xml > wynik-xades.json
+python3 tools/analyze_pdf_signatures.py test-document/qes_test_document.pdf signed/*.pdf > result.json
+python3 tools/analyze_xades.py test-document/qes_test_document.pdf signed/*.xml > result-xades.json
 ```
 
 Skrypt generujący wzorzec korzysta z fontów DejaVu z `/usr/share/fonts/truetype/dejavu/` (pakiet `fonts-dejavu-core`).

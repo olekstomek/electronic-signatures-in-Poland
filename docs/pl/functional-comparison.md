@@ -1,6 +1,6 @@
 # Porównanie funkcjonalne
 
-🇵🇱 **Polski** | 🇬🇧 [English](en/functional-comparison.md)
+🇵🇱 **Polski** | 🇬🇧 [English](../en/functional-comparison.md)
 
 Wnioski z testu (30.11.2026), uzupełnione o obserwacje z artykułu
 [Informatyka Zakładowego](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
@@ -30,12 +30,12 @@ Uwagi:
 | | Podpis osobisty – mObywatel | Podpis osobisty – eDO App | Podpis zaufany – podpis.gov.pl |
 |---|---|---|---|
 | Sygnaturka | ikona + tekst | grafika | grafika „Podpis zaufany” |
-| Wybór miejsca | ✗ (prawy górny róg, nachodzi na nagłówek dokumentu) | ✓ | w teście prawy górny róg (nachodzi na nagłówek); według gov.pl miejsce można zmienić w podglądzie dokumentu |
+| Wybór miejsca | ✗ – stały prawy górny róg, nachodzi na nagłówek dokumentu (brak możliwości zmiany potwierdzony przez autora testu) | ✓ | w teście prawy górny róg (nachodzi na nagłówek); według gov.pl miejsce można zmienić w podglądzie dokumentu |
 | Limit pliku | PDF do 10 MB | – | do 25 MB, do 5 plików |
 | Formaty | PAdES | PAdES | PAdES, XAdES otoczony, XAdES otaczający i inne |
 | Znacznik czasu | ✗ | ✗ | ✗ |
 
-Podpis zaufany w formatach XAdES (otaczający i otoczony) daje plik XML z osadzonym PDF zamiast podpisanego PDF – do otwarcia dokumentu trzeba go wyodrębnić (na podpis.gov.pl: dodać plik i wybrać „Pobierz plik źródłowy”). Szczegóły techniczne: [porownanie-techniczne.md](porownanie-techniczne.md#10-podpis-zaufany-w-formacie-xades).
+Podpis zaufany w formatach XAdES (otaczający i otoczony) daje plik XML z osadzonym PDF zamiast podpisanego PDF – do otwarcia dokumentu trzeba go wyodrębnić (na podpis.gov.pl: dodać plik i wybrać „Pobierz plik źródłowy”). Szczegóły techniczne: [technical-comparison.md](technical-comparison.md#10-podpis-zaufany-w-formacie-xades).
 
 ## Którego dostawcę QES wybrać?
 

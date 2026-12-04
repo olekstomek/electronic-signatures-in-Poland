@@ -1,12 +1,12 @@
 # Technical comparison of signatures
 
-🇵🇱 [Polski](../porownanie-techniczne.md) | 🇬🇧 **English**
+🇵🇱 [Polski](../pl/technical-comparison.md) | 🇬🇧 **English**
 
 Results of the analysis of files signed on 30 Nov 2026 (approx. 23:00–23:50 Polish time).
-Every file was produced from the same reference document `dokument-testowy/qes_test_document.pdf`
+Every file was produced from the same reference document `test-document/qes_test_document.pdf`
 (SHA-256 `b4e505fa…098c`, 67,037 bytes), so the differences come only from the signing process.
 
-The analysis used [`narzedzia/analiza_podpisow.py`](../../narzedzia/analiza_podpisow.py)
+The analysis used [`tools/analyze_pdf_signatures.py`](../../tools/analyze_pdf_signatures.py)
 (pyHanko, pikepdf, asn1crypto) **offline** – certificate status was not checked online.
 Method and limitations: [methodology.md](methodology.md).
 
@@ -155,7 +155,7 @@ mSzafir and doPodpisu store no validation data – the PDF reader has to fetch i
 | Personal (mObywatel) | 96×96 icon | Roboto, subset | fixed position, top-right corner, overlaps the header |
 | Personal (eDO App) | PNG 380×380 (14.4 kB) + mask 13.8 kB | – | |
 
-Stamp positions: [grafiki/signature-positions.png](../../grafiki/signature-positions.png).
+Stamp positions: [images/signature-positions-en.png](../../images/signature-positions-en.png).
 
 ## 8. Comparison with the Informatyk Zakładowy article
 
@@ -191,7 +191,7 @@ The files themselves are not published (they contain personal data), but their d
 ## 10. Trusted signature in XAdES format
 
 On podpis.gov.pl the same reference document was also signed as enveloping XAdES (*XAdES otaczający*) and enveloped XAdES (*XAdES otoczony*).
-The files were analysed with [`narzedzia/analiza_xades.py`](../../narzedzia/analiza_xades.py).
+The files were analysed with [`tools/analyze_xades.py`](../../tools/analyze_xades.py).
 
 | | Enveloping XAdES | Enveloped XAdES |
 |---|---|---|

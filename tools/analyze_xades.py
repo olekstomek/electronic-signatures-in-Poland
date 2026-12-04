@@ -3,7 +3,7 @@
 XAdES signature analysis (e.g. the trusted signature from podpis.gov.pl).
 
 Użycie / usage:
-    python3 analiza_xades.py ORYGINAL.pdf PODPIS1.xml [PODPIS2.xml ...] > wynik.json
+    python3 analyze_xades.py ORYGINAL.pdf PODPIS1.xml [PODPIS2.xml ...] > result.json
 
 Sprawdza offline: skróty referencji, wartość podpisu RSA (ściśle oraz samą zgodność skrótu),
 zgodność osadzonego pliku z oryginałem i strukturę właściwości XAdES.

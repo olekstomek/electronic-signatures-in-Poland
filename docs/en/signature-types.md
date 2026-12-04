@@ -1,6 +1,6 @@
 # Types of electronic signatures in Poland
 
-🇵🇱 [Polski](../rodzaje-podpisow.md) | 🇬🇧 **English**
+🇵🇱 [Polski](../pl/signature-types.md) | 🇬🇧 **English**
 
 The test compared three kinds of signature that a citizen can make for free.
 The easiest way to tell them apart is to ask: **whose key signs the document, and who vouches for the identity?**

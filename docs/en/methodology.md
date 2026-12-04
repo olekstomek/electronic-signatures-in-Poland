@@ -1,17 +1,17 @@
 # Methodology, limitations and privacy
 
-🇵🇱 [Polski](../metodologia.md) | 🇬🇧 **English**
+🇵🇱 [Polski](../pl/methodology.md) | 🇬🇧 **English**
 
 ## Test procedure
 
-1. The reference document `dokument-testowy/qes_test_document.pdf` was generated with
-   [`generuj_dokument_testowy.py`](../../dokument-testowy/generuj_dokument_testowy.py) (ReportLab 5.0.1, DejaVu fonts).
+1. The reference document `test-document/qes_test_document.pdf` was generated with
+   [`generate_test_document.py`](../../test-document/generate_test_document.py) (ReportLab 5.0.1, DejaVu fonts).
    The script produces a byte-identical file (SHA-256 `b4e505fa323195060e2933df3ed719289d144c7a4a88285036c9f7a9feb8098c`).
 2. A separate copy of the reference document was signed on 30 Nov 2026:
    - with each of the five QES providers via podpis.mobywatel.gov.pl (approved in the mObywatel app with the e-ID card over NFC),
    - with the personal signature in the mObywatel app ("Podpisz dokument") and in eDO App,
    - with the trusted signature on podpis.gov.pl in three formats: PAdES, enveloping XAdES and enveloped XAdES.
-3. The PDF files were analysed with [`narzedzia/analiza_podpisow.py`](../../narzedzia/analiza_podpisow.py) and the XAdES files with [`narzedzia/analiza_xades.py`](../../narzedzia/analiza_xades.py).
+3. The PDF files were analysed with [`tools/analyze_pdf_signatures.py`](../../tools/analyze_pdf_signatures.py) and the XAdES files with [`tools/analyze_xades.py`](../../tools/analyze_xades.py).
 
 ## How the PAdES level was assessed
 
@@ -32,6 +32,15 @@ The levels in this report are an assessment based on the file structure, not the
 - Features described in the Informatyk Zakładowy article (e.g. e-mail delivery) were not verified separately.
 
 For full validation, use the European Commission's demo validator (EU DSS) or Adobe Acrobat Reader.
+
+## How to check the trusted signature in EU DSS and Adobe
+
+Our analysis showed that the RSA signature in the trusted signature fails strict OpenSSL verification (no `NULL` in `DigestInfo`).
+Whether the validators used by people and authorities accept it can be checked as follows:
+
+1. **EU DSS (the European Commission's reference validator).** The safest option is to run it locally: download the DSS demonstration package (standalone version or *dss-demo-bundle*) from the DSS project page and open "Validate a signature". The online version (`ec.europa.eu/digital-building-blocks/DSS/webapp-demo/validation`) also works, but it sends the file to European Commission servers – and the signed file contains the PESEL. In the *Detailed report*, check the *Cryptographic verification* / *Signature intact* block: `PASSED` means DSS accepts this `DigestInfo`.
+2. **Adobe Acrobat Reader.** Open the PDF, the "Signatures" panel, "Validate all". A message about a modified or corrupted document would mean the signature is rejected; "Document has not been modified" means it is accepted cryptographically. The identity status (trusted / unknown) is a separate matter: it depends on enabling the EU trusted lists in *Preferences → Trust Manager*.
+3. XAdES files can be checked in EU DSS the same way as PDFs; Adobe does not support them.
 
 ## Privacy
 

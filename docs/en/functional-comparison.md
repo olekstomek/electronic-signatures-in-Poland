@@ -1,6 +1,6 @@
 # Functional comparison
 
-🇵🇱 [Polski](../porownanie-funkcjonalne.md) | 🇬🇧 **English**
+🇵🇱 [Polski](../pl/functional-comparison.md) | 🇬🇧 **English**
 
 Findings from the test (30 Nov 2026), complemented with observations from the article by
 [Informatyk Zakładowy](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
@@ -30,7 +30,7 @@ Notes:
 | | Personal signature – mObywatel | Personal signature – eDO App | Trusted signature – podpis.gov.pl |
 |---|---|---|---|
 | Stamp | icon + text | image | "Podpis zaufany" image |
-| Position selectable | ✗ (top-right corner, overlaps the document header) | ✓ | top-right corner in the test (overlaps the header); according to gov.pl the position can be changed in the document preview |
+| Position selectable | ✗ – fixed top-right corner, overlaps the document header (confirmed by the test author that it cannot be changed) | ✓ | top-right corner in the test (overlaps the header); according to gov.pl the position can be changed in the document preview |
 | File limit | PDF up to 10 MB | – | up to 25 MB, up to 5 files |
 | Formats | PAdES | PAdES | PAdES, enveloped XAdES, enveloping XAdES and others |
 | Timestamp | ✗ | ✗ | ✗ |
