@@ -14,11 +14,11 @@ PAdES format, cryptography, certificates, timestamps, long-term validation data 
 ## Key findings
 
 1. **Every QES provider issues a short-term certificate just before signing** (at most one minute earlier) – valid for 15 minutes (Cencert), 1 hour (SIGILLUM) or 24 hours (SimplySign, mSzafir, doPodpisu).
-2. **PAdES levels differ:** SIGILLUM and SimplySign reach B-LTA (ready for validation years from now; SimplySign without the CA certificate in the file), Cencert B-LT, mSzafir B-T, and doPodpisu uses the older `adbe.pkcs7.detached` format, outside the PAdES baseline profile.
+2. **PAdES levels differ:** SIGILLUM and SimplySign have the B-LTA structure, but only SIGILLUM contains complete data for validation years from now (SimplySign lacks the CA certificate, and its embedded CRL predates the certificate, so EU DSS did not accept it), Cencert B-LT, mSzafir B-T, and doPodpisu uses the older `adbe.pkcs7.detached` format, outside the PAdES baseline profile.
 3. **Among QES providers, file size grows by +36 kB (doPodpisu) up to +186 kB (SIGILLUM).** The causes are embedded images, a non-subset font (SIGILLUM) or a full CRL (SimplySign).
 4. **The trusted signature is a seal of the Ministry of Digital Affairs**, not a signature of the person. The signer's data (including the PESEL national ID number and the ePUAP login) is stored as plain text in the `/Reason` field (PAdES) or in the signed `PodpisZP` element (XAdES). In all three formats the signature fails strict RSA verification in OpenSSL (missing `NULL` parameter in `DigestInfo`), although the digests match.
 5. **The personal signature** in mObywatel and eDO App uses the same key from the ID card chip (ECDSA P-384), without a timestamp. The mObywatel version adds a `signing-time` attribute, which the PAdES baseline profile does not allow, so it formally falls outside that profile.
-6. **Validation in EU DSS 6.5.1 confirmed** all five qualified signatures (QESig) and the PAdES levels from the analysis. After the short-term certificates expired, Adobe Acrobat Reader fully confirmed only Cencert – details in [docs/en/validation-results.md](docs/en/validation-results.md).
+6. **Validation in EU DSS 6.5.1 confirmed** all five qualified signatures (QESig) and the PAdES levels from the analysis. Among the qualified signatures, Adobe Acrobat Reader fully confirmed only Cencert – details in [docs/en/validation-results.md](docs/en/validation-results.md).
 
 ![Signature stamp positions](images/signature-positions-en.png)
 
@@ -48,8 +48,10 @@ the analysis results and the SHA-256 digests of the signed files. Details: [docs
 ```bash
 pip install -r tools/requirements.txt
 
-# 1. generate the reference document (or use the file from test-document/)
-(cd test-document && python3 generate_test_document.py && sha256sum -c SHA256SUMS)
+# 1. (optional) check that the generator reproduces the reference file – in a temporary directory,
+#    so the file in the repository is not overwritten; the digest should match SHA256SUMS
+REPO=$PWD; (cd "$(mktemp -d)" && python3 "$REPO/test-document/generate_test_document.py" && sha256sum qes_test_document.pdf)
+cat test-document/SHA256SUMS
 
 # 2. sign separate copies of it and save them e.g. in signed/ (ignored by git)
 

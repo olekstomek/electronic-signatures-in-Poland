@@ -25,7 +25,7 @@ Abbreviations:
 
 | | Cencert | SIGILLUM | SimplySign | mSzafir | doPodpisu | Trusted (PAdES) | Personal (mObywatel) | Personal (eDO App) |
 |---|---|---|---|---|---|---|---|---|
-| Provider | Enigma SOI | PWPW | Asseco Data Systems (Certum) | KIR | EuroCert | Ministry of Digital Affairs (seal) | Ministry of the Interior (e-ID) | Ministry of the Interior (e-ID) |
+| Provider | Enigma SOI | PWPW | Asseco Data Systems (Certum) | KIR | EuroCert | Ministry of Digital Affairs (seal) | Ministry of the Interior and Administration (e-ID) | Ministry of the Interior and Administration (e-ID) |
 | Signature type | QES | QES | QES | QES | QES | trusted | personal | personal |
 | PDF format (`/SubFilter`) | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `adbe.pkcs7.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` | `ETSI.CAdES.detached` |
 | PAdES level (assessed) | **B-LT** | **B-LTA** | **B-LTA**¹ | **B-T** | outside baseline profile² | B-B | outside baseline profile³ | B-B |
@@ -37,7 +37,7 @@ Abbreviations:
 | Document timestamp (DocTS) | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | File size growth | +95,292 B | **+185,746 B** | +134,295 B | +142,892 B | +36,275 B | +43,697 B | **+29,869 B** | +51,563 B |
 
-¹ The file contains a CRL and a document timestamp, but not the CA certificate (Certum QCA G3 R35) – a validator has to fetch it online or from a trusted list.
+¹ The file contains a CRL and a document timestamp, but not the CA certificate (Certum QCA G3 R35). The embedded CRL was issued (thisUpdate 15:10 UTC) about 7 h before the signer certificate (22:08 UTC), so it cannot confirm that certificate's status – EU DSS did not accept it and fetched an OCSP response online (see [validation-results.md](validation-results.md)).
 ² No `signing-certificate-v2` attribute and the old `SubFilter` – this is a "classic" PDF signature (PKCS#7) with a timestamp, not the PAdES baseline profile.
 ³ Structured like B-B, but with the `signing-time` attribute, which the PAdES baseline profile does not allow at any level (the claimed time should be in the `/M` entry of the signature dictionary).
 
@@ -86,7 +86,7 @@ an error when a timestamp is added; too much only makes the file bigger. doPodpi
 
 The document digest in the trusted signature is correct, and decrypting the RSA signature yields the correct digest of the signed
 attributes. However, the `DigestInfo` structure in the PKCS#1 v1.5 signature **lacks the `NULL` parameter** in the SHA-256 algorithm
-identifier (`30 2f 30 0b 06 09 …` instead of the usual `30 31 30 0d 06 09 … 05 00`).
+identifier (`30 2f 30 0b 06 09 …` instead of `30 31 30 0d 06 09 … 05 00`, which RFC 8017 requires for EMSA-PKCS1-v1_5).
 Strict implementations (OpenSSL via the `cryptography` library, pyHanko) reject such a signature as invalid.
 EU DSS 6.5.1 and Adobe Acrobat Reader accept this signature – see [validation-results.md](validation-results.md).
 The same issue appears in the XAdES signatures – see [section 10](#10-trusted-signature-in-xades-format).
@@ -101,7 +101,7 @@ The same issue appears in the XAdES signatures – see [section 10](#10-trusted-
 | mSzafir | COPE SZAFIR - Kwalifikowany (KIR) | 24 h | QCP-n-qscd, `1.2.616.1.113571.1.5` | QcCompliance, **QcLimitValue = 10,000 PLN**, QcSSCD, QcPDS (pl), QcType=esign |
 | doPodpisu | Centrum Kwalifikowane EuroCert | 24 h | `1.2.616.1.113791.1.2.2`, QCP-n-qscd, `0.4.0.19431.1.1.3` | QcCompliance, QcSSCD, QcType=esign |
 | Trusted | Centrum Kwalifikowane EuroCert | 3 years | `1.2.616.1.113791.1.2.3`, QCP-l | QcCompliance only |
-| Personal | pl.ID Authorization CA (Ministry of the Interior) | approx. 10 years | `1.2.616.1.101.5.2.1.1.1.2` | none |
+| Personal | pl.ID Authorization CA (Ministry of the Interior and Administration) | approx. 10 years | `1.2.616.1.101.5.2.1.1.1.2` | none |
 
 What this means:
 
@@ -132,14 +132,14 @@ Narodowe Centrum Certyfikacji (NCCert) is the Polish national root CA operated b
 
 | | Certificates in DSS | OCSP | CRL | DocTS |
 |---|---|---|---|---|
-| Cencert | 6 (8.5 kB; incl. two CenCert QTSP CA certificates – from 2017 and 2023 – and the TSA certificate twice) | 2 (2.9 kB), both for the signer certificate, status `good` | – | – |
+| Cencert | 6 (8.5 kB; incl. two CenCert QTSP CA certificates – from 2017 and 2023 – and the TSA certificate twice) | 2 (2.9 kB) – the same response for the signer certificate stored twice, status `good` | – | – |
 | SIGILLUM | 7 (11.6 kB; full chain up to NCCert) | 2 (7.6 kB), status `good` | – | ✓ |
 | SimplySign | 2 (3.6 kB; signer and TSA) | – | 1 (**79.6 kB**, 1,636 revoked certificates) | ✓ |
 | mSzafir | – | – | – | – |
 | doPodpisu | – | – | – | – |
 
-Validation data stored in the file makes it possible to verify the signature years later, even when the OCSP/CRL servers are gone.
-SimplySign stores a full CRL instead of OCSP responses, which accounts for most of its file growth.
+Validation data stored in the file makes it possible to verify the signature years later, even when the OCSP/CRL servers are gone – provided it is complete and covers the right certificate.
+SimplySign stores a full CRL instead of OCSP responses, which accounts for most of its file growth. That CRL, however, was issued before the signer certificate, so it does not confirm its status (see footnote ¹).
 mSzafir and doPodpisu store no validation data – the PDF reader has to fetch it online.
 
 ## 7. Visible signature stamp

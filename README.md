@@ -14,11 +14,11 @@ format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długotermino
 ## Najważniejsze wnioski
 
 1. **Wszyscy dostawcy QES wystawiają certyfikat krótkoterminowy tuż przed podpisem** (najwyżej minutę wcześniej) – ważny 15 minut (Cencert), 1 godzinę (SIGILLUM) albo 24 godziny (SimplySign, mSzafir, doPodpisu).
-2. **Poziom PAdES jest różny:** SIGILLUM i SimplySign osiągają B-LTA (gotowe do weryfikacji po latach; SimplySign bez certyfikatu CA w pliku), Cencert B-LT, mSzafir B-T, a doPodpisu używa starszego formatu `adbe.pkcs7.detached`, poza profilem PAdES baseline.
+2. **Poziom PAdES jest różny:** SIGILLUM i SimplySign mają strukturę B-LTA, ale komplet danych do weryfikacji po latach zawiera tylko SIGILLUM (w SimplySign brakuje certyfikatu CA, a osadzona lista CRL pochodzi sprzed wystawienia certyfikatu, więc EU DSS jej nie uznał), Cencert B-LT, mSzafir B-T, a doPodpisu używa starszego formatu `adbe.pkcs7.detached`, poza profilem PAdES baseline.
 3. **U dostawców QES rozmiar pliku rośnie od +36 kB (doPodpisu) do +186 kB (SIGILLUM).** Przyczyną są osadzone grafiki, nieokrojony font (SIGILLUM) albo pełna lista CRL (SimplySign).
 4. **Podpis zaufany to pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby. Dane podpisującego (z PESEL i loginem ePUAP) są zapisane tekstem w polu `/Reason` (PAdES) albo w podpisanym elemencie `PodpisZP` (XAdES). We wszystkich trzech formatach podpis nie przechodzi ścisłej weryfikacji RSA w OpenSSL (brak parametru `NULL` w `DigestInfo`), choć skróty się zgadzają.
 5. **Podpis osobisty** w mObywatelu i eDO App używa tego samego klucza z chipu dowodu (ECDSA P-384), bez znacznika czasu. Wersja z mObywatela dodaje atrybut `signing-time`, którego profil PAdES baseline nie dopuszcza, więc formalnie wypada poza ten profil.
-6. **Walidacja w EU DSS 6.5.1 potwierdziła** wszystkie pięć podpisów kwalifikowanych (QESig) i poziomy PAdES z analizy. Adobe Acrobat Reader po wygaśnięciu krótkoterminowych certyfikatów w pełni potwierdził tylko Cencert – szczegóły w [docs/pl/validation-results.md](docs/pl/validation-results.md).
+6. **Walidacja w EU DSS 6.5.1 potwierdziła** wszystkie pięć podpisów kwalifikowanych (QESig) i poziomy PAdES z analizy. Spośród podpisów kwalifikowanych Adobe Acrobat Reader w pełni potwierdził tylko Cencert – szczegóły w [docs/pl/validation-results.md](docs/pl/validation-results.md).
 
 ![Położenie sygnaturek](images/signature-positions-pl.png)
 
@@ -46,8 +46,10 @@ wyniki analizy i skróty SHA-256 podpisanych plików. Szczegóły: [docs/pl/meth
 ```bash
 pip install -r tools/requirements.txt
 
-# 1. wygeneruj wzorzec (lub użyj gotowego pliku z katalogu test-document)
-(cd test-document && python3 generate_test_document.py && sha256sum -c SHA256SUMS)
+# 1. (opcjonalnie) sprawdź, czy generator odtwarza wzorzec – w katalogu tymczasowym,
+#    żeby nie nadpisać pliku z repozytorium; skrót powinien być taki jak w SHA256SUMS
+REPO=$PWD; (cd "$(mktemp -d)" && python3 "$REPO/test-document/generate_test_document.py" && sha256sum qes_test_document.pdf)
+cat test-document/SHA256SUMS
 
 # 2. podpisz osobne kopie wzorca, zapisz je np. w katalogu signed/ (ignorowanym przez git)
 

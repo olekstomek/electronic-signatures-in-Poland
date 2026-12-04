@@ -27,8 +27,8 @@ and the trusted signature like a PDF transfer confirmation that the bank seals o
 
 ## Personal signature
 
-- Requires an e-ID card with a personal signature certificate (it has to be requested in the ID application and activated on collection) and a 6-digit PIN2.
-- In the mObywatel app the service is called "Podpisz dokument" (Sign a document) and accepts PDF files of up to 10 MB. The personal signature can also be made on a computer with a card reader (PWPW's e-dowód software, incl. "E-dowód podpis elektroniczny") and in PWPW's eDO App.
+- Requires an e-ID card with a personal signature certificate (it has to be requested in the ID application and activated by setting PIN2) and a 6-digit PIN2.
+- In the mObywatel app the service is called "Podpisz dokument" (Sign a document) and accepts PDF files of up to 10 MB. The personal signature can also be made on a computer with a card reader (the e-dowód software, incl. "E-dowód podpis elektroniczny") and in PWPW's eDO App.
 - The key never leaves the ID card chip. In this test mObywatel and eDO App used the same key.
 - When used with private persons or companies, the other party has to agree to this form of signature.
 

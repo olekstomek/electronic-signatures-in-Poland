@@ -12,17 +12,19 @@ Findings from the test (30 Nov 2026), complemented with observations from the ar
 |---|---|---|---|---|---|
 | Visible stamp on the document | image | image | text only | image | image |
 | Stamp position selectable | ✓ | ✓ | 4 corners only (also per [IZ]) | ✓ | ✓ |
-| Extra confirmation in the mObywatel app | – | – | ✓ [IZ] | – | ✓ [IZ] |
-| Send the file by e-mail | link valid for 60 min [IZ] | – | – | – | attachment [IZ] |
+| Extra approval of the signature in the mObywatel app (after using the e-ID) | ? | ? | ✓ [IZ] | ? | ✓ [IZ] |
+| Send the file by e-mail | link valid for 60 min [IZ] | ? | ? | ? | attachment [IZ] |
 | Free extra | – | – | qualified validation report (WebNotarius) | – | – |
-| Long-term validation data in the file | ✓ (OCSP) | ✓ (OCSP + document timestamp) | ✓ (CRL + document timestamp) | ✗ | ✗ |
+| Long-term validation data in the file | ✓ (OCSP) | ✓ (OCSP + document timestamp) | partly (CRL predating the certificate + document timestamp) | ✗ | ✗ |
 | File size growth | +95 kB | +186 kB | +134 kB | +143 kB | **+36 kB** |
 | Certificate validity | 15 min | 1 h | 24 h | 24 h | 24 h |
+
+"?" means no data – the article does not mention it and it was not checked in this test.
 
 Notes:
 
 - **SimplySign's validation report** was confirmed in the test: the signed file came with a "qualified validation report of an electronically signed document" with a positive result, and the SHA-256 in the report matches the signed file.
-- **Cencert** did not add any stamp according to the October article. In the test of 30 Nov 2026 it already added an image stamp.
+- **Cencert** did not add any stamp according to the article (tests from 10 Oct 2026). In the test of 30 Nov 2026 it already added an image stamp.
 - **doPodpisu – time zone bug (now fixed).** On 28 Oct 2026, three days after the switch from summer to winter time, the test author reported to EuroCert that the stamp showed a time 1 h later than the actual one. In the screenshot the signing time in Adobe is `10:23:07 +01:00`, while the stamp showed `11:23` without a zone – i.e. summer time (UTC+2) instead of the current UTC+1. In the test of 30 Nov 2026 the stamp shows `23:16 +01:00`, consistent with the timestamp, and now includes the zone. On the same day as the report, EuroCert announced a "major update" with planned maintenance on 28 Oct 2026, 22:00–00:00. Whether the fix was part of that update is unknown.
 - According to press reports, the order of providers on the mObywatel selection screen is random ([superbiz.se.pl](https://superbiz.se.pl/wiadomosci/mobywatelem-podpiszesz-dokumenty-w-calej-ue-ministerstwo-cyfryzacji-oglosilo-wazna-decyzje-aa-56do-27na-m32V.html), in Polish), so it is not a recommendation.
 

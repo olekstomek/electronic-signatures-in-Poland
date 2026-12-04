@@ -35,7 +35,7 @@ Skróty w tabelach:
 | Znacznik czasu dokumentu (DocTS) | ✗ | ✓ | ✓ | ✗ | ✗ | ✗ | ✗ | ✗ |
 | Przyrost pliku | +95 292 B | **+185 746 B** | +134 295 B | +142 892 B | +36 275 B | +43 697 B | **+29 869 B** | +51 563 B |
 
-¹ Plik zawiera CRL i znacznik czasu dokumentu, ale nie zawiera certyfikatu CA (Certum QCA G3 R35) – walidator musi go pobrać z sieci lub z listy zaufania.
+¹ Plik zawiera CRL i znacznik czasu dokumentu, ale nie zawiera certyfikatu CA (Certum QCA G3 R35). Osadzona lista CRL została wydana (thisUpdate 15:10 UTC) ok. 7 h przed wystawieniem certyfikatu podpisującego (22:08 UTC), więc nie może potwierdzić jego statusu – EU DSS jej nie uznał i pobrał odpowiedź OCSP z sieci (patrz [validation-results.md](validation-results.md)).
 ² Brak atrybutu `signing-certificate-v2` i stary `SubFilter` – to „klasyczny” podpis PDF (PKCS#7) ze znacznikiem czasu, nie profil PAdES baseline.
 ³ Struktura jak B-B, ale z atrybutem `signing-time`, którego profil PAdES baseline nie dopuszcza na żadnym poziomie (czas deklarowany powinien być w polu `/M` słownika podpisu).
 
@@ -84,7 +84,7 @@ błędem przy dokładaniu znacznika czasu, zbyt duża tylko powiększa plik. Naj
 
 Skrót dokumentu w podpisie zaufanym jest poprawny, a po odszyfrowaniu podpisu RSA otrzymujemy prawidłowy skrót
 atrybutów. Jednak struktura `DigestInfo` w podpisie PKCS#1 v1.5 **nie zawiera parametru `NULL`** w identyfikatorze
-algorytmu SHA-256 (`30 2f 30 0b 06 09 …` zamiast typowego `30 31 30 0d 06 09 … 05 00`).
+algorytmu SHA-256 (`30 2f 30 0b 06 09 …` zamiast `30 31 30 0d 06 09 … 05 00`, którego dla EMSA-PKCS1-v1_5 wymaga RFC 8017).
 Ścisłe implementacje (OpenSSL przez bibliotekę `cryptography`, pyHanko) odrzucają taki podpis jako niepoprawny.
 EU DSS 6.5.1 i Adobe Acrobat Reader akceptują ten podpis – patrz [validation-results.md](validation-results.md). Ta sama cecha występuje w podpisach XAdES – patrz [punkt 10](#10-podpis-zaufany-w-formacie-xades).
 
@@ -123,19 +123,20 @@ Co z tego wynika:
 | doPodpisu | EuroCert QTSA RSA 2024 | Narodowe Centrum Certyfikacji | RSA 4096 | `1.2.616.1.113791.1.2.9` |
 
 Każdy dostawca QES używa własnego TSA. Wszystkie znaczniki liczą skrót SHA-256. doPodpisu podaje czas z dokładnością do milisekund.
+Narodowe Centrum Certyfikacji (NCCert) to polski główny urząd certyfikacji prowadzony przez Narodowy Bank Polski.
 
 ## 6. Długoterminowa walidacja (LTV)
 
 | | Certyfikaty w DSS | OCSP | CRL | DocTS |
 |---|---|---|---|---|
-| Cencert | 6 (8,5 kB; m.in. dwa certyfikaty CenCert QTSP CA – z 2017 i 2023 r. – oraz dwukrotnie certyfikat TSA) | 2 (2,9 kB), oba dla certyfikatu podpisującego, status `good` | – | – |
+| Cencert | 6 (8,5 kB; m.in. dwa certyfikaty CenCert QTSP CA – z 2017 i 2023 r. – oraz dwukrotnie certyfikat TSA) | 2 (2,9 kB) – ta sama odpowiedź dla certyfikatu podpisującego zapisana dwukrotnie, status `good` | – | – |
 | SIGILLUM | 7 (11,6 kB; cały łańcuch z NCCert) | 2 (7,6 kB), status `good` | – | ✓ |
 | SimplySign | 2 (3,6 kB; podpisujący i TSA) | – | 1 (**79,6 kB**, 1 636 unieważnionych certyfikatów) | ✓ |
 | mSzafir | – | – | – | – |
 | doPodpisu | – | – | – | – |
 
-Dane walidacyjne zapisane w pliku pozwalają sprawdzić podpis po latach, nawet gdy serwery OCSP/CRL przestaną działać.
-SimplySign wybiera pełną listę CRL zamiast odpowiedzi OCSP, co odpowiada za większość przyrostu pliku.
+Dane walidacyjne zapisane w pliku pozwalają sprawdzić podpis po latach, nawet gdy serwery OCSP/CRL przestaną działać – o ile są kompletne i dotyczą właściwego certyfikatu.
+SimplySign wybiera pełną listę CRL zamiast odpowiedzi OCSP, co odpowiada za większość przyrostu pliku. Ta lista została jednak wydana przed wystawieniem certyfikatu podpisującego, więc nie potwierdza jego statusu (patrz przypis ¹).
 mSzafir i doPodpisu nie zapisują danych walidacyjnych – program do PDF musi je pobrać z sieci.
 
 ## 7. Wygląd podpisu (sygnaturka)

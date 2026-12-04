@@ -27,8 +27,8 @@ a podpis zaufany jak potwierdzenie przelewu w PDF, które bank podpisuje swoją 
 
 ## Podpis osobisty
 
-- Wymaga e-dowodu z certyfikatem podpisu osobistego (trzeba o niego poprosić we wniosku o dowód i aktywować go przy odbiorze) oraz 6-cyfrowego kodu PIN2.
-- W aplikacji mObywatel usługa nazywa się „Podpisz dokument” i obsługuje pliki PDF do 10 MB. Podpis osobisty można też złożyć na komputerze z czytnikiem (oprogramowanie e-dowód od PWPW, m.in. „E-dowód podpis elektroniczny”) oraz w aplikacji eDO App od PWPW.
+- Wymaga e-dowodu z certyfikatem podpisu osobistego (trzeba o niego poprosić we wniosku o dowód i aktywować go, nadając PIN2) oraz 6-cyfrowego kodu PIN2.
+- W aplikacji mObywatel usługa nazywa się „Podpisz dokument” i obsługuje pliki PDF do 10 MB. Podpis osobisty można też złożyć na komputerze z czytnikiem (oprogramowanie e-dowód, m.in. „E-dowód podpis elektroniczny”) oraz w aplikacji eDO App od PWPW.
 - Klucz nie opuszcza chipu dowodu. W teście mObywatel i eDO App użyły tego samego klucza.
 - Używany wobec osób i firm prywatnych wymaga zgody drugiej strony na taką formę podpisu.
 

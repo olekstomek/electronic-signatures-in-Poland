@@ -4,7 +4,7 @@
 
 On 4 Dec 2026 the same files were checked in two validators:
 
-- **EU DSS 6.5.1** – the European Commission's local *standalone* application (the files were not sent to Commission servers), with the current EU trusted lists (LOTL) downloaded at start-up,
+- **EU DSS 6.5.1** – the European Commission's local *standalone* application (the files were not sent to Commission servers), with the current EU trusted lists (LOTL) downloaded before validation (the Polish list loaded correctly),
 - **Adobe Acrobat Reader** with the EU trusted lists (EUTL) enabled.
 
 Validation took place 4 days after signing, so the certificates valid for 15 min – 24 h had already expired. This is a good test of whether a signature "outlives" its certificate.
@@ -30,7 +30,7 @@ DSS labels: **QESig** – qualified electronic signature, **AdESealQC** – adva
 
 ¹ Only because on the test computer the signer's certificate had been added manually to Adobe's trusted certificates ("directly trusted … trust anchor"). By default Adobe does not know the issuer (pl.ID Authorization CA).
 
-For all files both validators confirmed that the document has not been modified since signing.
+For all PDF files both validators, and for the XAdES files EU DSS, confirmed that the document has not been modified since signing.
 
 ## What the validators confirmed
 
@@ -38,6 +38,7 @@ For all files both validators confirmed that the document has not been modified 
 - **The mObywatel personal signature is outside the baseline profile.** DSS classifies it as `PAdES-BES` and warns: "signing-time attribute shall not be present for PAdES-BASELINE-B signature".
 - **The enveloped XAdES is outside the baseline profile.** DSS classifies it as `XAdES-EPES` (it contains a `SignaturePolicyIdentifier` element) and warns: "DataObjectFormat shall be generated for each signed data for XAdES-BASELINE-B signature".
 - **The trusted signature is a seal, not a personal signature** – DSS qualifies it as `AdESealQC`.
+- **SIGILLUM's short-term certificate does not need a status check.** DSS reports: "The revocation data check has been skipped for the certificate!", which corresponds to the `valassured-ST-certs` extension.
 
 ## What analysis alone could not settle
 
@@ -46,6 +47,8 @@ For all files both validators confirmed that the document has not been modified 
 
 ## Practical conclusions
 
-- **Validation data inside the file really matters.** Adobe fully confirmed only Cencert (B-LT with certificates and OCSP in the file). mSzafir (B-T, no validation data) got the status "unknown": the 24-hour certificate had expired and the file has no information about its status. For doPodpisu (also without validation data) DSS warned that the downloaded CRL was issued after the certificate had expired.
-- **Adobe did not recognise the SIGILLUM, SimplySign and doPodpisu certificates as trusted**, although DSS with the current trusted lists confirmed them as qualified. The cause was not established. A possible explanation is an outdated copy of the trusted lists in Adobe or the way Adobe builds the certification path, but this was not verified.
+- **Validation data inside the file really matters.** Among the qualified signatures, Adobe fully confirmed only Cencert (B-LT with certificates and OCSP in the file). mSzafir (B-T, no validation data) got the status "unknown": the 24-hour certificate had expired and the file has no information about its status. For doPodpisu (also without validation data) DSS warned that the downloaded CRL was issued after the certificate had expired – it still accepted it, because the EuroCert CRL has the ExpiredCertsOnCRL extension (the list also covers expired certificates).
+- **Embedded data must cover the right certificate.** DSS used the OCSP responses stored in the Cencert and SIGILLUM files. It did not accept the CRL embedded by SimplySign, because it was issued before the signer certificate, and fetched an OCSP response online instead. SimplySign's result therefore depended on the OCSP server being available on the day of validation.
+- **A trusted signature without a timestamp can only be verified for a limited time.** Adobe states that the signature "will expire" after 12 Feb 2027, together with the seal certificate, and DSS gives the same date as the maximum validity time.
+- **Adobe did not recognise the SIGILLUM, SimplySign and doPodpisu certificates as trusted**, although DSS with the current trusted lists confirmed them as qualified. The cause was not established, but there is a pattern: Adobe did not trust the three providers whose CA certificates are the newest (Certum QCA G3 R35 from Dec 2024, EuroCert QCA06 from May 2025, CUZ Sigillum QCA2 from Mar 2026), and it did trust signatures issued by older CAs (2017–2023: Cencert, mSzafir, the EuroCert CA used for the trusted signature). This fits the hypothesis of an outdated copy of the trusted lists in Adobe, but it was not verified.
 - **EU DSS is the more reliable tool for assessing a qualified signature** – it uses the current trusted lists and reports the qualification according to eIDAS.

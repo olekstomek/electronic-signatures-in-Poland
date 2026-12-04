@@ -4,7 +4,7 @@
 
 4.12.2026 te same pliki sprawdzono w dwóch walidatorach:
 
-- **EU DSS 6.5.1** – lokalna aplikacja *standalone* Komisji Europejskiej (pliki nie trafiły na serwery KE), z aktualnymi unijnymi listami zaufania (LOTL) pobranymi przy starcie,
+- **EU DSS 6.5.1** – lokalna aplikacja *standalone* Komisji Europejskiej (pliki nie trafiły na serwery KE), z aktualnymi unijnymi listami zaufania (LOTL) pobranymi przed walidacją (polska lista wczytała się poprawnie),
 - **Adobe Acrobat Reader** z włączonymi listami zaufania UE (EUTL).
 
 Walidacja odbyła się 4 dni po podpisaniu, więc certyfikaty ważne 15 min – 24 h były już wygasłe. To dobry test, czy podpis „przeżywa” swój certyfikat.
@@ -30,7 +30,7 @@ Oznaczenia DSS: **QESig** – kwalifikowany podpis elektroniczny, **AdESealQC** 
 
 ¹ Tylko dlatego, że na komputerze testowym certyfikat podpisującego był dodany ręcznie do zaufanych certyfikatów Adobe („directly trusted … trust anchor”). Domyślnie Adobe nie zna wystawcy (pl.ID Authorization CA).
 
-We wszystkich plikach oba walidatory potwierdziły, że dokument nie został zmieniony po podpisaniu.
+We wszystkich plikach PDF oba walidatory, a w plikach XAdES – EU DSS, potwierdziły, że dokument nie został zmieniony po podpisaniu.
 
 ## Co potwierdziły walidatory
 
@@ -38,6 +38,7 @@ We wszystkich plikach oba walidatory potwierdziły, że dokument nie został zmi
 - **Podpis osobisty z mObywatela jest poza profilem baseline.** DSS klasyfikuje go jako `PAdES-BES` i ostrzega: „signing-time attribute shall not be present for PAdES-BASELINE-B signature”.
 - **XAdES otoczony jest poza profilem baseline.** DSS klasyfikuje go jako `XAdES-EPES` (zawiera element `SignaturePolicyIdentifier`) i ostrzega: „DataObjectFormat shall be generated for each signed data for XAdES-BASELINE-B signature”.
 - **Podpis zaufany to pieczęć, nie podpis osoby** – DSS kwalifikuje go jako `AdESealQC`.
+- **Krótkoterminowy certyfikat SIGILLUM nie wymaga sprawdzania statusu.** DSS raportuje: „The revocation data check has been skipped for the certificate!”, co odpowiada rozszerzeniu `valassured-ST-certs`.
 
 ## Czego nie dało się rozstrzygnąć samą analizą
 
@@ -46,6 +47,8 @@ We wszystkich plikach oba walidatory potwierdziły, że dokument nie został zmi
 
 ## Wnioski praktyczne
 
-- **Dane walidacyjne w pliku mają realne znaczenie.** Adobe w pełni potwierdził tylko Cencert (B-LT z certyfikatami i OCSP w pliku). mSzafir (B-T, bez danych walidacyjnych) dostał status „nieznany”: certyfikat ważny 24 h już wygasł, a w pliku nie ma informacji o jego statusie. DSS przy doPodpisu (też bez danych walidacyjnych) ostrzegł, że pobrana lista CRL została wydana po wygaśnięciu certyfikatu.
-- **Adobe nie rozpoznał jako zaufanych certyfikatów SIGILLUM, SimplySign i doPodpisu**, choć DSS z aktualnymi listami zaufania potwierdził je jako kwalifikowane. Przyczyny nie ustalono. Możliwe wyjaśnienie to nieaktualna kopia list zaufania w Adobe albo sposób budowania ścieżki certyfikacji, ale tego nie sprawdzono.
+- **Dane walidacyjne w pliku mają realne znaczenie.** Spośród podpisów kwalifikowanych Adobe w pełni potwierdził tylko Cencert (B-LT z certyfikatami i OCSP w pliku). mSzafir (B-T, bez danych walidacyjnych) dostał status „nieznany”: certyfikat ważny 24 h już wygasł, a w pliku nie ma informacji o jego statusie. DSS przy doPodpisu (też bez danych walidacyjnych) ostrzegł, że pobrana lista CRL została wydana po wygaśnięciu certyfikatu – mimo to ją zaakceptował, bo CRL EuroCertu zawiera rozszerzenie ExpiredCertsOnCRL (lista obejmuje też wygasłe certyfikaty).
+- **Osadzone dane muszą dotyczyć właściwego certyfikatu.** DSS użył odpowiedzi OCSP zapisanych w plikach Cencert i SIGILLUM. Listy CRL osadzonej przez SimplySign nie uznał, bo została wydana przed wystawieniem certyfikatu podpisującego, i pobrał odpowiedź OCSP z sieci. Wynik SimplySign zależał więc od dostępności serwera OCSP w dniu walidacji.
+- **Podpis zaufany bez znacznika czasu ma ograniczony czas weryfikowalności.** Adobe informuje, że podpis „wygaśnie” po 12.02.2027, czyli razem z certyfikatem pieczęci, a DSS podaje tę samą datę jako maksymalny czas ważności.
+- **Adobe nie rozpoznał jako zaufanych certyfikatów SIGILLUM, SimplySign i doPodpisu**, choć DSS z aktualnymi listami zaufania potwierdził je jako kwalifikowane. Przyczyny nie ustalono, ale widać wzorzec: Adobe nie zaufał trzem dostawcom, których certyfikaty CA są najnowsze (Certum QCA G3 R35 z 12.2024, EuroCert QCA06 z 05.2025, CUZ Sigillum QCA2 z 03.2026), a zaufał podpisom wystawionym przez starsze CA (2017–2023: Cencert, mSzafir, CA EuroCertu dla podpisu zaufanego). Pasuje to do hipotezy o nieaktualnej kopii list zaufania w Adobe, ale tego nie weryfikowano.
 - **Do oceny podpisu kwalifikowanego wiarygodniejszy jest EU DSS** – korzysta z aktualnych list zaufania i podaje kwalifikację zgodnie z eIDAS.
