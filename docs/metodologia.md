@@ -1,5 +1,7 @@
 # Metodologia, ograniczenia i prywatność
 
+🇵🇱 **Polski** | 🇬🇧 [English](en/methodology.md)
+
 ## Przebieg testu
 
 1. Wygenerowano wzorcowy dokument `dokument-testowy/qes_test_document.pdf` skryptem
@@ -8,8 +10,8 @@
 2. Osobną kopię wzorca podpisano 30.11.2026:
    - u każdego z pięciu dostawców QES przez stronę podpis.mobywatel.gov.pl (z potwierdzeniem w aplikacji mObywatel i e-dowodem przez NFC),
    - podpisem osobistym w aplikacji mObywatel („Podpisz dokument”) i w aplikacji eDO App,
-   - podpisem zaufanym na podpis.gov.pl (PAdES; wykonano też XAdES otoczony i otaczający, ale ich nie analizowano).
-3. Pliki przeanalizowano skryptem [`narzedzia/analiza_podpisow.py`](../narzedzia/analiza_podpisow.py).
+   - podpisem zaufanym na podpis.gov.pl w trzech formatach: PAdES, XAdES otaczający i XAdES otoczony.
+3. Pliki PDF przeanalizowano skryptem [`narzedzia/analiza_podpisow.py`](../narzedzia/analiza_podpisow.py), a pliki XAdES skryptem [`narzedzia/analiza_xades.py`](../narzedzia/analiza_xades.py).
 
 ## Jak ocenić poziom PAdES
 
@@ -36,10 +38,10 @@ Do pełnej walidacji można użyć demonstracyjnego walidatora Komisji Europejsk
 **Podpisane pliki nie są publikowane w tym repozytorium.** Każdy z nich zawiera dane osobowe podpisującego:
 
 - certyfikaty QES i podpisu osobistego mają w podmiocie imię, nazwisko i `serialNumber = PNOPL-<PESEL>`,
-- podpis zaufany zapisuje imię, nazwisko, PESEL i identyfikator profilu zaufanego tekstem w polu `/Reason`,
+- podpis zaufany zapisuje imię, nazwisko, PESEL i identyfikator profilu zaufanego tekstem w polu `/Reason` (PAdES) albo w elemencie `PodpisZP` (XAdES, wraz z loginem ePUAP),
 - sygnaturki graficzne pokazują imię i nazwisko.
 
 Tych danych nie da się usunąć bez unieważnienia podpisu, bo są objęte podpisem albo są częścią certyfikatu.
 Jeśli chcesz powtórzyć test i podzielić się wynikami, publikuj wynik narzędzia (maskuje dane osobowe), a nie podpisane pliki.
 
-Narzędzie maskuje: imię, nazwisko, PESEL, numer seryjny certyfikatu, odcisk klucza osobistego i treść `/Reason`.
+Narzędzie do PDF maskuje: imię, nazwisko, PESEL, numer seryjny certyfikatu, odcisk klucza osobistego i treść `/Reason`. Narzędzie do XAdES wypisuje tylko nazwy elementów, bez ich wartości.

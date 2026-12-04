@@ -1,5 +1,7 @@
 # Rodzaje podpisów elektronicznych w Polsce
 
+🇵🇱 **Polski** | 🇬🇧 [English](en/signature-types.md)
+
 W teście porównano trzy rodzaje podpisu, które obywatel może złożyć bezpłatnie.
 Najprościej rozróżnić je pytaniem: **czyj klucz podpisuje dokument i kto ręczy za tożsamość?**
 
@@ -35,7 +37,7 @@ a podpis zaufany jak potwierdzenie przelewu w PDF, które bank podpisuje swoją 
 - Wymaga ważnego profilu zaufanego. Usługa na gov.pl jest bezpłatna.
 - Strona podpis.gov.pl przyjmuje pliki do 25 MB (do 5 plików, łącznie 25 MB) i obsługuje formaty PAdES, XAdES (otoczony i otaczający) oraz inne.
 - Według gov.pl podpis zaufany działa w sprawach urzędowych i w kontaktach z administracją, ale nie w sprawach prywatnych (np. umowy z firmą lub osobą prywatną).
-- Technicznie to **pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby: w teście dane podpisującego (imię, nazwisko, PESEL, identyfikator profilu) zostały zapisane tekstem w polu `/Reason` podpisu PAdES.
+- Technicznie to **pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby: w teście dane podpisującego (imię, nazwisko, PESEL, identyfikator profilu) zostały zapisane tekstem w polu `/Reason` podpisu PAdES, a w XAdES – w podpisanym elemencie `PodpisZP`.
 
 ## Źródła
 

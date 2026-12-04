@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 """Analiza techniczna podpisów w plikach PDF (PAdES / PKCS#7).
+Technical analysis of signatures in PDF files (PAdES / PKCS#7).
 
-Użycie:
+Użycie / usage:
     python3 analiza_podpisow.py ORYGINAL.pdf PODPISANY1.pdf [PODPISANY2.pdf ...] > wynik.json
+
+EN: Works offline (no OCSP/CRL lookups). The signer's personal data (name, PESEL,
+certificate serial number, personal key fingerprint, /Reason) is masked in the output.
+Output keys are in Polish.
 
 Skrypt NIE wysyła niczego do sieci (nie sprawdza OCSP/CRL online).
 Dane osobowe podpisującego (imię, nazwisko, PESEL, numer seryjny certyfikatu,

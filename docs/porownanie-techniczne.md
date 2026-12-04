@@ -1,5 +1,7 @@
 # Porównanie techniczne podpisów
 
+🇵🇱 **Polski** | 🇬🇧 [English](en/technical-comparison.md)
+
 Wyniki analizy plików podpisanych 30.11.2026 (ok. 23:00–23:50 czasu polskiego).
 Każdy plik powstał z tego samego wzorca `dokument-testowy/qes_test_document.pdf`
 (SHA-256 `b4e505fa…098c`, 67 037 bajtów), więc różnice wynikają wyłącznie z procesu podpisu.
@@ -84,7 +86,7 @@ Skrót dokumentu w podpisie zaufanym jest poprawny, a po odszyfrowaniu podpisu R
 atrybutów. Jednak struktura `DigestInfo` w podpisie PKCS#1 v1.5 **nie zawiera parametru `NULL`** w identyfikatorze
 algorytmu SHA-256 (`30 2f 30 0b 06 09 …` zamiast typowego `30 31 30 0d 06 09 … 05 00`).
 Ścisłe implementacje (OpenSSL przez bibliotekę `cryptography`, pyHanko) odrzucają taki podpis jako niepoprawny.
-Inne walidatory mogą go akceptować. Warto to sprawdzić w walidatorze referencyjnym (EU DSS) – patrz [metodologia.md](metodologia.md).
+Inne walidatory mogą go akceptować. Warto to sprawdzić w walidatorze referencyjnym (EU DSS) – patrz [metodologia.md](metodologia.md). Ta sama cecha występuje w podpisach XAdES – patrz [punkt 10](#10-podpis-zaufany-w-formacie-xades).
 
 ## 4. Certyfikat podpisującego
 
@@ -181,3 +183,31 @@ Same pliki nie są publikowane (zawierają dane osobowe), ale ich skróty pozwal
 | Podpis zaufany (PAdES) | `a4d23b89a25c8b6e4f5267e59c70b1220d1833dd6eb5d6e21b34c8222e86921f` |
 | Podpis osobisty (mObywatel) | `61311352a6fcd8493d13a37558d6a13c1b709c56c25dcbc5665ce695a4a3c0f1` |
 | Podpis osobisty (eDO App) | `bccb3b569a38241d83b8ee1723e25a4f77d3d45f94199f66787f349e0f839935` |
+
+## 10. Podpis zaufany w formacie XAdES
+
+Na podpis.gov.pl ten sam wzorzec podpisano też jako XAdES otaczający i XAdES otoczony.
+Pliki przeanalizowano skryptem [`narzedzia/analiza_xades.py`](../narzedzia/analiza_xades.py).
+
+| | XAdES otaczający (*enveloping*) | XAdES otoczony (*enveloped*) |
+|---|---|---|
+| Korzeń pliku | `ds:Signature` | `Dokument` w przestrzeni nazw ePUAP (`…/wzor_lokalny/EPUAP-----/podpisanyPlik/`) |
+| Gdzie jest PDF | w `ds:Object`, Base64 | w `Zalacznik/DaneZalacznika`, Base64 (nazwa pliku też w Base64) |
+| Co obejmuje referencja | bajty PDF (transformacja `base64`) | cały dokument XML bez elementu `Signature` (XPath Filter 2.0, `subtract`) |
+| Właściwości podpisane | SigningTime, **SigningCertificateV2** (skrót SHA-512, IssuerSerialV2), **SignerRoleV2**, DataObjectFormat (`application/pdf`) | SigningTime, **SigningCertificate** (skrót SHA-256), SignaturePolicyImplied, SignerRole |
+| Kanonikalizacja / podpis | exc-c14n, RSA-SHA256 | exc-c14n, RSA-SHA256 |
+| Znacznik czasu | ✗ | ✗ |
+| Rozmiar pliku | 95 710 B | 96 981 B |
+
+Wspólne obserwacje:
+
+- **Ten sam certyfikat co w PAdES** – pieczęć „Minister do spraw informatyzacji - pieczęć podpisu zaufanego” (RSA 2048, wystawca Centrum Kwalifikowane EuroCert).
+- **Dane podpisującego są ustrukturyzowane i podpisane.** W XAdES imię, nazwisko, PESEL, identyfikator profilu zaufanego i login ePUAP są w elemencie `PodpisZP/DaneZPOsobyFizycznej` wewnątrz `ClaimedRole`, czyli w podpisanych właściwościach. W PAdES te same dane są tylko tekstem w polu `/Reason`.
+- **Ta sama osobliwość RSA co w PAdES:** `DigestInfo` bez parametru `NULL`. Skróty obu referencji i skrót `SignedInfo` się zgadzają, ale ścisła weryfikacja (OpenSSL) odrzuca podpis. Skoro występuje we wszystkich trzech formatach, jest to cecha usługi podpisującej, a nie pojedynczego pliku.
+- **Plik PDF w środku jest identyczny z wzorcem** (SHA-256 zgodny), ale zakodowany w Base64, więc plik XAdES jest o ok. 43–45% większy od samego PDF.
+- **Oba warianty to XAdES-B-B** (bez znacznika czasu). Wariant otoczony używa starszych elementów `SigningCertificate` i `SignerRole` z XAdES 1.3.2; wariant otaczający – ich następców (`…V2`) z normy ETSI EN 319 132-1. Różne generatory albo konfiguracje dla obu wariantów.
+
+| Plik | SHA-256 |
+|---|---|
+| XAdES otaczający | `105b8fd42aa589091a3ad6269ebbc238348a13cb4564849a9658715f497dc8f2` |
+| XAdES otoczony | `6b43356778fa4a7b4b0b5d40af6bc6c73acbafb0f16a831f3d870e6e50e50266` |

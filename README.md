@@ -1,10 +1,12 @@
 # Podpisy elektroniczne w Polsce – porównanie techniczne
 
+🇵🇱 **Polski** | 🇬🇧 [English](README.en.md)
+
 Hobbystyczne porównanie bezpłatnych podpisów elektronicznych dostępnych dla obywatela w Polsce:
 
 - **podpisu kwalifikowanego w mObywatelu** u pięciu dostawców: Cencert (Enigma), SIGILLUM (PWPW), SimplySign (Asseco Data Systems), mSzafir (KIR) i doPodpisu (EuroCert),
 - **podpisu osobistego** z e-dowodu (aplikacje mObywatel i eDO App),
-- **podpisu zaufanego** (podpis.gov.pl).
+- **podpisu zaufanego** (podpis.gov.pl) w formatach PAdES, XAdES otaczający i XAdES otoczony.
 
 Ten sam wzorcowy plik PDF podpisano każdym sposobem, a następnie przeanalizowano strukturę podpisów:
 format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długoterminowej walidacji i wygląd sygnaturek.
@@ -14,7 +16,7 @@ format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długotermino
 1. **Wszyscy dostawcy QES wystawiają certyfikat jednorazowy** – ważny od 15 minut (Cencert) przez 1 godzinę (SIGILLUM) do 24 godzin (SimplySign, mSzafir, doPodpisu), wystawiony najwyżej minutę przed podpisem.
 2. **Poziom PAdES jest różny:** SIGILLUM i SimplySign osiągają B-LTA (gotowe do weryfikacji po latach), Cencert B-LT, mSzafir B-T, a doPodpisu używa starszego formatu `adbe.pkcs7.detached`, poza profilem PAdES baseline.
 3. **Rozmiar pliku rośnie od +36 kB (doPodpisu) do +186 kB (SIGILLUM).** Przyczyną są osadzone grafiki, nieokrojony font (SIGILLUM) albo pełna lista CRL (SimplySign).
-4. **Podpis zaufany to pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby. Dane podpisującego (z PESEL) są zapisane tekstem w polu `/Reason`. Podpis nie przechodzi ścisłej weryfikacji RSA w OpenSSL/pyHanko (brak parametru `NULL` w `DigestInfo`), choć skrót dokumentu się zgadza.
+4. **Podpis zaufany to pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby. Dane podpisującego (z PESEL) są zapisane tekstem w polu `/Reason` (PAdES) albo w podpisanym elemencie `PodpisZP` (XAdES). We wszystkich trzech formatach podpis nie przechodzi ścisłej weryfikacji RSA w OpenSSL (brak parametru `NULL` w `DigestInfo`), choć skróty się zgadzają.
 5. **Podpis osobisty** w mObywatelu i eDO App używa tego samego klucza z chipu dowodu (ECDSA P-384), bez znacznika czasu. Wersja z mObywatela dodaje atrybut `signing-time`, którego profil PAdES baseline nie dopuszcza.
 
 ![Położenie sygnaturek](grafiki/polozenie-podpisow.png)
@@ -29,6 +31,7 @@ format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długotermino
 | [docs/metodologia.md](docs/metodologia.md) | Przebieg testu, ograniczenia i kwestie prywatności |
 | [dokument-testowy/](dokument-testowy/) | Wzorcowy PDF, skrypt, który go generuje, i suma SHA-256 |
 | [narzedzia/analiza_podpisow.py](narzedzia/analiza_podpisow.py) | Skrypt do analizy podpisów w PDF (maskuje dane osobowe) |
+| [narzedzia/analiza_xades.py](narzedzia/analiza_xades.py) | Skrypt do analizy podpisów XAdES (nie wypisuje danych osobowych) |
 
 ## Dlaczego nie ma tu podpisanych plików?
 
@@ -39,7 +42,7 @@ wyniki analizy i skróty SHA-256 podpisanych plików. Szczegóły: [docs/metodol
 ## Jak powtórzyć test
 
 ```bash
-pip install pyhanko pikepdf asn1crypto reportlab
+pip install -r narzedzia/requirements.txt
 
 # 1. wygeneruj wzorzec (lub użyj gotowego pliku z katalogu dokument-testowy)
 cd dokument-testowy && python3 generuj_dokument_testowy.py && sha256sum -c SHA256SUMS
@@ -48,6 +51,7 @@ cd dokument-testowy && python3 generuj_dokument_testowy.py && sha256sum -c SHA25
 
 # 3. przeanalizuj
 python3 narzedzia/analiza_podpisow.py dokument-testowy/qes_test_document.pdf podpisane/*.pdf > wynik.json
+python3 narzedzia/analiza_xades.py dokument-testowy/qes_test_document.pdf podpisane/*.xml > wynik-xades.json
 ```
 
 Skrypt generujący wzorzec korzysta z fontów DejaVu z `/usr/share/fonts/truetype/dejavu/` (pakiet `fonts-dejavu-core`).
@@ -62,3 +66,7 @@ Inna wersja ReportLab lub fontów może dać plik o innym skrócie – wtedy uż
 - ETSI EN 319 412-1/-2/-5 – profile certyfikatów i QCStatements
 
 Pozostałe źródła są podane w poszczególnych dokumentach.
+
+## Licencja
+
+[MIT](LICENSE)

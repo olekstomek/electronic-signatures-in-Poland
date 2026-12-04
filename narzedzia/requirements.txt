@@ -2,3 +2,5 @@ pyhanko
 pikepdf
 asn1crypto
 reportlab
+lxml
+cryptography

@@ -1,0 +1,48 @@
+# Functional comparison
+
+🇵🇱 [Polski](../porownanie-funkcjonalne.md) | 🇬🇧 **English**
+
+Findings from the test (30 Nov 2026), complemented with observations from the article by
+[Informatyk Zakładowy](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
+(tests from 10 Oct 2026, in Polish). Items taken only from that article are marked **[IZ]**.
+
+## Qualified signature in mObywatel – five providers
+
+| | Cencert | SIGILLUM | SimplySign | mSzafir | doPodpisu |
+|---|---|---|---|---|---|
+| Visible stamp on the document | image | image | text only | image | image |
+| Stamp position selectable | ✓ | ✓ | 4 corners only | ✓ | ✓ |
+| Extra confirmation in the mObywatel app | – | – | ✓ [IZ] | – | ✓ [IZ] |
+| Send the file by e-mail | link valid for 60 min [IZ] | – | – | – | attachment [IZ] |
+| Free extra | – | – | qualified validation report (WebNotarius) | – | – |
+| Long-term validation data in the file | ✓ (OCSP) | ✓ (OCSP + document timestamp) | ✓ (CRL + document timestamp) | ✗ | ✗ |
+| File size growth | +95 kB | +186 kB | +134 kB | +143 kB | **+36 kB** |
+| Certificate validity | 15 min | 1 h | 24 h | 24 h | 24 h |
+
+Notes:
+
+- **SimplySign's validation report** was confirmed in the test: the signed file came with a "qualified validation report of an electronically signed document" with a positive result, and the SHA-256 in the report matches the signed file.
+- **Cencert** did not add any stamp according to the October article. In the test of 30 Nov 2026 it already added an image stamp.
+- According to press reports, the order of providers on the mObywatel selection screen is random, so it is not a recommendation.
+
+## Personal and trusted signature
+
+| | Personal signature – mObywatel | Personal signature – eDO App | Trusted signature – podpis.gov.pl |
+|---|---|---|---|
+| Stamp | icon + text | image | "Podpis zaufany" image |
+| Position selectable | ✗ (top-right corner, overlaps the document header) | ✓ | ✗ (top-right corner) |
+| File limit | PDF up to 10 MB | – | up to 25 MB, up to 5 files |
+| Formats | PAdES | PAdES | PAdES, enveloped XAdES, enveloping XAdES and others |
+| Timestamp | ✗ | ✗ | ✗ |
+
+The trusted signature in the XAdES formats (enveloping and enveloped) produces an XML file with the PDF embedded inside, instead of a signed PDF. Opening the document requires a tool that extracts it (e.g. "Zobacz dokument" on podpis.gov.pl). Technical details: [technical-comparison.md](technical-comparison.md#10-trusted-signature-in-xades-format).
+
+## Which QES provider to choose?
+
+Legally, all qualified signatures are equivalent. The differences are about convenience and the quality of the output file:
+
+- **Smallest file and a neat stamp:** doPodpisu. Downsides: no long-term validation data and the old signature format (`adbe.pkcs7.detached`).
+- **Best prepared for validation years from now:** SIGILLUM (full certificate chain, OCSP and a document timestamp), at the cost of the largest file.
+- **Free validation report:** SimplySign, but the stamp is text-only and limited to a corner.
+- **Shortest certificate validity (15 min) and modern cryptography (ECDSA):** Cencert.
+- **mSzafir:** a solid signature with a timestamp, but without long-term validation data and with a large JPEG image.

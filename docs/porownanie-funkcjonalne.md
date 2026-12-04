@@ -1,5 +1,7 @@
 # Porównanie funkcjonalne
 
+🇵🇱 **Polski** | 🇬🇧 [English](en/functional-comparison.md)
+
 Wnioski z testu (30.11.2026), uzupełnione o obserwacje z artykułu
 [Informatyka Zakładowego](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
 (testy z 10.10.2026). Elementy pochodzące tylko z artykułu są oznaczone **[IZ]**.
@@ -33,7 +35,7 @@ Uwagi:
 | Formaty | PAdES | PAdES | PAdES, XAdES otoczony, XAdES otaczający i inne |
 | Znacznik czasu | ✗ | ✗ | ✗ |
 
-Podpis zaufany w formacie XAdES też przetestowano, ale tych plików nie analizowano, bo również zawierały PESEL.
+Podpis zaufany w formatach XAdES (otaczający i otoczony) daje plik XML z osadzonym PDF zamiast podpisanego PDF – do otwarcia dokumentu potrzebne jest narzędzie, które go wyodrębni (np. „Zobacz dokument” na podpis.gov.pl). Szczegóły techniczne: [porownanie-techniczne.md](porownanie-techniczne.md#10-podpis-zaufany-w-formacie-xades).
 
 ## Którego dostawcę QES wybrać?
 
