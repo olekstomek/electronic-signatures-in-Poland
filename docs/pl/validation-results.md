@@ -2,10 +2,12 @@
 
 🇵🇱 **Polski** | 🇬🇧 [English](../en/validation-results.md)
 
+Niejasne skróty i pojęcia wyjaśnia [słownik](glossary.md).
+
 4.12.2026 te same pliki sprawdzono w dwóch walidatorach:
 
 - **EU DSS 6.5.1** – lokalna aplikacja *standalone* Komisji Europejskiej (pliki nie trafiły na serwery KE), z aktualnymi unijnymi listami zaufania (LOTL) pobranymi przed walidacją (polska lista wczytała się poprawnie),
-- **Adobe Acrobat Reader** z włączonymi listami zaufania UE (EUTL).
+- **Adobe Acrobat Reader 26.003.22182** (najnowsza wersja w dniu testu) z włączonymi listami zaufania UE (EUTL). Plików XAdES nie da się w nim otworzyć – Adobe zgłasza nieobsługiwany typ pliku.
 
 Walidacja odbyła się 4 dni po podpisaniu, więc certyfikaty ważne 15 min – 24 h były już wygasłe. To dobry test, czy podpis „przeżywa” swój certyfikat.
 

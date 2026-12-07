@@ -2,6 +2,8 @@
 
 🇵🇱 **Polski** | 🇬🇧 [English](../en/signature-types.md)
 
+Niejasne skróty i pojęcia wyjaśnia [słownik](glossary.md).
+
 W teście porównano trzy rodzaje podpisu, które obywatel może złożyć bezpłatnie.
 Najprościej rozróżnić je pytaniem: **czyj klucz podpisuje dokument i kto ręczy za tożsamość?**
 

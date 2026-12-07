@@ -2,6 +2,8 @@
 
 🇵🇱 [Polski](../pl/signature-types.md) | 🇬🇧 **English**
 
+Unfamiliar abbreviations and terms are explained in the [glossary](glossary.md).
+
 The test compared three kinds of signature that a citizen can make for free.
 The easiest way to tell them apart is to ask: **whose key signs the document, and who vouches for the identity?**
 

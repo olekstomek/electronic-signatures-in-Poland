@@ -2,6 +2,8 @@
 
 🇵🇱 **Polski** | 🇬🇧 [English](../en/methodology.md)
 
+Niejasne skróty i pojęcia wyjaśnia [słownik](glossary.md).
+
 ## Przebieg testu
 
 1. Wygenerowano wzorcowy dokument `test-document/qes_test_document.pdf` skryptem

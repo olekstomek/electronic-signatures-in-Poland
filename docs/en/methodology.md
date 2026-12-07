@@ -2,6 +2,8 @@
 
 🇵🇱 [Polski](../pl/methodology.md) | 🇬🇧 **English**
 
+Unfamiliar abbreviations and terms are explained in the [glossary](glossary.md).
+
 ## Test procedure
 
 1. The reference document `test-document/qes_test_document.pdf` was generated with

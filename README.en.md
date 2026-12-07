@@ -8,6 +8,8 @@ A hobby comparison of the free electronic signatures available to citizens in Po
 - the **personal signature** (*podpis osobisty*) from the Polish electronic ID card (e-dowód), made in the mObywatel and eDO App apps,
 - the **trusted signature** (*podpis zaufany*) made on podpis.gov.pl in PAdES, enveloping XAdES and enveloped XAdES formats.
 
+Abbreviations and terms (e.g. PAdES, B-LTA, CRL, PESEL) are explained in the [glossary](docs/en/glossary.md).
+
 The same reference PDF was signed with each method, and the resulting signatures were analysed:
 PAdES format, cryptography, certificates, timestamps, long-term validation data and the visible signature stamp.
 
@@ -26,6 +28,7 @@ PAdES format, cryptography, certificates, timestamps, long-term validation data 
 
 | Path | Description |
 |---|---|
+| [docs/en/glossary.md](docs/en/glossary.md) | Glossary of abbreviations and terms (PAdES, B-LTA, CRL, PESEL, mObywatel…) |
 | [docs/en/signature-types.md](docs/en/signature-types.md) | How qualified, personal and trusted signatures differ |
 | [docs/en/technical-comparison.md](docs/en/technical-comparison.md) | Detailed technical results |
 | [docs/en/functional-comparison.md](docs/en/functional-comparison.md) | Comparison from the user's perspective |

@@ -8,6 +8,8 @@ Hobbystyczne porównanie bezpłatnych podpisów elektronicznych dostępnych dla 
 - **podpisu osobistego** z e-dowodu (aplikacje mObywatel i eDO App),
 - **podpisu zaufanego** (podpis.gov.pl) w formatach PAdES, XAdES otaczający i XAdES otoczony.
 
+Skróty i pojęcia (np. PAdES, B-LTA, CRL, PESEL) wyjaśnia [słownik](docs/pl/glossary.md).
+
 Ten sam wzorcowy plik PDF podpisano każdym sposobem, a następnie przeanalizowano strukturę podpisów:
 format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długoterminowej walidacji i wygląd sygnaturek.
 
@@ -26,6 +28,7 @@ format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długotermino
 
 | Ścieżka | Opis |
 |---|---|
+| [docs/pl/glossary.md](docs/pl/glossary.md) | Słownik skrótów i pojęć (PAdES, B-LTA, CRL, PESEL, mObywatel…) |
 | [docs/pl/signature-types.md](docs/pl/signature-types.md) | Czym różnią się podpis kwalifikowany, osobisty i zaufany |
 | [docs/pl/technical-comparison.md](docs/pl/technical-comparison.md) | Szczegółowe wyniki analizy technicznej |
 | [docs/pl/functional-comparison.md](docs/pl/functional-comparison.md) | Porównanie z perspektywy użytkownika |

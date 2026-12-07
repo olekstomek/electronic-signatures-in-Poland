@@ -2,10 +2,12 @@
 
 🇵🇱 [Polski](../pl/validation-results.md) | 🇬🇧 **English**
 
+Unfamiliar abbreviations and terms are explained in the [glossary](glossary.md).
+
 On 4 Dec 2026 the same files were checked in two validators:
 
 - **EU DSS 6.5.1** – the European Commission's local *standalone* application (the files were not sent to Commission servers), with the current EU trusted lists (LOTL) downloaded before validation (the Polish list loaded correctly),
-- **Adobe Acrobat Reader** with the EU trusted lists (EUTL) enabled.
+- **Adobe Acrobat Reader 26.003.22182** (the latest version on the test date) with the EU trusted lists (EUTL) enabled. XAdES files cannot be opened in it – Adobe reports an unsupported file type.
 
 Validation took place 4 days after signing, so the certificates valid for 15 min – 24 h had already expired. This is a good test of whether a signature "outlives" its certificate.
 

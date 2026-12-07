@@ -2,6 +2,8 @@
 
 🇵🇱 **Polski** | 🇬🇧 [English](../en/technical-comparison.md)
 
+Niejasne skróty i pojęcia wyjaśnia [słownik](glossary.md).
+
 Wyniki analizy plików podpisanych 30.11.2026 (ok. 23:00–23:50 czasu polskiego).
 Każdy plik powstał z tego samego wzorca `test-document/qes_test_document.pdf`
 (SHA-256 `b4e505fa…098c`, 67 037 bajtów), więc różnice wynikają wyłącznie z procesu podpisu.

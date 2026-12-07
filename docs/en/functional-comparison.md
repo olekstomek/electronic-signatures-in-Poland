@@ -2,6 +2,8 @@
 
 🇵🇱 [Polski](../pl/functional-comparison.md) | 🇬🇧 **English**
 
+Unfamiliar abbreviations and terms are explained in the [glossary](glossary.md).
+
 Findings from the test (30 Nov 2026), complemented with observations from the article by
 [Informatyk Zakładowy](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
 (tests from 10 Oct 2026, in Polish). Items taken only from that article are marked **[IZ]**.
@@ -11,7 +13,7 @@ Findings from the test (30 Nov 2026), complemented with observations from the ar
 | | Cencert | SIGILLUM | SimplySign | mSzafir | doPodpisu |
 |---|---|---|---|---|---|
 | Visible stamp on the document | image | image | text only | image | image |
-| Stamp position selectable | ✓ | ✓ | 4 corners only (also per [IZ]) | ✓ | ✓ |
+| Stamp position selectable | ✓ (size too) | ✓ | 4 corners only (also per [IZ]) | ✓ | ✓ |
 | Extra approval of the signature in the mObywatel app (after using the e-ID) | ? | ? | ✓ [IZ] | ? | ✓ [IZ] |
 | Send the file by e-mail | link valid for 60 min [IZ] | ? | ? | ? | attachment [IZ] |
 | Free extra | – | – | qualified validation report (WebNotarius) | – | – |
@@ -23,6 +25,7 @@ Findings from the test (30 Nov 2026), complemented with observations from the ar
 
 Notes:
 
+- **Cencert** lets you choose not only the position but also the size (scale) of the stamp (observed by the test author; not checked for the other providers).
 - **SimplySign's validation report** was confirmed in the test: the signed file came with a "qualified validation report of an electronically signed document" with a positive result, and the SHA-256 in the report matches the signed file.
 - **Cencert** did not add any stamp according to the article (tests from 10 Oct 2026). In the test of 30 Nov 2026 it already added an image stamp.
 - **doPodpisu – time zone bug (now fixed).** On 28 Oct 2026, three days after the switch from summer to winter time, the test author reported to EuroCert that the stamp showed a time 1 h later than the actual one. In the screenshot the signing time in Adobe is `10:23:07 +01:00`, while the stamp showed `11:23` without a zone – i.e. summer time (UTC+2) instead of the current UTC+1. In the test of 30 Nov 2026 the stamp shows `23:16 +01:00`, consistent with the timestamp, and now includes the zone. On the same day as the report, EuroCert announced a "major update" with planned maintenance on 28 Oct 2026, 22:00–00:00. Whether the fix was part of that update is unknown.

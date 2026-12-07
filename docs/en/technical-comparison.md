@@ -2,6 +2,8 @@
 
 🇵🇱 [Polski](../pl/technical-comparison.md) | 🇬🇧 **English**
 
+Unfamiliar abbreviations and terms are explained in the [glossary](glossary.md).
+
 Results of the analysis of files signed on 30 Nov 2026 (approx. 23:00–23:50 Polish time).
 Every file was produced from the same reference document `test-document/qes_test_document.pdf`
 (SHA-256 `b4e505fa…098c`, 67,037 bytes), so the differences come only from the signing process.
