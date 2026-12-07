@@ -69,7 +69,7 @@ Inna wersja ReportLab lub fontów może dać plik o innym skrócie – wtedy uż
 - [Jak darmowe podpisy kwalifikowane wyglądają w 2026 roku – Informatyk Zakładowy](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
 - [Podpis kwalifikowany – mObywatel](https://info.mobywatel.gov.pl/uslugi/podpis-kwalifikowany)
 - [Podpisz dokument elektronicznie – gov.pl](https://www.gov.pl/gov/podpisz-dokument-elektronicznie---wykorzystaj-podpis-zaufany)
-- [ETSI EN 319 142-1 – PAdES baseline](https://developer.adobe.com/document-services/docs/assets/70fef5ab21077e8ef86384a148080a0d/ETSI_EN_319_142-1.pdf)
+- ETSI EN 319 142-1 – PAdES baseline (aktualna wersja V1.2.1, 2024-01); normy ETSI z tej serii są wymienione na [stronie komitetu ETSI ESI](https://portal.etsi.org/esi/esi_activities.asp) i do pobrania bezpłatnie w [wyszukiwarce norm ETSI](https://www.etsi.org/standards-search)
 - ETSI EN 319 412-1/-2/-5 – profile certyfikatów i QCStatements
 - ETSI EN 319 411-2 – polityki certyfikatów kwalifikowanych (QCP-n-qscd, QCP-l)
 - ETSI EN 319 132-1 – XAdES baseline
