@@ -87,7 +87,7 @@ Oznaczenie z [EU DSS](#eu-dss) dla podpisu uznanego za [QES](#qes).
 *Certification Authority* – urząd certyfikacji, czyli podmiot, który wystawia i podpisuje [certyfikaty](#certyfikat). **Certyfikat CA** to certyfikat samego urzędu; walidator potrzebuje go, by zbudować łańcuch od certyfikatu podpisującego do zaufanego korzenia (np. [NCCert](#nccert)).
 
 ### certyfikat
-Elektroniczne zaświadczenie (standard X.509), które wiąże klucz publiczny z osobą lub instytucją i jest podpisane przez [CA](#ca). Ma okres ważności – w testowanych usługach od 15 minut do kilku lat.
+Elektroniczne zaświadczenie (standard X.509), które wiąże klucz publiczny z osobą lub instytucją i jest podpisane przez [CA](#ca). Ma okres ważności – w testowanych usługach od 15 minut do ok. 10 lat.
 
 ### CRL
 *Certificate Revocation List* – lista unieważnionych certyfikatów publikowana okresowo przez [CA](#ca). Alternatywą jest [OCSP](#ocsp).
@@ -120,7 +120,7 @@ Rozszerzenie certyfikatu z deklaracjami kwalifikowanymi, np. *QcCompliance* (cer
 Najpopularniejszy algorytm podpisu z kluczem publicznym. Bezpieczeństwo zależy od długości klucza – w testach 2048–4096 bitów.
 
 ### TSA / znacznik czasu
-*Time-Stamping Authority* – zaufany serwis, który poświadcza, że dane istniały w danej chwili. Znacznik czasu w podpisie dowodzi, kiedy złożono podpis – niezależnie od zegara komputera podpisującego.
+*Time-Stamping Authority* – zaufany serwis, który poświadcza, że dane istniały w danej chwili. Znacznik czasu w podpisie dowodzi, że podpis istniał najpóźniej w tej chwili – niezależnie od zegara komputera podpisującego.
 
 ## Formaty podpisu i PDF
 

@@ -8,7 +8,7 @@ Niejasne skróty i pojęcia wyjaśnia [słownik](glossary.md).
 
 1. Wygenerowano wzorcowy dokument `test-document/qes_test_document.pdf` skryptem
    [`generate_test_document.py`](../../test-document/generate_test_document.py) (ReportLab 5.0.1, fonty DejaVu).
-   Skrypt daje plik identyczny co do bajtu (SHA-256 `b4e505fa323195060e2933df3ed719289d144c7a4a88285036c9f7a9feb8098c`).
+   W środowisku autora (ReportLab 5.0.1, ta sama wersja fontów DejaVu) skrypt daje plik identyczny co do bajtu; inna wersja fontów daje inny skrót (SHA-256 wzorca `b4e505fa323195060e2933df3ed719289d144c7a4a88285036c9f7a9feb8098c`).
 2. Osobną kopię wzorca podpisano 30.11.2026:
    - u każdego z pięciu dostawców QES przez stronę podpis.mobywatel.gov.pl (z potwierdzeniem w aplikacji mObywatel i e-dowodem przez NFC),
    - podpisem osobistym w aplikacji mObywatel („Podpisz dokument”) i w aplikacji eDO App,
@@ -30,9 +30,9 @@ Poziomy w raporcie to ocena na podstawie struktury pliku, a nie wynik certyfikow
 ## Ograniczenia
 
 - **Analiza narzędziami z repozytorium działa offline.** Nie sprawdza statusu certyfikatów w OCSP/CRL ani łańcucha zaufania do unijnych list zaufania (TSL), tylko integralność i poprawność matematyczną podpisu. Pełną walidację wykonano osobno w EU DSS i Adobe – patrz [validation-results.md](validation-results.md).
-- **Jeden podpis na dostawcę.** Nie da się stwierdzić, czy klucz jest generowany przy każdym podpisie, czy tylko certyfikat.
-- **Jeden moment w czasie.** Dostawcy zmieniają swoje usługi (np. Cencert dodał sygnaturkę między październikiem a listopadem 2026).
-- Funkcje opisane w artykule Informatyka Zakładowego (np. wysyłka e-mailem) nie były osobno weryfikowane.
+- **Dwa podpisy na dostawcę QES (30.11 i 20.12.2026).** Wiadomo, że klucz zmienia się między sesjami; w jednej sesji regulaminy przewidują jeden podpis na certyfikat, czego nie sprawdzano testem.
+- **Dwa momenty w czasie.** Dostawcy zmieniają swoje usługi (np. Cencert dodał sygnaturkę między październikiem a listopadem 2026), więc wyniki mogą się zdezaktualizować.
+- Wysyłkę e-mailem sprawdzono w [drugiej rundzie](second-round.md); pozostałe funkcje opisane tylko w artykule Informatyka Zakładowego (np. dodatkowe zatwierdzenie w aplikacji mObywatel) nie były osobno weryfikowane.
 
 Do pełnej walidacji można użyć demonstracyjnego walidatora Komisji Europejskiej (EU DSS) lub Adobe Acrobat Reader.
 

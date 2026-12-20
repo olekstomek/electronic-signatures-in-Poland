@@ -108,7 +108,7 @@ The same issue appears in the XAdES signatures – see [section 10](#10-trusted-
 What this means:
 
 - **All five QES certificates** declare that they are qualified (`QcCompliance`), that the key is in a qualified device (`QcSSCD`) and that they are for signing (`QcType=esign`).
-- **Short-term certificates issued just before signing.** With every QES provider the certificate was issued just before signing: from 0 s (Cencert – start of validity and timestamp in the same second) to 56 s (mSzafir) before the timestamp, and it is valid for 15 minutes to 24 hours. This is consistent with a "one certificate per signing session" model but does not prove it: a 24-hour certificate could in principle be used for several signatures. In the [second test round](second-round.md) (2026-12-20) each of the five providers used a different public key than on 11-30, so none keeps a persistent per-person key; a key is created at least once per signing session. The gap between certificate issuance and the timestamp was then 1 s (Cencert) to 102 s (mSzafir).
+- **Short-term certificates issued just before signing.** With every QES provider the certificate was issued just before signing: from 0 s (Cencert – start of validity and timestamp in the same second) to 56 s (mSzafir) before the timestamp, and it is valid for 15 minutes to 24 hours. This is consistent with a "one certificate per signing session" model but does not prove it: a 24-hour certificate could in principle be used for several signatures. In the [second test round](second-round.md) (2026-12-20) each of the five providers used a different public key than on 11-30, so none keeps a persistent per-person key; together with the terms (one-time certificate in the free mode), this points to a new key for every signature. The gap between certificate issuance and the timestamp was then 1 s (Cencert) to 102 s (mSzafir).
 - **SIGILLUM** is the only one that adds the `valassured-ST-certs` extension (ETSI EN 319 412-1), which marks a short-term certificate: it is valid for less time than revocation processing takes, so a relying party can decide not to check its status. SIGILLUM still includes OCSP responses.
 - **mSzafir** is the only one that states a transaction value limit (`QcLimitValue`, encoded as 1 × 10⁴ PLN).
 - **Cencert and SIGILLUM** do not include the ETSI policy identifier (`QCP-n-qscd`), only their own policy OIDs.
@@ -153,7 +153,7 @@ mSzafir and doPodpisu store no validation data – the PDF reader has to fetch i
 | SimplySign | none (text only) | Arial, subset (12.5 kB compressed) | page corners only |
 | mSzafir | JPEG 720×312, **88.7 kB** | – | text rendered into the image |
 | doPodpisu | PNG 908×257 (5.9 kB) + mask | Open Sans, subset (9.2 kB compressed) | smallest growth among QES |
-| Trusted | PNG 570×297 (19.2 kB) + mask | Helvetica (not embedded) | top-right corner by default, overlaps the header; according to gov.pl the position can be changed in the preview |
+| Trusted | PNG 570×297 (19.2 kB) + mask | Helvetica (not embedded) | top-right corner by default, overlaps the header; the position can be changed in the preview (per gov.pl and checked by the test author) |
 | Personal (mObywatel) | 96×96 icon | Roboto, subset | fixed position, top-right corner, overlaps the header |
 | Personal (eDO App) | PNG 380×380 (14.4 kB) + mask 13.8 kB | – | |
 

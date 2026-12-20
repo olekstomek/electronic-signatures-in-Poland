@@ -39,7 +39,7 @@ Notes:
 | | Personal signature – mObywatel | Personal signature – eDO App | Trusted signature – podpis.gov.pl |
 |---|---|---|---|
 | Stamp | icon + text | image | "Podpis zaufany" image |
-| Position selectable | ✗ – fixed top-right corner, overlaps the document header (confirmed by the test author that it cannot be changed) | ✓ | top-right corner in the test (overlaps the header); according to gov.pl the position can be changed in the document preview |
+| Position selectable | ✗ – fixed top-right corner, overlaps the document header (confirmed by the test author that it cannot be changed) | ✓ | top-right corner in the test (overlaps the header); the position can be changed in the document preview (per gov.pl and checked by the test author), the size cannot |
 | File limit | PDF up to 10 MB | – | up to 25 MB, up to 5 files |
 | Formats | PAdES | PAdES | PAdES, enveloped XAdES, enveloping XAdES and others |
 | Timestamp | ✗ | ✗ | ✗ |

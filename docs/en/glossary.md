@@ -87,7 +87,7 @@ A [certificate](#certificate) issued by a [qualified trust service provider](#qe
 *Certification Authority* – an entity that issues and signs [certificates](#certificate). A **CA certificate** is the authority's own certificate; a validator needs it to build the chain from the signer's certificate to a trusted root (e.g. [NCCert](#nccert)).
 
 ### certificate
-An electronic credential (X.509 standard) that binds a public key to a person or organisation and is signed by a [CA](#ca). It has a validity period – in the tested services from 15 minutes to several years.
+An electronic credential (X.509 standard) that binds a public key to a person or organisation and is signed by a [CA](#ca). It has a validity period – in the tested services from 15 minutes to about 10 years.
 
 ### CRL
 *Certificate Revocation List* – a list of revoked certificates published periodically by a [CA](#ca). The alternative is [OCSP](#ocsp).
@@ -120,7 +120,7 @@ A certificate extension with qualified-certificate declarations, e.g. *QcComplia
 The most widely used public-key signature algorithm. Its security depends on the key length – 2048 to 4096 bits in the tests.
 
 ### TSA / timestamp
-*Time-Stamping Authority* – a trusted service that certifies that data existed at a given moment. A timestamp in a signature proves when it was made – independently of the signer's computer clock.
+*Time-Stamping Authority* – a trusted service that certifies that data existed at a given moment. A timestamp in a signature proves that the signature existed no later than that moment – independently of the signer's computer clock.
 
 ## Signature and PDF formats
 

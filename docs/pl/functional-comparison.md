@@ -39,7 +39,7 @@ Uwagi:
 | | Podpis osobisty – mObywatel | Podpis osobisty – eDO App | Podpis zaufany – podpis.gov.pl |
 |---|---|---|---|
 | Sygnaturka | ikona + tekst | grafika | grafika „Podpis zaufany” |
-| Wybór miejsca | ✗ – stały prawy górny róg, nachodzi na nagłówek dokumentu (brak możliwości zmiany potwierdzony przez autora testu) | ✓ | w teście prawy górny róg (nachodzi na nagłówek); według gov.pl miejsce można zmienić w podglądzie dokumentu |
+| Wybór miejsca | ✗ – stały prawy górny róg, nachodzi na nagłówek dokumentu (brak możliwości zmiany potwierdzony przez autora testu) | ✓ | w teście prawy górny róg (nachodzi na nagłówek); miejsce można zmienić w podglądzie dokumentu (według gov.pl i sprawdzone przez autora testu), rozmiaru nie |
 | Limit pliku | PDF do 10 MB | – | do 25 MB, do 5 plików |
 | Formaty | PAdES | PAdES | PAdES, XAdES otoczony, XAdES otaczający i inne |
 | Znacznik czasu | ✗ | ✗ | ✗ |

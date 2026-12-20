@@ -18,8 +18,8 @@ Signed files, validation reports and e-mails are not published because they cont
 
 ## 1. Key results
 
-- **Every provider used a new key.** For all five providers the public key in the 2026-12-20 certificate differs from the one in the 2026-11-30 certificate. No provider keeps a persistent per-person key between sessions. A key is created at least once per signing session. Whether the same key would be used for several signatures within one session while a 24-hour certificate is valid is still unknown.
-- **The terms of PWPW and Cencert are consistent with this** (one-time, short-lived certificate), although they do not explicitly mention generating a new key. PWPW's terms describe the "one-time mobile signature" as one that "allows a single electronic signature to be created", with a certificate valid for 1 hour. Cencert states that the certificate is "valid only for the time needed to create the requested signatures (no more than 15 minutes)" and for that reason "is not subject to the revocation procedure".
+- **Every provider used a new key.** For all five providers the public key in the 2026-12-20 certificate differs from the one in the 2026-11-30 certificate. No provider keeps a persistent per-person key between sessions. Together with the terms (below), this points to a new key for every signature, although only two sessions were observed.
+- **The terms of all five providers describe the free-mode certificate as one-time**, although none explicitly mentions generating a new key. KIR and EuroCert: "only a one-time qualified certificate is issued". Certum: "after the signature is created (or the signing process is interrupted), no further (or new) signature based on this certificate can be created". PWPW's terms describe the "one-time mobile signature" as one that "allows a single electronic signature to be created", with a certificate valid for 1 hour. Cencert states that the certificate is "valid only for the time needed to create the requested signatures (no more than 15 minutes)" and for that reason "is not subject to the revocation procedure".
 - **The implementations did not change.** Format, PAdES level, algorithms, key sizes, policies, QCStatements, issuers (same CA key identifiers), signature reservations and library traces are the same as on 2026-11-30. Only time-dependent data and user choices (stamp position and size) differ.
 - **SimplySign's CRL issue repeated in both rounds.** The embedded CRL again predates the certificate: issued at 11:00 UTC, certificate issued at 14:14 UTC. EU DSS again did not use it and fetched an OCSP response online. This suggests systematic behaviour rather than a one-off in the first round.
 - **Adobe right after signing rules out expiry as the cause.** mSzafir, which had an "unknown" status on 2026-12-04, is a valid qualified signature right after signing. Its earlier status was caused by the certificate's expiry and the missing LTV data. SIGILLUM, SimplySign and doPodpisu are "not trusted" even while the certificate is still valid, so the problem is trust – most likely their CAs missing from Adobe's trust source, which is unconfirmed (details in section 5).
@@ -114,7 +114,7 @@ The trusted profile sends only a notification, similar to login alerts in online
 
 ## 7. Still unknown
 
-- Whether with a 24-hour certificate (SimplySign, mSzafir, doPodpisu) two signatures in one session would use the same key. Signing two files in one session, where the provider allows it (doPodpisu: up to 5 files in the paid version), would answer this.
+- Whether in a paid mode that allows several signatures with one certificate (doPodpisu: up to 5 files within 24 h) all signatures use the same key. In the free mode the terms provide for one signature per certificate, which was not verified by a test.
 - How providers handle a multi-page document (page choice for the stamp).
 - Why Adobe does not trust three CAs that are on the EU trusted list.
 
@@ -129,6 +129,10 @@ The trusted profile sends only a notification, similar to login alerts in online
 | doPodpisu | `0b002b88f1a8901770ad9cac0e6ac4b894d0a5dcd45cd3964caff4427a19286f` |
 
 ## Sources
+
+- Terms of the "Qualified signature in the mObywatel app" service – Asseco Data Systems (Certum), version 1.0, valid from 2025-10-23 (in Polish)
+- Terms of the "Qualified signature in the mObywatel app" service – EuroCert, version 1, valid from 2025-10-18 (in Polish)
+- Terms of the mSzafir service – KIR (version of 2025-09-23, in Polish)
 
 - [Rules of the one-time signature service via mObywatel – Cencert (in Polish)](https://www.cencert.pl/zasady-realizacji-podpisu-jednorazowego-mobywatel/)
 - Terms of the qualified mobile signature service – PWPW S.A. (valid from 2026-06-10, in Polish), [sigillum.pl](https://sigillum.pl/binaries/content/assets/Pliki/Regulaminy/Regulamin_swiadczenia_uslugi_podpis_zdalny.a.pdf)
