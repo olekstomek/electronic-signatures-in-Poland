@@ -22,8 +22,6 @@ Wnioski z testów (30.11.2026 i [druga runda 20.12.2026](second-round.md)), uzup
 | Przyrost pliku | +95 kB | +186 kB | +134 kB | +143 kB | **+36 kB** |
 | Ważność certyfikatu | 15 min | 1 h | 24 h | 24 h | 24 h |
 
-„?” oznacza brak danych – artykuł o tym nie wspomina, a w tym teście tego nie sprawdzano.
-
 Uwagi:
 
 - **Cencert** jako jedyny pozwala oprócz miejsca wybrać też rozmiar (skalę) sygnaturki, a **mSzafir** jako jedyny – stronę, na której się pojawi (obserwacje autora testu z 20.12.2026).

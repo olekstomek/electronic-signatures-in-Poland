@@ -22,8 +22,6 @@ Findings from the tests (30 Nov 2026 and the [second round on 20 Dec 2026](secon
 | File size growth | +95 kB | +186 kB | +134 kB | +143 kB | **+36 kB** |
 | Certificate validity | 15 min | 1 h | 24 h | 24 h | 24 h |
 
-"?" means no data – the article does not mention it and it was not checked in this test.
-
 Notes:
 
 - **Cencert** is the only one that lets you choose not only the position but also the size (scale) of the stamp, and **mSzafir** is the only one that lets you choose the page (observations by the test author, 2026-12-20).
