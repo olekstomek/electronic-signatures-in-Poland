@@ -19,10 +19,10 @@ Signed files, validation reports and e-mails are not published because they cont
 ## 1. Key results
 
 - **Every provider used a new key.** For all five providers the public key in the 2026-12-20 certificate differs from the one in the 2026-11-30 certificate. No provider keeps a persistent per-person key between sessions. A key is created at least once per signing session. Whether the same key would be used for several signatures within one session while a 24-hour certificate is valid is still unknown.
-- **The providers' terms confirm this.** PWPW's terms describe the "one-time mobile signature" as one that "allows a single electronic signature to be created", with a certificate valid for 1 hour. Cencert states that the certificate is "valid only for the time needed to create the requested signatures (no more than 15 minutes)" and for that reason "is not subject to the revocation procedure".
+- **The terms of PWPW and Cencert are consistent with this** (one-time, short-lived certificate), although they do not explicitly mention generating a new key. PWPW's terms describe the "one-time mobile signature" as one that "allows a single electronic signature to be created", with a certificate valid for 1 hour. Cencert states that the certificate is "valid only for the time needed to create the requested signatures (no more than 15 minutes)" and for that reason "is not subject to the revocation procedure".
 - **The implementations did not change.** Format, PAdES level, algorithms, key sizes, policies, QCStatements, issuers (same CA key identifiers), signature reservations and library traces are the same as on 2026-11-30. Only time-dependent data and user choices (stamp position and size) differ.
-- **SimplySign's CRL issue is systematic.** The embedded CRL again predates the certificate: issued at 11:00 UTC, certificate issued at 14:14 UTC. EU DSS again did not use it and fetched an OCSP response online. This is how the service works, not a one-off in the first round.
-- **Adobe right after signing confirms the trust-list hypothesis.** mSzafir, which had an "unknown" status on 2026-12-04, is a valid qualified signature right after signing. Its earlier status was caused by the certificate's expiry and the missing LTV data. SIGILLUM, SimplySign and doPodpisu are "not trusted" even while the certificate is still valid, so the cause is not expiry but their CAs missing from Adobe's trust source (details in section 5).
+- **SimplySign's CRL issue repeated in both rounds.** The embedded CRL again predates the certificate: issued at 11:00 UTC, certificate issued at 14:14 UTC. EU DSS again did not use it and fetched an OCSP response online. This suggests systematic behaviour rather than a one-off in the first round.
+- **Adobe right after signing rules out expiry as the cause.** mSzafir, which had an "unknown" status on 2026-12-04, is a valid qualified signature right after signing. Its earlier status was caused by the certificate's expiry and the missing LTV data. SIGILLUM, SimplySign and doPodpisu are "not trusted" even while the certificate is still valid, so the problem is trust – most likely their CAs missing from Adobe's trust source, which is unconfirmed (details in section 5).
 
 ## 2. Comparison with the first round
 
@@ -44,7 +44,7 @@ Notes:
 
 ## 3. EU DSS validation
 
-EU DSS 6.5.1 (standalone application), trusted lists refreshed online before validation. The refresh log only contains warnings about a few certificates on another country's list, not the Polish one.
+EU DSS 6.5.1 (standalone application), trusted lists refreshed online before validation. Warnings in the refresh log concern other countries' lists only (malformed certificates on the AT list, BG list not downloaded due to a connection timeout); the Polish list loaded correctly.
 
 | | Right after signing (12-20) | 11-30 files after 20 days | Revocation data used by DSS (12-20 / 11-30 files) |
 |---|---|---|---|
@@ -52,29 +52,29 @@ EU DSS 6.5.1 (standalone application), trusted lists refreshed online before val
 | SIGILLUM | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | check skipped for the signer certificate (`valassured-ST-certs`); OCSP for TSA certificates from the file and online |
 | SimplySign | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | OCSP online (embedded CRL not used) / same |
 | mSzafir | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | OCSP online / OCSP online |
-| doPodpisu | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | OCSP and CRL online / CRL online only |
+| doPodpisu | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | OCSP online (CRL only for the OCSP responder's certificate) / CRL online |
 
 Conclusions:
 
 - **Results are stable over time.** After 20 days the format, qualification and result are the same as right after signing and on 2026-12-04.
-- **Cencert and SIGILLUM are self-contained.** DSS verifies the signer certificate using data stored in the file, including for the 11-30 files.
+- **Cencert and SIGILLUM do not depend on the network for the signer certificate.** Cencert: DSS verifies it from the embedded OCSP response, including for the 11-30 files. SIGILLUM: the check is not required (`valassured-ST-certs`), and DSS checked the TSA certificates partly from the file and partly online.
 - **mSzafir and SimplySign depend on the providers' OCSP servers.** For certificates that had expired 19 days earlier, KIR's and Certum's OCSP servers still responded. That is good news, but no guarantee for the years ahead.
-- **doPodpisu:** for a fresh certificate DSS used OCSP; for an expired one only the CRL (EuroCert keeps expired certificates on it, `ExpiredCertsOnCRL` extension).
+- **doPodpisu:** for a fresh certificate DSS used OCSP (it fetched the CRL only for the OCSP responder's certificate); for an expired one only the CRL (EuroCert keeps expired certificates on it, `ExpiredCertsOnCRL` extension).
 - **The doPodpisu warning repeats:** "The signed attribute: 'signing-certificate' is absent!" – consistent with the `adbe.pkcs7.detached` format found in the first round.
 
 ## 4. SimplySign qualified validation report
 
-As on 11-30, SimplySign attached a "Qualified validation report of an electronically signed document" (in Polish) with a positive result, generated by the WebNotarius service (Certum) about 40 s after the timestamp.
+As on 11-30, SimplySign attached a "Qualified validation report of an electronically signed document" (in Polish) with a positive result, generated by the WebNotarius service (Certum) about 38 s after the timestamp.
 The report is a PDF sealed with "Certum Seal for QESValidation Report" (Asseco Data Systems) and timestamped by Certum QTSA G3 R35. The SHA-256 hash in the report matches the signed file.
 
 ## 5. Adobe Acrobat Reader right after signing
 
-Validation within 2–4 minutes of signing, Adobe Acrobat Reader with EU trusted lists enabled.
+Validation within 4 minutes of signing, Adobe Acrobat Reader with EU trusted lists enabled.
 
 | | Adobe result 12-20 (certificate valid) | Adobe result 12-04 (certificate expired) | Chain shown by Adobe |
 |---|---|---|---|
 | Cencert | ✅ valid, QES, "LTV enabled" | ✅ valid, QES, LTV | CenCert QTSP CA → signer |
-| mSzafir | ✅ **valid, QES**, but "not LTV enabled and will expire after 2026/12/21 14:58" | ⚠️ validity unknown | COPE SZAFIR - Kwalifikowany → signer |
+| mSzafir | ✅ **valid, QES**, but "not LTV enabled and will expire after 2026/12/21 14:58"; timestamp not verified | ⚠️ validity unknown | COPE SZAFIR - Kwalifikowany → signer |
 | SIGILLUM | ⚠️ validity unknown, "certificate is not trusted" | ⚠️ same | NCCert → CUZ Sigillum - QCA2 → signer (chain built but not trusted) |
 | SimplySign | ⚠️ validity unknown, "not trusted" | ⚠️ same | signer certificate only (no CA) |
 | doPodpisu | ⚠️ validity unknown, "not trusted" | ⚠️ same | signer certificate only (no CA) |
@@ -109,7 +109,7 @@ What this shows:
 | File identical to the downloaded one | not checked | ✓ identical SHA-256 | n/a |
 
 All three domains have correctly configured mail authentication and a DMARC `quarantine` policy.
-Cencert's model (link valid for 60 min) leaves no copy of the document in the mailbox. doPodpisu sends the file as an attachment, so a copy with personal data stays in the mailbox and with the mailing intermediary.
+Cencert's model (link valid for 60 min) leaves no copy of the document in the mailbox. doPodpisu sends the file as an attachment, so a copy with personal data stays in the mailbox and passes through the mailing intermediary (SendGrid).
 The trusted profile sends only a notification, similar to login alerts in online banking.
 
 ## 7. Still unknown

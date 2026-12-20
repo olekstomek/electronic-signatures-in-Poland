@@ -19,10 +19,10 @@ Podpisanych plików, raportów walidacji i e-maili nie publikujemy, bo zawieraj�
 ## 1. Najważniejsze wyniki
 
 - **Każdy dostawca użył nowego klucza.** U wszystkich pięciu dostawców klucz publiczny w certyfikacie z 20.12 jest inny niż w certyfikacie z 30.11. Żaden dostawca nie trzyma więc stałego klucza przypisanego do osoby między sesjami. Klucz jest tworzony co najmniej raz na sesję podpisu. Czy przy certyfikacie ważnym 24 h ten sam klucz posłużyłby do kilku podpisów w jednej sesji, nadal nie wiadomo.
-- **Regulaminy to potwierdzają.** Według regulaminu PWPW „mobilny podpis jednorazowy” „umożliwia jednokrotne złożenie podpisu elektronicznego”, a certyfikat jest ważny 1 godzinę. Cencert pisze, że certyfikat jest „ważny jedynie na czas wykonania zleconych podpisów (nie więcej niż 15 minut)” i z tego powodu „nie podlega procedurze unieważnienia”.
+- **Regulaminy PWPW i Cencert są z tym zgodne** (jednorazowy, krótkotrwały certyfikat), choć wprost nie mówią o generowaniu nowego klucza. Według regulaminu PWPW „mobilny podpis jednorazowy” „umożliwia jednokrotne złożenie podpisu elektronicznego”, a certyfikat jest ważny 1 godzinę. Cencert pisze, że certyfikat jest „ważny jedynie na czas wykonania zleconych podpisów (nie więcej niż 15 minut)” i z tego powodu „nie podlega procedurze unieważnienia”.
 - **Implementacje się nie zmieniły.** Format, poziom PAdES, algorytmy, długości kluczy, polityki, QCStatements, wystawcy (te same identyfikatory klucza CA), rezerwy na podpis i ślady bibliotek są takie same jak 30.11. Różnią się tylko dane zależne od czasu i od wyboru użytkownika (miejsce i rozmiar sygnaturki).
-- **Problem SimplySign z CRL jest stały.** Osadzona lista CRL znów pochodzi sprzed wystawienia certyfikatu: wydana o 11:00 UTC, certyfikat o 14:14 UTC. EU DSS znów jej nie użył i pobrał odpowiedź OCSP z sieci. To zachowanie systemowe, a nie przypadek z pierwszej rundy.
-- **Adobe zaraz po podpisaniu potwierdził hipotezę o listach zaufania.** mSzafir, który 4.12 miał status „nieznany”, zaraz po podpisaniu jest ważnym podpisem kwalifikowanym. Jego problem wynikał więc z wygaśnięcia certyfikatu i braku danych LTV. SIGILLUM, SimplySign i doPodpisu są „niezaufane” także wtedy, gdy certyfikat jest jeszcze ważny, więc przyczyną nie jest wygaśnięcie, tylko brak ich CA w źródle zaufania Adobe (szczegóły w punkcie 5).
+- **Problem SimplySign z CRL powtórzył się w obu rundach.** Osadzona lista CRL znów pochodzi sprzed wystawienia certyfikatu: wydana o 11:00 UTC, certyfikat o 14:14 UTC. EU DSS znów jej nie użył i pobrał odpowiedź OCSP z sieci. Wskazuje to na zachowanie systemowe, a nie przypadek z pierwszej rundy.
+- **Adobe zaraz po podpisaniu wykluczył wygaśnięcie jako przyczynę.** mSzafir, który 4.12 miał status „nieznany”, zaraz po podpisaniu jest ważnym podpisem kwalifikowanym. Jego problem wynikał więc z wygaśnięcia certyfikatu i braku danych LTV. SIGILLUM, SimplySign i doPodpisu są „niezaufane” także wtedy, gdy certyfikat jest jeszcze ważny, więc problem dotyczy zaufania – najpewniej brak ich CA w źródle zaufania Adobe, czego nie potwierdzono (szczegóły w punkcie 5).
 
 ## 2. Porównanie z pierwszą rundą
 
@@ -44,7 +44,7 @@ Uwagi do tabeli:
 
 ## 3. Walidacja w EU DSS
 
-EU DSS 6.5.1 (aplikacja *standalone*), listy zaufania odświeżone online przed walidacją. Log odświeżenia zawiera tylko ostrzeżenia o kilku certyfikatach z listy innego państwa, nie z polskiej.
+EU DSS 6.5.1 (aplikacja *standalone*), listy zaufania odświeżone online przed walidacją. Ostrzeżenia w logu odświeżenia dotyczą tylko list innych państw (wadliwe certyfikaty na liście AT, lista BG niepobrana z powodu przekroczenia czasu połączenia); polska lista wczytała się poprawnie.
 
 | | Zaraz po podpisaniu (20.12) | Pliki z 30.11 po 20 dniach | Dane o unieważnieniu użyte przez DSS (20.12 / pliki z 30.11) |
 |---|---|---|---|
@@ -52,29 +52,29 @@ EU DSS 6.5.1 (aplikacja *standalone*), listy zaufania odświeżone online przed 
 | SIGILLUM | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | dla certyfikatu podpisującego sprawdzanie pominięte (`valassured-ST-certs`); OCSP dla certyfikatów TSA z pliku i z sieci |
 | SimplySign | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | OCSP z sieci (osadzonej CRL nie użyto) / to samo |
 | mSzafir | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | OCSP z sieci / OCSP z sieci |
-| doPodpisu | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | OCSP i CRL z sieci / tylko CRL z sieci |
+| doPodpisu | ✅ TOTAL_PASSED, QESig | ✅ TOTAL_PASSED, QESig | OCSP z sieci (CRL tylko dla certyfikatu respondera OCSP) / CRL z sieci |
 
 Wnioski:
 
 - **Wyniki są stabilne w czasie.** Po 20 dniach format, kwalifikacja i wynik są takie same jak zaraz po podpisaniu i jak 4.12.
-- **Cencert i SIGILLUM są samowystarczalne.** DSS weryfikuje certyfikat podpisującego na podstawie danych zapisanych w pliku, także dla plików z 30.11.
+- **Cencert i SIGILLUM nie zależą od sieci przy certyfikacie podpisującego.** Cencert: DSS weryfikuje go z osadzonej odpowiedzi OCSP, także dla plików z 30.11. SIGILLUM: sprawdzenie nie jest wymagane (`valassured-ST-certs`), a certyfikaty TSA DSS sprawdził częściowo z danych w pliku, częściowo z sieci.
 - **mSzafir i SimplySign zależą od serwerów OCSP dostawców.** Dla certyfikatów wygasłych 19 dni wcześniej serwery OCSP KIR i Certum nadal odpowiadały. To dobra wiadomość, ale nie gwarancja na lata.
-- **doPodpisu:** dla świeżego certyfikatu DSS użył OCSP, a dla wygasłego tylko listy CRL (EuroCert umieszcza na niej także wygasłe certyfikaty, rozszerzenie `ExpiredCertsOnCRL`).
+- **doPodpisu:** dla świeżego certyfikatu DSS użył OCSP (listę CRL pobrał tylko dla certyfikatu respondera OCSP), a dla wygasłego tylko listy CRL (EuroCert umieszcza na niej także wygasłe certyfikaty, rozszerzenie `ExpiredCertsOnCRL`).
 - **Ostrzeżenie doPodpisu się powtarza:** „The signed attribute: 'signing-certificate' is absent!” – zgodnie z formatem `adbe.pkcs7.detached` z pierwszej rundy.
 
 ## 4. Raport kwalifikowanej walidacji SimplySign
 
-Tak jak 30.11, SimplySign dołączył „Raport kwalifikowanej walidacji dokumentu podpisanego elektronicznie” z wynikiem pozytywnym, wygenerowany przez usługę WebNotarius (Certum) ok. 40 s po znaczniku czasu.
+Tak jak 30.11, SimplySign dołączył „Raport kwalifikowanej walidacji dokumentu podpisanego elektronicznie” z wynikiem pozytywnym, wygenerowany przez usługę WebNotarius (Certum) ok. 38 s po znaczniku czasu.
 Raport jest plikiem PDF opatrzonym pieczęcią „Certum Seal for QESValidation Report” (Asseco Data Systems) ze znacznikiem czasu Certum QTSA G3 R35. Skrót SHA-256 w raporcie zgadza się z podpisanym plikiem.
 
 ## 5. Adobe Acrobat Reader zaraz po podpisaniu
 
-Walidacja w ciągu 2–4 minut od podpisu, Adobe Acrobat Reader z włączonymi listami zaufania UE.
+Walidacja w ciągu 4 minut od podpisu, Adobe Acrobat Reader z włączonymi listami zaufania UE.
 
 | | Wynik Adobe 20.12 (certyfikat ważny) | Wynik Adobe 4.12 (certyfikat wygasły) | Łańcuch widoczny w Adobe |
 |---|---|---|---|
 | Cencert | ✅ ważny, QES, „LTV enabled” | ✅ ważny, QES, LTV | CenCert QTSP CA → podpisujący |
-| mSzafir | ✅ **ważny, QES**, ale „not LTV enabled and will expire after 2026/12/21 14:58” | ⚠️ ważność nieznana | COPE SZAFIR - Kwalifikowany → podpisujący |
+| mSzafir | ✅ **ważny, QES**, ale „not LTV enabled and will expire after 2026/12/21 14:58”; znacznik czasu niezweryfikowany | ⚠️ ważność nieznana | COPE SZAFIR - Kwalifikowany → podpisujący |
 | SIGILLUM | ⚠️ ważność nieznana, „certificate is not trusted” | ⚠️ to samo | NCCert → CUZ Sigillum - QCA2 → podpisujący (łańcuch zbudowany, ale niezaufany) |
 | SimplySign | ⚠️ ważność nieznana, „not trusted” | ⚠️ to samo | tylko certyfikat podpisującego (bez CA) |
 | doPodpisu | ⚠️ ważność nieznana, „not trusted” | ⚠️ to samo | tylko certyfikat podpisującego (bez CA) |
@@ -109,7 +109,7 @@ Co z tego wynika:
 | Plik zgodny z pobranym | nie sprawdzano | ✓ identyczny SHA-256 | nie dotyczy |
 
 Wszystkie trzy domeny mają poprawnie skonfigurowane uwierzytelnianie poczty i politykę DMARC `quarantine`.
-Model Cencert (link ważny 60 min) nie zostawia kopii dokumentu w skrzynce pocztowej. doPodpisu wysyła plik w załączniku, więc kopia z danymi osobowymi zostaje w skrzynce i u pośrednika wysyłki.
+Model Cencert (link ważny 60 min) nie zostawia kopii dokumentu w skrzynce pocztowej. doPodpisu wysyła plik w załączniku, więc kopia z danymi osobowymi zostaje w skrzynce i przechodzi przez pośrednika wysyłki (SendGrid).
 Profil zaufany wysyła tylko powiadomienie, podobne do powiadomień o logowaniu w bankowości.
 
 ## 7. Czego nadal nie wiemy
