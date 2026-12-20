@@ -54,3 +54,10 @@ We wszystkich plikach PDF oba walidatory, a w plikach XAdES – EU DSS, potwierd
 - **Podpis zaufany bez znacznika czasu ma ograniczony czas weryfikowalności.** Adobe informuje, że podpis „wygaśnie” po 12.02.2027, czyli razem z certyfikatem pieczęci, a DSS podaje tę samą datę jako maksymalny czas ważności.
 - **Adobe nie rozpoznał jako zaufanych certyfikatów SIGILLUM, SimplySign i doPodpisu**, choć DSS z aktualnymi listami zaufania potwierdził je jako kwalifikowane. Przyczyny nie ustalono, ale widać wzorzec: Adobe nie zaufał trzem dostawcom, których certyfikaty CA są najnowsze (Certum QCA G3 R35 z 12.2024, EuroCert QCA06 z 05.2025, CUZ Sigillum QCA2 z 03.2026), a zaufał podpisom wystawionym przez starsze CA (2017–2023: Cencert, mSzafir, CA EuroCertu dla podpisu zaufanego). Pasuje to do hipotezy o nieaktualnej kopii list zaufania w Adobe, ale tego nie weryfikowano.
 - **Do oceny podpisu kwalifikowanego wiarygodniejszy jest EU DSS** – korzysta z aktualnych list zaufania i podaje kwalifikację zgodnie z eIDAS.
+
+## Walidacja zaraz po podpisaniu i po 20 dniach (20.12.2026)
+
+W [drugiej rundzie testów](second-round.md) nowe podpisy sprawdzono w ciągu kilku minut od podpisania, póki certyfikaty były ważne, a pliki z 30.11 ponownie w EU DSS:
+
+- **EU DSS:** wszystkie wyniki bez zmian (TOTAL_PASSED, QESig, te same poziomy), zarówno dla nowych plików, jak i dla plików z 30.11 po 20 dniach. Serwery OCSP KIR i Certum nadal odpowiadały dla certyfikatów wygasłych 19 dni wcześniej.
+- **Adobe:** mSzafir zaraz po podpisaniu jest ważnym podpisem kwalifikowanym („not LTV enabled and will expire after 2026/12/21 14:58”), więc status „nieznany” z 4.12 wynikał z wygaśnięcia certyfikatu i braku danych LTV. SIGILLUM, SimplySign i doPodpisu są niezaufane także przy ważnym certyfikacie, co wyklucza wygaśnięcie jako przyczynę i wzmacnia hipotezę o brakujących CA w źródle zaufania Adobe.

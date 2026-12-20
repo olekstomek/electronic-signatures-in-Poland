@@ -41,7 +41,16 @@ and the trusted signature like a PDF transfer confirmation that the bank seals o
 - According to gov.pl, the trusted signature works for official matters and dealings with public administration, but not for private matters (e.g. contracts with a company or a private person).
 - Technically it is a **seal of the Ministry of Digital Affairs**, not a signature of the person: in this test the signer's data (name, surname, PESEL, ePUAP login) was written as plain text in the `/Reason` field of the PAdES signature, and in XAdES in the signed `PodpisZP` element (which also holds the numeric trusted profile ID).
 
-## Sources (in Polish)
+## What's next: the European Digital Identity Wallet (EUDI Wallet)
+
+- **Where it comes from.** The eIDAS 2 regulation (EU 2024/1183) requires every EU member state to offer its citizens at least one free digital identity wallet (*EUDI Wallet*, in Polish EPTC) by 2026-12-24. Among other things, the wallet will confirm identity online and offline, store attestations (e.g. documents, entitlements) and allow **qualified signatures free of charge for non-professional purposes**.
+- **The Polish act.** The government adopted the bill on 2026-11-17 and the Sejm passed it in December 2026 (it went to the Senate). According to the Ministry of Digital Affairs, the wallet will be part of the mObywatel ecosystem: first as a separate app ("mObywatel Europa") also reachable from mObywatel, later merged with it. Existing mObywatel services are to be kept. In the February 2026 draft, trust service providers were to join the service voluntarily and receive a monthly compensation.
+- **Who must accept the wallet.** Public bodies that require electronic identification, and from 2027-12-24 private companies legally required to use strong authentication (e.g. banks, telecoms), except micro and small enterprises.
+- **What it means for the services compared here (the authors' assessment, not a fact).** The wallet does not create a new kind of signature. The qualified signature will still be created by a qualified trust service provider in its device (HSM); the wallet mainly replaces the identity-verification step and the user interface. Today's mObywatel model (e-ID over NFC + one of five providers) already looks like an early version of that scheme, so the providers are more likely to become the wallet's back end than its competitors. The trusted profile and the personal signature are national services; the act extends the trusted profile (e.g. with official electronic IDs for public-sector employees) rather than phasing it out.
+
+## Sources
+
+All sources except Garrigues are in Polish.
 
 - [Podpisz dokument elektronicznie – gov.pl](https://www.gov.pl/gov/podpisz-dokument-elektronicznie---wykorzystaj-podpis-zaufany) – signature types, file limits, legal effect of the trusted signature
 - [Podpisz dokument w aplikacji mObywatel – gov.pl (Ministry of Digital Affairs)](https://www.gov.pl/web/cyfryzacja/podpisz-dokument-w-aplikacji-mobywatel--szybko-bezpiecznie-cyfrowo) – personal signature in mObywatel, PIN2
@@ -49,3 +58,8 @@ and the trusted signature like a PDF transfer confirmation that the bank seals o
 - [mObywatel – pięć e-podpisów miesięcznie za darmo – prawo.pl](https://www.prawo.pl/samorzad/mobywatel-zyskuje-nowe-funkcjonalnosci,535506.html) – PDF up to 5 MB, NFC, legal age, podpis.mobywatel.gov.pl
 - [Podpis kwalifikowany w mObywatelu z coraz większym zainteresowaniem – podatki.biz](https://www.podatki.biz/artykuly/podpis-kwalifikowany-w-mobywatelu-z-coraz-wiekszym-zainteresowaniem_16_60318.htm) – five providers, including doPodpisu
 - [Podpis kwalifikowany – mObywatel](https://info.mobywatel.gov.pl/uslugi/podpis-kwalifikowany) – official service description
+- [Government adopts the EUDI Wallet bill – gov.pl (in Polish)](https://www.gov.pl/web/cyfryzacja/rzad-przyjal-projekt-ustawy-o-europejskim-portfelu-tozsamosci-cyfrowej) – wallet in the mObywatel ecosystem
+- [EUDI Wallet – government adopts the bill – prawo.pl (in Polish)](https://www.prawo.pl/samorzad/europejski-portfel-tozsamosci-cyfrowej-rozszerzenie-profilu-zaufanego-rzad-przyjal-projekt-ustawy,1558448.html) – "mObywatel Europa", trusted profile extension
+- [EUDI Wallet – Sejm passes the act – tabletowo.pl (in Polish)](https://www.tabletowo.pl/cyfrowy-portfel-eptc-sejm-uchwalil-ustawe/)
+- [Act implementing eIDAS2 (draft) – Lege Artis (in Polish)](https://czasopismo.legeartis.org/2026/02/ustawa-wdrazajaca-rozporzadzenie-eidas2-europejski-portfel-tozsamosci-cyfrowej-aplikacji-mobywatel-projekt/) – free QES, compensation for providers (February 2026 draft)
+- [European Digital Identity Wallet – timetable – Garrigues](https://www.garrigues.com/en_GB/garrigues-digital/european-digital-identity-wallet-now-has-timetable-tasks-be-completed-december) – deadlines 2026-12-24 and 2027-12-24

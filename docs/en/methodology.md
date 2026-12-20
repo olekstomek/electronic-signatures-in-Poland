@@ -13,7 +13,8 @@ Unfamiliar abbreviations and terms are explained in the [glossary](glossary.md).
    - with each of the five QES providers via podpis.mobywatel.gov.pl (approved in the mObywatel app with the e-ID card over NFC),
    - with the personal signature in the mObywatel app ("Podpisz dokument") and in eDO App,
    - with the trusted signature on podpis.gov.pl in three formats: PAdES, enveloping XAdES and enveloped XAdES.
-3. The PDF files were analysed with [`tools/analyze_pdf_signatures.py`](../../tools/analyze_pdf_signatures.py) and the XAdES files with [`tools/analyze_xades.py`](../../tools/analyze_xades.py).
+3. On 20 Dec 2026 ([second round](second-round.md)) separate copies were signed again with the five QES providers to compare keys and validate the signatures right after signing.
+4. The PDF files were analysed with [`tools/analyze_pdf_signatures.py`](../../tools/analyze_pdf_signatures.py) and the XAdES files with [`tools/analyze_xades.py`](../../tools/analyze_xades.py).
 
 ## How the PAdES level was assessed
 

@@ -63,6 +63,9 @@ Kwalifikowany dostawca usług zaufania (QTSP) – firma nadzorowana zgodnie z [e
 ### eIDAS
 Rozporządzenie UE nr 910/2014 (zmienione rozporządzeniem 2024/1183, tzw. eIDAS 2) o identyfikacji elektronicznej i usługach zaufania. Określa m.in. rodzaje podpisów i ich skutki prawne w całej UE.
 
+### EPTC / EUDI Wallet
+Europejski Portfel Tożsamości Cyfrowej (*European Digital Identity Wallet*) – aplikacja wymagana przez [eIDAS](#eidas) 2, którą każde państwo UE ma udostępnić obywatelom. Ma potwierdzać tożsamość w całej UE, przechowywać poświadczenia i pozwalać bezpłatnie składać [podpis kwalifikowany](#qes) w sprawach prywatnych. W Polsce ma być częścią ekosystemu [mObywatela](#mobywatel). Więcej: [rodzaje podpisów](signature-types.md#co-dalej-europejski-portfel-tożsamości-cyfrowej-eptc).
+
 ### EUTL / LOTL
 Unijne listy zaufania. Każde państwo publikuje listę swoich kwalifikowanych dostawców (*Trusted List*), a Komisja Europejska – listę tych list (*List of Trusted Lists*). Walidatory używają ich, by sprawdzić, czy wystawca certyfikatu jest kwalifikowany.
 

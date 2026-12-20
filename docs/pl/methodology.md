@@ -13,7 +13,8 @@ Niejasne skróty i pojęcia wyjaśnia [słownik](glossary.md).
    - u każdego z pięciu dostawców QES przez stronę podpis.mobywatel.gov.pl (z potwierdzeniem w aplikacji mObywatel i e-dowodem przez NFC),
    - podpisem osobistym w aplikacji mObywatel („Podpisz dokument”) i w aplikacji eDO App,
    - podpisem zaufanym na podpis.gov.pl w trzech formatach: PAdES, XAdES otaczający i XAdES otoczony.
-3. Pliki PDF przeanalizowano skryptem [`tools/analyze_pdf_signatures.py`](../../tools/analyze_pdf_signatures.py), a pliki XAdES skryptem [`tools/analyze_xades.py`](../../tools/analyze_xades.py).
+3. 20.12.2026 ([druga runda](second-round.md)) podpisano ponownie osobne kopie wzorca u pięciu dostawców QES, żeby porównać klucze i zwalidować podpisy zaraz po podpisaniu.
+4. Pliki PDF przeanalizowano skryptem [`tools/analyze_pdf_signatures.py`](../../tools/analyze_pdf_signatures.py), a pliki XAdES skryptem [`tools/analyze_xades.py`](../../tools/analyze_xades.py).
 
 ## Jak ocenić poziom PAdES
 

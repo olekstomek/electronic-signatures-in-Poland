@@ -41,6 +41,13 @@ a podpis zaufany jak potwierdzenie przelewu w PDF, które bank podpisuje swoją 
 - Według gov.pl podpis zaufany działa w sprawach urzędowych i w kontaktach z administracją, ale nie w sprawach prywatnych (np. umowy z firmą lub osobą prywatną).
 - Technicznie to **pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby: w teście dane podpisującego (imię, nazwisko, PESEL, login ePUAP) zostały zapisane tekstem w polu `/Reason` podpisu PAdES, a w XAdES – w podpisanym elemencie `PodpisZP` (tam także numeryczny identyfikator profilu zaufanego).
 
+## Co dalej: Europejski Portfel Tożsamości Cyfrowej (EPTC)
+
+- **Skąd się bierze.** Rozporządzenie eIDAS 2 (UE 2024/1183) zobowiązuje każde państwo UE do udostępnienia obywatelom co najmniej jednego bezpłatnego portfela tożsamości cyfrowej (*EUDI Wallet*, po polsku EPTC) do 24.12.2026. Portfel ma m.in. potwierdzać tożsamość online i offline, przechowywać poświadczenia (np. dokumenty, uprawnienia) i umożliwiać **bezpłatne składanie podpisu kwalifikowanego w celach nieprofesjonalnych**.
+- **Polska ustawa.** Rząd przyjął projekt 17.11.2026, a Sejm uchwalił ustawę w grudniu 2026 (trafiła do Senatu). Według Ministerstwa Cyfryzacji portfel będzie częścią ekosystemu mObywatela: w pierwszym etapie jako osobna aplikacja („mObywatel Europa”) dostępna także z poziomu mObywatela, a docelowo oba rozwiązania mają zostać połączone. Obecne usługi mObywatela mają zostać zachowane. W wersji projektu z lutego 2026 dostawcy usług zaufania mieli przystępować do usługi dobrowolnie i otrzymywać comiesięczną rekompensatę.
+- **Kto musi akceptować portfel.** Urzędy, które wymagają identyfikacji elektronicznej, oraz od 24.12.2027 firmy prywatne zobowiązane prawem do silnego uwierzytelniania (np. banki, telekomy), z wyjątkiem mikro- i małych firm.
+- **Co to oznacza dla usług z tego porównania (ocena autorów, nie fakt).** Portfel nie tworzy nowego rodzaju podpisu. Podpis kwalifikowany nadal będzie składał kwalifikowany dostawca usług zaufania w swoim urządzeniu (HSM), a portfel zastąpi głównie krok potwierdzenia tożsamości i interfejs. Obecny model mObywatela (e-dowód przez NFC + jeden z pięciu dostawców) już dziś wygląda jak wczesna wersja tego schematu, więc dostawcy będą raczej zapleczem portfela niż jego konkurencją. Profil zaufany i podpis osobisty to usługi krajowe; ustawa rozszerza profil zaufany (m.in. o służbowe środki identyfikacji dla pracowników sektora publicznego), a nie go wygasza.
+
 ## Źródła
 
 - [Podpisz dokument elektronicznie – gov.pl](https://www.gov.pl/gov/podpisz-dokument-elektronicznie---wykorzystaj-podpis-zaufany) – rodzaje podpisów, limity plików, moc prawna podpisu zaufanego
@@ -49,3 +56,8 @@ a podpis zaufany jak potwierdzenie przelewu w PDF, które bank podpisuje swoją 
 - [mObywatel – pięć e-podpisów miesięcznie za darmo – prawo.pl](https://www.prawo.pl/samorzad/mobywatel-zyskuje-nowe-funkcjonalnosci,535506.html) – PDF do 5 MB, NFC, pełnoletność, podpis.mobywatel.gov.pl
 - [Podpis kwalifikowany w mObywatelu z coraz większym zainteresowaniem – podatki.biz](https://www.podatki.biz/artykuly/podpis-kwalifikowany-w-mobywatelu-z-coraz-wiekszym-zainteresowaniem_16_60318.htm) – pięciu dostawców, w tym doPodpisu
 - [Podpis kwalifikowany – mObywatel](https://info.mobywatel.gov.pl/uslugi/podpis-kwalifikowany) – oficjalny opis usługi
+- [Rząd przyjął projekt ustawy o Europejskim Portfelu Tożsamości Cyfrowej – gov.pl](https://www.gov.pl/web/cyfryzacja/rzad-przyjal-projekt-ustawy-o-europejskim-portfelu-tozsamosci-cyfrowej) – EPTC w ekosystemie mObywatela
+- [Europejski portfel tożsamości cyfrowej – rząd przyjął projekt ustawy – prawo.pl](https://www.prawo.pl/samorzad/europejski-portfel-tozsamosci-cyfrowej-rozszerzenie-profilu-zaufanego-rzad-przyjal-projekt-ustawy,1558448.html) – „mObywatel Europa”, rozszerzenie profilu zaufanego
+- [Cyfrowy portfel EPTC – Sejm uchwalił ustawę – tabletowo.pl](https://www.tabletowo.pl/cyfrowy-portfel-eptc-sejm-uchwalil-ustawe/)
+- [Ustawa wdrażająca eIDAS2 (projekt) – Lege Artis](https://czasopismo.legeartis.org/2026/02/ustawa-wdrazajaca-rozporzadzenie-eidas2-europejski-portfel-tozsamosci-cyfrowej-aplikacji-mobywatel-projekt/) – bezpłatny QES, rekompensata dla dostawców (wersja projektu z lutego 2026)
+- [European Digital Identity Wallet – timetable – Garrigues](https://www.garrigues.com/en_GB/garrigues-digital/european-digital-identity-wallet-now-has-timetable-tasks-be-completed-december) – terminy 24.12.2026 i 24.12.2027

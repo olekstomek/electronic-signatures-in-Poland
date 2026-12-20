@@ -60,6 +60,9 @@ EU Regulation No 910/2014 (amended by Regulation 2024/1183, "eIDAS 2") on electr
 ### electronic seal
 The equivalent of a signature for a legal person (a company or authority). It confirms the origin and integrity of a document, but it is not a signature of a human.
 
+### EUDI Wallet (EPTC)
+The European Digital Identity Wallet (in Polish *Europejski Portfel Tożsamości Cyfrowej*, EPTC) – an app required by [eIDAS](#eidas) 2 that every EU member state must offer its citizens. It will confirm identity across the EU, store attestations and allow free [qualified signatures](#qes) for private matters. In Poland it is to be part of the [mObywatel](#mobywatel) ecosystem. More: [signature types](signature-types.md#whats-next-the-european-digital-identity-wallet-eudi-wallet).
+
 ### EUTL / LOTL
 The EU trusted lists. Each member state publishes a list of its qualified providers (*Trusted List*), and the European Commission publishes a list of those lists (*List of Trusted Lists*). Validators use them to check whether a certificate issuer is qualified.
 
