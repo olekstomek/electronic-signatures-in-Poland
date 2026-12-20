@@ -16,7 +16,7 @@ PAdES format, cryptography, certificates, timestamps, long-term validation data 
 ## Key findings
 
 1. **Every QES provider issues a short-term certificate just before signing** (0 s to about 2 minutes earlier) – valid for 15 minutes (Cencert), 1 hour (SIGILLUM) or 24 hours (SimplySign, mSzafir, doPodpisu). The [second test round](docs/en/second-round.md) (2026-12-20) showed that **every provider used a new key**: none keeps a persistent per-person key.
-2. **PAdES levels differ:** SIGILLUM and SimplySign have the B-LTA structure, but only SIGILLUM contains complete data for validation years from now (SimplySign lacks the CA certificate, and its embedded CRL predates the certificate, so EU DSS did not accept it), Cencert B-LT, mSzafir B-T, and doPodpisu uses the older `adbe.pkcs7.detached` format, outside the PAdES baseline profile.
+2. **PAdES levels differ:** SIGILLUM and SimplySign have the B-LTA structure, but of these two only SIGILLUM contains complete data for validation years from now (SimplySign lacks the CA certificate, and its embedded CRL predates the certificate, so EU DSS did not accept it), Cencert B-LT, mSzafir B-T, and doPodpisu uses the older `adbe.pkcs7.detached` format, outside the PAdES baseline profile.
 3. **Among QES providers, file size grows by +36 kB (doPodpisu) up to +186 kB (SIGILLUM).** The causes are embedded images, a non-subset font (SIGILLUM) or a full CRL (SimplySign).
 4. **The trusted signature is a seal of the Ministry of Digital Affairs**, not a signature of the person. The signer's data (including the PESEL national ID number and the ePUAP login) is stored as plain text in the `/Reason` field (PAdES) or in the signed `PodpisZP` element (XAdES). In all three formats the signature fails strict RSA verification in OpenSSL (missing `NULL` parameter in `DigestInfo`), although the digests match.
 5. **The personal signature** in mObywatel and eDO App uses the same key from the ID card chip (ECDSA P-384), without a timestamp. The mObywatel version adds a `signing-time` attribute, which the PAdES baseline profile does not allow, so it formally falls outside that profile.
@@ -82,7 +82,7 @@ This is a hobby analysis based on about a dozen signed files and public sources,
 - **A personal signature (mObywatel and eDO App) made with a newer or newly issued e-ID card.** The analysed chip certificate was issued by pl.ID Authorization CA (Ministry of the Interior and Administration): ECDSA P-384, valid for about 10 years. On a newer card the certificate may have a different issuer (e.g. a newer CA certificate), validity, algorithm or policies. Please state the month and year the card was issued (not the document number).
 - **Other ideas:**
   - a multi-page document – whether providers allow the stamp beyond the first page (in the test only mSzafir offered a page choice),
-  - two files signed in one session with a provider whose certificate is valid for 24 h – whether the same key is used,
+  - several files signed with one certificate in a paid mode (e.g. doPodpisu: up to 5 files within 24 h) – whether the same key is used,
   - results from other validators and from later months, especially after the EU Digital Identity Wallet launches.
 
 ### How to share results without disclosing personal data

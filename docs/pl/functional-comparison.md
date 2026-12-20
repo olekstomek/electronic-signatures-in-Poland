@@ -15,14 +15,12 @@ Wnioski z testów (30.11.2026 i [druga runda 20.12.2026](second-round.md)), uzup
 | Sygnaturka na dokumencie | grafika | grafika | tylko tekst | grafika | grafika |
 | Wybór miejsca sygnaturki | ✓ (także rozmiar) | ✓ | tylko 4 narożniki (potwierdza [IZ]) | ✓ (także strona) | ✓ |
 | Wybór rozmiaru sygnaturki | ✓ | ✗ | ✗ | ✗ | ✗ |
-| Dodatkowe zatwierdzenie podpisu w aplikacji mObywatel (po użyciu e-dowodu) | ? | ? | ✓ [IZ] | ? | ✓ [IZ] |
+| Skan kodu QR (lub wpisanie kodu) ze strony dostawcy w mObywatelu i zatwierdzenie operacji | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Wysyłka pliku e-mailem | link ważny 60 min | ✗ | ✗ (plik pobiera się też automatycznie na telefon) | ✗ | załącznik, tylko po zgodzie na informacje marketingowe |
 | Darmowy dodatek | – | – | raport kwalifikowanej walidacji (WebNotarius) | – | – |
 | Dane do walidacji długoterminowej w pliku | ✓ (OCSP) | ✓ (OCSP + znacznik dokumentu) | częściowo (CRL sprzed wystawienia certyfikatu + znacznik dokumentu) | ✗ | ✗ |
 | Przyrost pliku | +95 kB | +186 kB | +134 kB | +143 kB | **+36 kB** |
 | Ważność certyfikatu | 15 min | 1 h | 24 h | 24 h | 24 h |
-
-„?” oznacza brak danych – artykuł o tym nie wspomina, a w tym teście tego nie sprawdzano.
 
 Uwagi:
 
@@ -39,7 +37,7 @@ Uwagi:
 | | Podpis osobisty – mObywatel | Podpis osobisty – eDO App | Podpis zaufany – podpis.gov.pl |
 |---|---|---|---|
 | Sygnaturka | ikona + tekst | grafika | grafika „Podpis zaufany” |
-| Wybór miejsca | ✗ – stały prawy górny róg, nachodzi na nagłówek dokumentu (brak możliwości zmiany potwierdzony przez autora testu) | ✓ | w teście prawy górny róg (nachodzi na nagłówek); według gov.pl miejsce można zmienić w podglądzie dokumentu |
+| Wybór miejsca | ✗ – stały prawy górny róg, nachodzi na nagłówek dokumentu (brak możliwości zmiany potwierdzony przez autora testu) | ✓ | w teście prawy górny róg (nachodzi na nagłówek); miejsce można zmienić w podglądzie dokumentu (według gov.pl i sprawdzone przez autora testu), rozmiaru nie |
 | Limit pliku | PDF do 10 MB | – | do 25 MB, do 5 plików |
 | Formaty | PAdES | PAdES | PAdES, XAdES otoczony, XAdES otaczający i inne |
 | Znacznik czasu | ✗ | ✗ | ✗ |

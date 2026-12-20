@@ -24,8 +24,8 @@ a podpis zaufany jak potwierdzenie przelewu w PDF, które bank podpisuje swoją 
 - Do wyboru jest pięciu dostawców: Cencert (Enigma), SimplySign (Asseco Data Systems), SIGILLUM (PWPW), mSzafir (KIR) i doPodpisu (EuroCert). Wcześniej dostawców było czterech, doPodpisu doszedł później.
 - Bezpłatnie można podpisać 5 dokumentów miesięcznie, tylko w sprawach prywatnych. Dokument musi być plikiem PDF do 5 MB.
 - Wymagane: pełnoletność, e-dowód z warstwą elektroniczną, mDowód w aplikacji i telefon z NFC.
-- Tożsamość potwierdza się, przykładając e-dowód do telefonu. Dostawca wystawia wtedy krótkoterminowy certyfikat kwalifikowany (w teście: od 15 minut do 24 godzin) i składa podpis w swoim kwalifikowanym urządzeniu (HSM).
-- Podpis można rozpocząć na komputerze na stronie podpis.mobywatel.gov.pl i zatwierdzić w telefonie.
+- Tożsamość potwierdza się, przykładając e-dowód do telefonu (po wpisaniu numeru CAN z przodu dowodu; PIN nie jest potrzebny). Dostawca wystawia wtedy krótkoterminowy certyfikat kwalifikowany (w teście: od 15 minut do 24 godzin) i składa podpis w swoim kwalifikowanym urządzeniu (HSM).
+- Podpis można rozpocząć na komputerze na stronie podpis.mobywatel.gov.pl (logowanie m.in. profilem zaufanym, bankowością elektroniczną, e-dowodem lub aplikacją mObywatel). Po wyborze dostawcy strona przekierowuje do jego domeny. Tam trzeba zeskanować kod QR w aplikacji mObywatel (albo, przy pracy tylko na telefonie, wpisać kod ze strony dostawcy), potwierdzić dane przekazywane dostawcy, potwierdzić tożsamość e-dowodem i zatwierdzić operację; zależnie od dostawcy zatwierdzenie przychodzi jako powiadomienie PUSH. Według autora testu taki krok zatwierdzenia był u wszystkich pięciu dostawców ([instrukcja mObywatel](https://info.mobywatel.gov.pl/pytania-odpowiedzi#podpis-kwalifikowany)).
 
 ## Podpis osobisty
 

@@ -8,7 +8,7 @@ Unfamiliar abbreviations and terms are explained in the [glossary](glossary.md).
 
 1. The reference document `test-document/qes_test_document.pdf` was generated with
    [`generate_test_document.py`](../../test-document/generate_test_document.py) (ReportLab 5.0.1, DejaVu fonts).
-   The script produces a byte-identical file (SHA-256 `b4e505fa323195060e2933df3ed719289d144c7a4a88285036c9f7a9feb8098c`).
+   In the author's environment (ReportLab 5.0.1, the same DejaVu font version) the script produces a byte-identical file; a different font version gives a different hash (reference SHA-256 `b4e505fa323195060e2933df3ed719289d144c7a4a88285036c9f7a9feb8098c`).
 2. A separate copy of the reference document was signed on 30 Nov 2026:
    - with each of the five QES providers via podpis.mobywatel.gov.pl (approved in the mObywatel app with the e-ID card over NFC),
    - with the personal signature in the mObywatel app ("Podpisz dokument") and in eDO App,
@@ -30,9 +30,9 @@ The levels in this report are an assessment based on the file structure, not the
 ## Limitations
 
 - **The repository tools work offline.** They do not check certificate status in OCSP/CRL or the trust chain to the EU trusted lists (TSL), only integrity and the mathematical correctness of the signature. Full validation was done separately in EU DSS and Adobe – see [validation-results.md](validation-results.md).
-- **One signature per provider.** It cannot be determined whether the key is generated for every signature or only the certificate.
-- **A single point in time.** Providers change their services (e.g. Cencert added a stamp between October and November 2026).
-- Features described in the Informatyk Zakładowy article (e.g. e-mail delivery) were not verified separately.
+- **Two signatures per QES provider (2026-11-30 and 2026-12-20).** The key is known to change between sessions; within one session the terms provide for one signature per certificate, which was not verified by a test.
+- **Two points in time.** Providers change their services (e.g. Cencert added a stamp between October and November 2026), so the results may become outdated.
+- E-mail delivery was checked in the [second round](second-round.md); the approval in the mObywatel app (QR code or a code to enter, then approving the operation) was confirmed by the test author for all five providers.
 
 For full validation, use the European Commission's demo validator (EU DSS) or Adobe Acrobat Reader.
 

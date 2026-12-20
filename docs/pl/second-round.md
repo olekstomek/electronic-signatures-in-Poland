@@ -18,8 +18,8 @@ Podpisanych plików, raportów walidacji i e-maili nie publikujemy, bo zawieraj�
 
 ## 1. Najważniejsze wyniki
 
-- **Każdy dostawca użył nowego klucza.** U wszystkich pięciu dostawców klucz publiczny w certyfikacie z 20.12 jest inny niż w certyfikacie z 30.11. Żaden dostawca nie trzyma więc stałego klucza przypisanego do osoby między sesjami. Klucz jest tworzony co najmniej raz na sesję podpisu. Czy przy certyfikacie ważnym 24 h ten sam klucz posłużyłby do kilku podpisów w jednej sesji, nadal nie wiadomo.
-- **Regulaminy PWPW i Cencert są z tym zgodne** (jednorazowy, krótkotrwały certyfikat), choć wprost nie mówią o generowaniu nowego klucza. Według regulaminu PWPW „mobilny podpis jednorazowy” „umożliwia jednokrotne złożenie podpisu elektronicznego”, a certyfikat jest ważny 1 godzinę. Cencert pisze, że certyfikat jest „ważny jedynie na czas wykonania zleconych podpisów (nie więcej niż 15 minut)” i z tego powodu „nie podlega procedurze unieważnienia”.
+- **Każdy dostawca użył nowego klucza.** U wszystkich pięciu dostawców klucz publiczny w certyfikacie z 20.12 jest inny niż w certyfikacie z 30.11. Żaden dostawca nie trzyma więc stałego klucza przypisanego do osoby między sesjami. Razem z regulaminami (niżej) wskazuje to na nowy klucz przy każdym podpisie, choć obserwowano tylko dwie sesje.
+- **Regulaminy wszystkich pięciu dostawców opisują certyfikat w darmowym trybie jako jednorazowy**, choć żaden wprost nie mówi o generowaniu nowego klucza. KIR i EuroCert: „wydawany jest wyłącznie jednorazowy Kwalifikowany certyfikat”. Certum: „Po złożeniu podpisu (lub po przerwaniu procesu podpisywania), nie ma możliwości złożenia kolejnego (lub nowego) podpisu opartego na tym certyfikacie”. Według regulaminu PWPW „mobilny podpis jednorazowy” „umożliwia jednokrotne złożenie podpisu elektronicznego”, a certyfikat jest ważny 1 godzinę. Cencert pisze, że certyfikat jest „ważny jedynie na czas wykonania zleconych podpisów (nie więcej niż 15 minut)” i z tego powodu „nie podlega procedurze unieważnienia”.
 - **Implementacje się nie zmieniły.** Format, poziom PAdES, algorytmy, długości kluczy, polityki, QCStatements, wystawcy (te same identyfikatory klucza CA), rezerwy na podpis i ślady bibliotek są takie same jak 30.11. Różnią się tylko dane zależne od czasu i od wyboru użytkownika (miejsce i rozmiar sygnaturki).
 - **Problem SimplySign z CRL powtórzył się w obu rundach.** Osadzona lista CRL znów pochodzi sprzed wystawienia certyfikatu: wydana o 11:00 UTC, certyfikat o 14:14 UTC. EU DSS znów jej nie użył i pobrał odpowiedź OCSP z sieci. Wskazuje to na zachowanie systemowe, a nie przypadek z pierwszej rundy.
 - **Adobe zaraz po podpisaniu wykluczył wygaśnięcie jako przyczynę.** mSzafir, który 4.12 miał status „nieznany”, zaraz po podpisaniu jest ważnym podpisem kwalifikowanym. Jego problem wynikał więc z wygaśnięcia certyfikatu i braku danych LTV. SIGILLUM, SimplySign i doPodpisu są „niezaufane” także wtedy, gdy certyfikat jest jeszcze ważny, więc problem dotyczy zaufania – najpewniej brak ich CA w źródle zaufania Adobe, czego nie potwierdzono (szczegóły w punkcie 5).
@@ -114,7 +114,7 @@ Profil zaufany wysyła tylko powiadomienie, podobne do powiadomień o logowaniu 
 
 ## 7. Czego nadal nie wiemy
 
-- Czy przy certyfikacie ważnym 24 h (SimplySign, mSzafir, doPodpisu) dwa podpisy w jednej sesji użyłyby tego samego klucza. Do sprawdzenia wystarczy podpisać dwa pliki naraz w jednej sesji, jeśli dostawca na to pozwala (doPodpisu: do 5 plików w wersji płatnej).
+- Czy w płatnym trybie, który pozwala na kilka podpisów jednym certyfikatem (doPodpisu: do 5 plików w ciągu 24 h), wszystkie podpisy używają tego samego klucza. W darmowym trybie regulaminy przewidują jeden podpis na certyfikat, czego nie sprawdzano testem.
 - Jak dostawcy postępują z dokumentem wielostronicowym (wybór strony sygnaturki).
 - Dlaczego Adobe nie ufa trzem CA, które są na unijnej liście zaufania.
 
@@ -129,6 +129,10 @@ Profil zaufany wysyła tylko powiadomienie, podobne do powiadomień o logowaniu 
 | doPodpisu | `0b002b88f1a8901770ad9cac0e6ac4b894d0a5dcd45cd3964caff4427a19286f` |
 
 ## Źródła
+
+- Regulamin usługi „Podpis kwalifikowany w aplikacji mObywatel” – Asseco Data Systems (Certum), wersja 1.0, ważny od 23.10.2025
+- Regulamin usługi „Podpis kwalifikowany w aplikacji mObywatel” – EuroCert, wersja 1, ważny od 18.10.2025
+- Regulamin usługi mSzafir – KIR (wersja z 23.09.2025)
 
 - [Zasady realizacji usługi podpisu jednorazowego za pomocą mObywatel – Cencert](https://www.cencert.pl/zasady-realizacji-podpisu-jednorazowego-mobywatel/)
 - Regulamin świadczenia usługi wydawania kwalifikowanych podpisów mobilnych – PWPW S.A. (ważny od 10.06.2026), [sigillum.pl](https://sigillum.pl/binaries/content/assets/Pliki/Regulaminy/Regulamin_swiadczenia_uslugi_podpis_zdalny.a.pdf)

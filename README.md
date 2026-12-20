@@ -16,7 +16,7 @@ format PAdES, kryptografię, certyfikaty, znaczniki czasu, dane do długotermino
 ## Najważniejsze wnioski
 
 1. **Wszyscy dostawcy QES wystawiają certyfikat krótkoterminowy tuż przed podpisem** (od 0 s do ok. 2 minut wcześniej) – ważny 15 minut (Cencert), 1 godzinę (SIGILLUM) albo 24 godziny (SimplySign, mSzafir, doPodpisu). [Druga runda testów](docs/pl/second-round.md) (20.12.2026) pokazała, że **każdy dostawca użył nowego klucza**: nikt nie trzyma stałego klucza przypisanego do osoby.
-2. **Poziom PAdES jest różny:** SIGILLUM i SimplySign mają strukturę B-LTA, ale komplet danych do weryfikacji po latach zawiera tylko SIGILLUM (w SimplySign brakuje certyfikatu CA, a osadzona lista CRL pochodzi sprzed wystawienia certyfikatu, więc EU DSS jej nie uznał), Cencert B-LT, mSzafir B-T, a doPodpisu używa starszego formatu `adbe.pkcs7.detached`, poza profilem PAdES baseline.
+2. **Poziom PAdES jest różny:** SIGILLUM i SimplySign mają strukturę B-LTA, ale spośród nich dwóch komplet danych do weryfikacji po latach zawiera tylko SIGILLUM (w SimplySign brakuje certyfikatu CA, a osadzona lista CRL pochodzi sprzed wystawienia certyfikatu, więc EU DSS jej nie uznał), Cencert B-LT, mSzafir B-T, a doPodpisu używa starszego formatu `adbe.pkcs7.detached`, poza profilem PAdES baseline.
 3. **U dostawców QES rozmiar pliku rośnie od +36 kB (doPodpisu) do +186 kB (SIGILLUM).** Przyczyną są osadzone grafiki, nieokrojony font (SIGILLUM) albo pełna lista CRL (SimplySign).
 4. **Podpis zaufany to pieczęć Ministerstwa Cyfryzacji**, a nie podpis osoby. Dane podpisującego (z PESEL i loginem ePUAP) są zapisane tekstem w polu `/Reason` (PAdES) albo w podpisanym elemencie `PodpisZP` (XAdES). We wszystkich trzech formatach podpis nie przechodzi ścisłej weryfikacji RSA w OpenSSL (brak parametru `NULL` w `DigestInfo`), choć skróty się zgadzają.
 5. **Podpis osobisty** w mObywatelu i eDO App używa tego samego klucza z chipu dowodu (ECDSA P-384), bez znacznika czasu. Wersja z mObywatela dodaje atrybut `signing-time`, którego profil PAdES baseline nie dopuszcza, więc formalnie wypada poza ten profil.
@@ -80,7 +80,7 @@ To hobbystyczna analiza oparta na kilkunastu podpisanych plikach i publicznie do
 - **Podpis osobisty (mObywatel i eDO App) z nowszym lub nowo wydanym e-dowodem.** Przeanalizowany certyfikat z chipu wydało pl.ID Authorization CA (MSWiA): ECDSA P-384, ważność ok. 10 lat. W nowszym dowodzie certyfikat może mieć innego wystawcę (np. nowszy certyfikat CA), inną ważność, algorytm albo polityki. Podaj miesiąc i rok wydania dowodu (bez numeru dokumentu).
 - **Inne pomysły:**
   - dokument wielostronicowy – czy dostawcy pozwalają umieścić sygnaturkę poza pierwszą stroną (w teście wybór strony miał tylko mSzafir),
-  - dwa pliki podpisane w jednej sesji u dostawcy z certyfikatem ważnym 24 h – czy użyto tego samego klucza,
+  - kilka plików podpisanych jednym certyfikatem w płatnym trybie (np. doPodpisu: do 5 plików w ciągu 24 h) – czy użyto tego samego klucza,
   - wyniki z innych walidatorów i z kolejnych miesięcy, zwłaszcza po uruchomieniu Europejskiego Portfela Tożsamości Cyfrowej.
 
 ### Jak dzielić się wynikami bez ujawniania danych osobowych

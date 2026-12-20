@@ -15,14 +15,12 @@ Findings from the tests (30 Nov 2026 and the [second round on 20 Dec 2026](secon
 | Visible stamp on the document | image | image | text only | image | image |
 | Stamp position selectable | ✓ (size too) | ✓ | 4 corners only (also per [IZ]) | ✓ (page too) | ✓ |
 | Stamp size selectable | ✓ | ✗ | ✗ | ✗ | ✗ |
-| Extra approval of the signature in the mObywatel app (after using the e-ID) | ? | ? | ✓ [IZ] | ? | ✓ [IZ] |
+| Scanning the provider's QR code (or entering a code) in mObywatel and approving the operation | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Send the file by e-mail | link valid for 60 min | ✗ | ✗ (file is also downloaded to the phone automatically) | ✗ | attachment, only after consenting to marketing information |
 | Free extra | – | – | qualified validation report (WebNotarius) | – | – |
 | Long-term validation data in the file | ✓ (OCSP) | ✓ (OCSP + document timestamp) | partly (CRL predating the certificate + document timestamp) | ✗ | ✗ |
 | File size growth | +95 kB | +186 kB | +134 kB | +143 kB | **+36 kB** |
 | Certificate validity | 15 min | 1 h | 24 h | 24 h | 24 h |
-
-"?" means no data – the article does not mention it and it was not checked in this test.
 
 Notes:
 
@@ -39,7 +37,7 @@ Notes:
 | | Personal signature – mObywatel | Personal signature – eDO App | Trusted signature – podpis.gov.pl |
 |---|---|---|---|
 | Stamp | icon + text | image | "Podpis zaufany" image |
-| Position selectable | ✗ – fixed top-right corner, overlaps the document header (confirmed by the test author that it cannot be changed) | ✓ | top-right corner in the test (overlaps the header); according to gov.pl the position can be changed in the document preview |
+| Position selectable | ✗ – fixed top-right corner, overlaps the document header (confirmed by the test author that it cannot be changed) | ✓ | top-right corner in the test (overlaps the header); the position can be changed in the document preview (per gov.pl and checked by the test author), the size cannot |
 | File limit | PDF up to 10 MB | – | up to 25 MB, up to 5 files |
 | Formats | PAdES | PAdES | PAdES, enveloped XAdES, enveloping XAdES and others |
 | Timestamp | ✗ | ✗ | ✗ |

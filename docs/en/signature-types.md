@@ -24,8 +24,8 @@ and the trusted signature like a PDF transfer confirmation that the bank seals o
 - There are five providers to choose from: Cencert (Enigma), SimplySign (Asseco Data Systems), SIGILLUM (PWPW), mSzafir (KIR) and doPodpisu (EuroCert). At launch there were four; doPodpisu was added later.
 - 5 documents per month can be signed for free, for private matters only. The document must be a PDF of up to 5 MB.
 - Requirements: legal age, an e-ID card with an electronic layer, mDowód (the digital ID) in the app and a phone with NFC.
-- Identity is confirmed by holding the e-ID card against the phone. The provider then issues a short-term qualified certificate (in this test: 15 minutes to 24 hours) and creates the signature in its qualified device (HSM).
-- Signing can be started on a computer at podpis.mobywatel.gov.pl and approved on the phone.
+- Identity is confirmed by holding the e-ID card against the phone (after entering the CAN number from the front of the card; no PIN is needed). The provider then issues a short-term qualified certificate (in this test: 15 minutes to 24 hours) and creates the signature in its qualified device (HSM).
+- Signing can be started on a computer at podpis.mobywatel.gov.pl (login e.g. with the trusted profile, online banking, the e-ID card or the mObywatel app). After choosing a provider, the site redirects to the provider's domain. There you scan a QR code in the mObywatel app (or, when working only on the phone, enter a code from the provider's page), confirm the data passed to the provider, confirm your identity with the e-ID card and approve the operation; depending on the provider the approval comes as a PUSH notification. According to the test author, this approval step was required by all five providers ([mObywatel instructions, in Polish](https://info.mobywatel.gov.pl/pytania-odpowiedzi#podpis-kwalifikowany)).
 
 ## Personal signature
 

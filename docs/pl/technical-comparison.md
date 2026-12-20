@@ -105,7 +105,7 @@ EU DSS 6.5.1 i Adobe Acrobat Reader akceptują ten podpis – patrz [validation-
 Co z tego wynika:
 
 - **Wszystkie pięć certyfikatów QES** deklaruje, że jest kwalifikowany (`QcCompliance`), że klucz leży w kwalifikowanym urządzeniu (`QcSSCD`) i że służy do podpisu (`QcType=esign`).
-- **Certyfikaty krótkoterminowe, wystawiane tuż przed podpisem.** U każdego dostawcy QES certyfikat został wystawiony tuż przed złożeniem podpisu: od 0 s (Cencert – początek ważności i znacznik czasu w tej samej sekundzie) do 56 s (mSzafir) przed znacznikiem czasu, a jego ważność wynosi od 15 minut do 24 godzin. Jest to zgodne z modelem „certyfikat na jedną sesję podpisu”, ale go nie dowodzi: certyfikat ważny 24 h mógłby w zasadzie posłużyć do kilku podpisów. W [drugiej rundzie testów](second-round.md) (20.12.2026) każdy z pięciu dostawców użył innego klucza publicznego niż 30.11, więc żaden nie trzyma stałego klucza przypisanego do osoby; klucz powstaje co najmniej raz na sesję podpisu. Odstęp między wystawieniem certyfikatu a znacznikiem czasu wyniósł wtedy od 1 s (Cencert) do 102 s (mSzafir).
+- **Certyfikaty krótkoterminowe, wystawiane tuż przed podpisem.** U każdego dostawcy QES certyfikat został wystawiony tuż przed złożeniem podpisu: od 0 s (Cencert – początek ważności i znacznik czasu w tej samej sekundzie) do 56 s (mSzafir) przed znacznikiem czasu, a jego ważność wynosi od 15 minut do 24 godzin. Jest to zgodne z modelem „certyfikat na jedną sesję podpisu”, ale go nie dowodzi: certyfikat ważny 24 h mógłby w zasadzie posłużyć do kilku podpisów. W [drugiej rundzie testów](second-round.md) (20.12.2026) każdy z pięciu dostawców użył innego klucza publicznego niż 30.11, więc żaden nie trzyma stałego klucza przypisanego do osoby; razem z regulaminami (certyfikat jednorazowy w darmowym trybie) wskazuje to na nowy klucz przy każdym podpisie. Odstęp między wystawieniem certyfikatu a znacznikiem czasu wyniósł wtedy od 1 s (Cencert) do 102 s (mSzafir).
 - **SIGILLUM** jako jedyny dodaje rozszerzenie `valassured-ST-certs` (ETSI EN 319 412-1), które oznacza certyfikat krótkoterminowy: jest ważny krócej, niż trwa obsługa unieważnienia, więc strona ufająca może zdecydować, że nie sprawdza jego statusu. Mimo to SIGILLUM dołącza odpowiedzi OCSP.
 - **mSzafir** jako jedyny wpisuje limit wartości transakcji (`QcLimitValue`, zakodowany jako 1 × 10⁴ PLN).
 - **Cencert i SIGILLUM** nie wpisują identyfikatora polityki ETSI (`QCP-n-qscd`), tylko własne OID-y polityk.
@@ -150,7 +150,7 @@ mSzafir i doPodpisu nie zapisują danych walidacyjnych – program do PDF musi j
 | SimplySign | brak (tylko tekst) | Arial, okrojony (12,5 kB po kompresji) | tylko w narożniku strony |
 | mSzafir | JPEG 720×312, **88,7 kB** | – | grafika z tekstem jako obraz |
 | doPodpisu | PNG 908×257 (5,9 kB) + maska | Open Sans, okrojony (9,2 kB po kompresji) | najmniejszy przyrost wśród QES |
-| Podpis zaufany | PNG 570×297 (19,2 kB) + maska | Helvetica (nieosadzona) | domyślnie prawy górny róg, nachodzi na nagłówek; według gov.pl miejsce można zmienić w podglądzie |
+| Podpis zaufany | PNG 570×297 (19,2 kB) + maska | Helvetica (nieosadzona) | domyślnie prawy górny róg, nachodzi na nagłówek; miejsce można zmienić w podglądzie (według gov.pl i sprawdzone przez autora testu) |
 | Podpis osobisty (mObywatel) | ikona 96×96 | Roboto, okrojony | stałe miejsce w prawym górnym rogu, nachodzi na nagłówek |
 | Podpis osobisty (eDO App) | PNG 380×380 (14,4 kB) + maska 13,8 kB | – | |
 
