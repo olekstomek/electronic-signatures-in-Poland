@@ -67,6 +67,34 @@ python3 tools/analyze_xades.py test-document/qes_test_document.pdf signed/*.xml 
 The generator uses DejaVu fonts from `/usr/share/fonts/truetype/dejavu/` (package `fonts-dejavu-core`).
 A different ReportLab or font version may produce a file with a different digest – in that case use the file from the repository.
 
+## Feedback and contributions
+
+This is a hobby analysis based on about a dozen signed files and public sources, so it **may contain errors, inaccuracies or outdated information**. Providers change their services: for example, between October and November 2026 Cencert added an image stamp and EuroCert fixed the time zone in its stamp. If something is wrong or has changed, please [open an issue](https://github.com/olekstomek/electronic-signatures-in-Poland/issues) or a pull request. Feedback backed by a source or a tool's output is the most useful.
+
+### Test results we would love to see
+
+- **A signature by a person with Polish characters in their first name or surname** (e.g. Ł, Ż, ś, ó). The test author's data contains none, so it is unknown:
+  - how providers encode them in the certificate (field type, e.g. `UTF8String`, or replacement with plain letters),
+  - whether the name in the visible stamp is rendered correctly and whether the embedded font contains Polish characters (whether the stamp "breaks" fonts),
+  - how validators (EU DSS, Adobe Acrobat Reader) display such data.
+
+  A qualified signature from any of the five providers is useful, as are the personal and trusted signatures.
+- **A personal signature (mObywatel and eDO App) made with a newer or newly issued e-ID card.** The analysed chip certificate was issued by pl.ID Authorization CA (Ministry of the Interior and Administration): ECDSA P-384, valid for about 10 years. On a newer card the certificate may have a different issuer (e.g. a newer CA certificate), validity, algorithm or policies. Please state the month and year the card was issued (not the document number).
+- **Other ideas:**
+  - a multi-page document – whether providers allow the stamp beyond the first page (in the test only mSzafir offered a page choice),
+  - two files signed in one session with a provider whose certificate is valid for 24 h – whether the same key is used,
+  - results from other validators and from later months, especially after the EU Digital Identity Wallet launches.
+
+### How to share results without disclosing personal data
+
+Signed files contain the signer's name and PESEL, and these cannot be removed without invalidating the signature. **Do not attach signed files, validation reports or screenshots with personal data to issues or pull requests.** Instead:
+
+1. sign the reference file [`test-document/qes_test_document.pdf`](test-document/qes_test_document.pdf) so that the results are comparable,
+2. analyse the file with [`tools/analyze_pdf_signatures.py`](tools/analyze_pdf_signatures.py), which masks personal data, and **review the output before publishing it**,
+3. share the JSON output, the SHA-256 of the signed file, the signing date and a description of the steps in the user interface.
+
+For the Polish-characters test, do not share the name itself – it is enough to say which characters occurred, the certificate field type and whether the characters display correctly in the stamp and the validators.
+
 ## Sources
 
 - [Jak darmowe podpisy kwalifikowane wyglądają w 2026 roku – Informatyk Zakładowy](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/) (Polish)
