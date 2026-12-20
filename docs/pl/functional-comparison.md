@@ -4,7 +4,7 @@
 
 Niejasne skróty i pojęcia wyjaśnia [słownik](glossary.md).
 
-Wnioski z testu (30.11.2026), uzupełnione o obserwacje z artykułu
+Wnioski z testów (30.11.2026 i [druga runda 20.12.2026](second-round.md)), uzupełnione o obserwacje z artykułu
 [Informatyka Zakładowego](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
 (testy z 10.10.2026). Elementy pochodzące tylko z artykułu są oznaczone **[IZ]**.
 
@@ -13,9 +13,10 @@ Wnioski z testu (30.11.2026), uzupełnione o obserwacje z artykułu
 | | Cencert | SIGILLUM | SimplySign | mSzafir | doPodpisu |
 |---|---|---|---|---|---|
 | Sygnaturka na dokumencie | grafika | grafika | tylko tekst | grafika | grafika |
-| Wybór miejsca sygnaturki | ✓ (także rozmiar) | ✓ | tylko 4 narożniki (potwierdza [IZ]) | ✓ | ✓ |
+| Wybór miejsca sygnaturki | ✓ (także rozmiar) | ✓ | tylko 4 narożniki (potwierdza [IZ]) | ✓ (także strona) | ✓ |
+| Wybór rozmiaru sygnaturki | ✓ | ✗ | ✗ | ✗ | ✗ |
 | Dodatkowe zatwierdzenie podpisu w aplikacji mObywatel (po użyciu e-dowodu) | ? | ? | ✓ [IZ] | ? | ✓ [IZ] |
-| Wysyłka pliku e-mailem | link ważny 60 min [IZ] | ? | ? | ? | załącznik [IZ] |
+| Wysyłka pliku e-mailem | link ważny 60 min | ✗ | ✗ (plik pobiera się też automatycznie na telefon) | ✗ | załącznik, tylko po zgodzie na informacje marketingowe |
 | Darmowy dodatek | – | – | raport kwalifikowanej walidacji (WebNotarius) | – | – |
 | Dane do walidacji długoterminowej w pliku | ✓ (OCSP) | ✓ (OCSP + znacznik dokumentu) | częściowo (CRL sprzed wystawienia certyfikatu + znacznik dokumentu) | ✗ | ✗ |
 | Przyrost pliku | +95 kB | +186 kB | +134 kB | +143 kB | **+36 kB** |
@@ -25,7 +26,9 @@ Wnioski z testu (30.11.2026), uzupełnione o obserwacje z artykułu
 
 Uwagi:
 
-- **Cencert** pozwala oprócz miejsca wybrać też rozmiar (skalę) sygnaturki (obserwacja autora testu; u pozostałych dostawców tego nie sprawdzano).
+- **Cencert** jako jedyny pozwala oprócz miejsca wybrać też rozmiar (skalę) sygnaturki, a **mSzafir** jako jedyny – stronę, na której się pojawi (obserwacje autora testu z 20.12.2026).
+- **Limit 5 darmowych podpisów liczy się w miesiącu kalendarzowym** – ekran wyboru dostawcy pokazuje „Liczba dokumentów, które możesz bezpłatnie podpisać w tym miesiącu”.
+- **E-maile od dostawców** (nadawca, SPF/DKIM/DMARC, link czy załącznik) opisuje [druga runda](second-round.md#e-maile-od-dostawców).
 - **Raport walidacji SimplySign** potwierdzono w teście: do podpisanego pliku dołączono „Raport kwalifikowanej walidacji dokumentu podpisanego elektronicznie” z wynikiem pozytywnym, a skrót SHA-256 w raporcie zgadza się z podpisanym plikiem.
 - **Cencert** według artykułu (testy z 10.10.2026) nie dodawał żadnej sygnaturki. W teście z 30.11.2026 dodał już sygnaturkę graficzną.
 - **doPodpisu – błąd strefy czasowej (już poprawiony).** 28.10.2026, trzy dni po zmianie czasu z letniego na zimowy, autor testu zgłosił EuroCertowi, że sygnaturka pokazuje godzinę o 1 h późniejszą od rzeczywistej. Na zrzucie ekranu czas podpisu w Adobe to `10:23:07 +01:00`, a sygnaturka pokazywała `11:23` bez strefy – czyli czas letni (UTC+2) zamiast obowiązującego UTC+1. W teście z 30.11.2026 sygnaturka pokazuje `23:16 +01:00`, zgodnie ze znacznikiem czasu, i ma już dopisaną strefę. Tego samego dnia co zgłoszenie EuroCert ogłosił „istotną aktualizację” z przerwą techniczną 28.10.2026 w godz. 22:00–00:00. Czy poprawka trafiła do tej aktualizacji, nie wiadomo.

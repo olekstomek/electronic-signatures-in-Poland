@@ -54,3 +54,10 @@ For all PDF files both validators, and for the XAdES files EU DSS, confirmed tha
 - **A trusted signature without a timestamp can only be verified for a limited time.** Adobe states that the signature "will expire" after 12 Feb 2027, together with the seal certificate, and DSS gives the same date as the maximum validity time.
 - **Adobe did not recognise the SIGILLUM, SimplySign and doPodpisu certificates as trusted**, although DSS with the current trusted lists confirmed them as qualified. The cause was not established, but there is a pattern: Adobe did not trust the three providers whose CA certificates are the newest (Certum QCA G3 R35 from Dec 2024, EuroCert QCA06 from May 2025, CUZ Sigillum QCA2 from Mar 2026), and it did trust signatures issued by older CAs (2017–2023: Cencert, mSzafir, the EuroCert CA used for the trusted signature). This fits the hypothesis of an outdated copy of the trusted lists in Adobe, but it was not verified.
 - **EU DSS is the more reliable tool for assessing a qualified signature** – it uses the current trusted lists and reports the qualification according to eIDAS.
+
+## Validation right after signing and after 20 days (2026-12-20)
+
+In the [second test round](second-round.md) the new signatures were checked within minutes of signing, while the certificates were valid, and the 11-30 files were re-validated in EU DSS:
+
+- **EU DSS:** all results unchanged (TOTAL_PASSED, QESig, same levels), both for the new files and for the 11-30 files after 20 days. KIR's and Certum's OCSP servers still responded for certificates that had expired 19 days earlier.
+- **Adobe:** right after signing mSzafir is a valid qualified signature ("not LTV enabled and will expire after 2026/12/21 14:58"), so the "unknown" status of 12-04 was caused by the expired certificate and the missing LTV data. SIGILLUM, SimplySign and doPodpisu are untrusted even with a valid certificate, which rules out expiry as the cause and strengthens the hypothesis that their CAs are missing from Adobe's trust source.
