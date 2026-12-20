@@ -15,7 +15,7 @@ Findings from the tests (30 Nov 2026 and the [second round on 20 Dec 2026](secon
 | Visible stamp on the document | image | image | text only | image | image |
 | Stamp position selectable | ✓ (size too) | ✓ | 4 corners only (also per [IZ]) | ✓ (page too) | ✓ |
 | Stamp size selectable | ✓ | ✗ | ✗ | ✗ | ✗ |
-| Extra approval of the signature in the mObywatel app (after using the e-ID) | ? | ? | ✓ [IZ] | ? | ✓ [IZ] |
+| Scanning the provider's QR code (or entering a code) in mObywatel and approving the operation | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Send the file by e-mail | link valid for 60 min | ✗ | ✗ (file is also downloaded to the phone automatically) | ✗ | attachment, only after consenting to marketing information |
 | Free extra | – | – | qualified validation report (WebNotarius) | – | – |
 | Long-term validation data in the file | ✓ (OCSP) | ✓ (OCSP + document timestamp) | partly (CRL predating the certificate + document timestamp) | ✗ | ✗ |

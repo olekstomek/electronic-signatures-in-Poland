@@ -32,7 +32,7 @@ The levels in this report are an assessment based on the file structure, not the
 - **The repository tools work offline.** They do not check certificate status in OCSP/CRL or the trust chain to the EU trusted lists (TSL), only integrity and the mathematical correctness of the signature. Full validation was done separately in EU DSS and Adobe – see [validation-results.md](validation-results.md).
 - **Two signatures per QES provider (2026-11-30 and 2026-12-20).** The key is known to change between sessions; within one session the terms provide for one signature per certificate, which was not verified by a test.
 - **Two points in time.** Providers change their services (e.g. Cencert added a stamp between October and November 2026), so the results may become outdated.
-- E-mail delivery was checked in the [second round](second-round.md); other features described only in the Informatyk Zakładowy article (e.g. the extra approval in the mObywatel app) were not verified separately.
+- E-mail delivery was checked in the [second round](second-round.md); the approval in the mObywatel app (QR code or a code to enter, then approving the operation) was confirmed by the test author for all five providers.
 
 For full validation, use the European Commission's demo validator (EU DSS) or Adobe Acrobat Reader.
 

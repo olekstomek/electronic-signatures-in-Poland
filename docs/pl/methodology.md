@@ -32,7 +32,7 @@ Poziomy w raporcie to ocena na podstawie struktury pliku, a nie wynik certyfikow
 - **Analiza narzędziami z repozytorium działa offline.** Nie sprawdza statusu certyfikatów w OCSP/CRL ani łańcucha zaufania do unijnych list zaufania (TSL), tylko integralność i poprawność matematyczną podpisu. Pełną walidację wykonano osobno w EU DSS i Adobe – patrz [validation-results.md](validation-results.md).
 - **Dwa podpisy na dostawcę QES (30.11 i 20.12.2026).** Wiadomo, że klucz zmienia się między sesjami; w jednej sesji regulaminy przewidują jeden podpis na certyfikat, czego nie sprawdzano testem.
 - **Dwa momenty w czasie.** Dostawcy zmieniają swoje usługi (np. Cencert dodał sygnaturkę między październikiem a listopadem 2026), więc wyniki mogą się zdezaktualizować.
-- Wysyłkę e-mailem sprawdzono w [drugiej rundzie](second-round.md); pozostałe funkcje opisane tylko w artykule Informatyka Zakładowego (np. dodatkowe zatwierdzenie w aplikacji mObywatel) nie były osobno weryfikowane.
+- Wysyłkę e-mailem sprawdzono w [drugiej rundzie](second-round.md); zatwierdzanie w aplikacji mObywatel (kod QR lub kod do wpisania, potem zatwierdzenie operacji) autor testu potwierdził u wszystkich pięciu dostawców.
 
 Do pełnej walidacji można użyć demonstracyjnego walidatora Komisji Europejskiej (EU DSS) lub Adobe Acrobat Reader.
 

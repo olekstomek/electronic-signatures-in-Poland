@@ -15,7 +15,7 @@ Wnioski z testów (30.11.2026 i [druga runda 20.12.2026](second-round.md)), uzup
 | Sygnaturka na dokumencie | grafika | grafika | tylko tekst | grafika | grafika |
 | Wybór miejsca sygnaturki | ✓ (także rozmiar) | ✓ | tylko 4 narożniki (potwierdza [IZ]) | ✓ (także strona) | ✓ |
 | Wybór rozmiaru sygnaturki | ✓ | ✗ | ✗ | ✗ | ✗ |
-| Dodatkowe zatwierdzenie podpisu w aplikacji mObywatel (po użyciu e-dowodu) | ? | ? | ✓ [IZ] | ? | ✓ [IZ] |
+| Skan kodu QR (lub wpisanie kodu) ze strony dostawcy w mObywatelu i zatwierdzenie operacji | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Wysyłka pliku e-mailem | link ważny 60 min | ✗ | ✗ (plik pobiera się też automatycznie na telefon) | ✗ | załącznik, tylko po zgodzie na informacje marketingowe |
 | Darmowy dodatek | – | – | raport kwalifikowanej walidacji (WebNotarius) | – | – |
 | Dane do walidacji długoterminowej w pliku | ✓ (OCSP) | ✓ (OCSP + znacznik dokumentu) | częściowo (CRL sprzed wystawienia certyfikatu + znacznik dokumentu) | ✗ | ✗ |
