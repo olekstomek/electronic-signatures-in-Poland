@@ -65,6 +65,34 @@ python3 tools/analyze_xades.py test-document/qes_test_document.pdf signed/*.xml 
 Skrypt generujący wzorzec korzysta z fontów DejaVu z `/usr/share/fonts/truetype/dejavu/` (pakiet `fonts-dejavu-core`).
 Inna wersja ReportLab lub fontów może dać plik o innym skrócie – wtedy użyj gotowego pliku z repozytorium.
 
+## Uwagi i współpraca
+
+To hobbystyczna analiza oparta na kilkunastu podpisanych plikach i publicznie dostępnych źródłach, więc **może zawierać błędy, nieścisłości albo nieaktualne informacje**. Dostawcy zmieniają swoje usługi: na przykład Cencert między październikiem a listopadem 2026 dodał sygnaturkę graficzną, a EuroCert poprawił strefę czasową w sygnaturce. Jeśli coś się nie zgadza albo się zmieniło, [zgłoś issue](https://github.com/olekstomek/electronic-signatures-in-Poland/issues) lub otwórz pull request. Najbardziej przydają się uwagi poparte źródłem albo wynikiem narzędzia.
+
+### Mile widziane wyniki testów
+
+- **Podpis osoby z polskimi znakami w imieniu lub nazwisku** (np. Ł, Ż, ś, ó). Dane autora testów takich znaków nie zawierają, więc nie wiadomo:
+  - jak dostawcy kodują je w certyfikacie (typ pola, np. `UTF8String`, albo zamiana na znaki bez ogonków),
+  - czy imię i nazwisko w sygnaturce wyświetla się poprawnie i czy osadzony font zawiera polskie znaki (czy sygnaturka nie „psuje” fontów),
+  - jak takie dane pokazują walidatory (EU DSS, Adobe Acrobat Reader).
+
+  Przyda się podpis kwalifikowany u dowolnego z pięciu dostawców, a także podpis osobisty i zaufany.
+- **Podpis osobisty (mObywatel i eDO App) z nowszym lub nowo wydanym e-dowodem.** Przeanalizowany certyfikat z chipu wydało pl.ID Authorization CA (MSWiA): ECDSA P-384, ważność ok. 10 lat. W nowszym dowodzie certyfikat może mieć innego wystawcę (np. nowszy certyfikat CA), inną ważność, algorytm albo polityki. Podaj miesiąc i rok wydania dowodu (bez numeru dokumentu).
+- **Inne pomysły:**
+  - dokument wielostronicowy – czy dostawcy pozwalają umieścić sygnaturkę poza pierwszą stroną (w teście wybór strony miał tylko mSzafir),
+  - dwa pliki podpisane w jednej sesji u dostawcy z certyfikatem ważnym 24 h – czy użyto tego samego klucza,
+  - wyniki z innych walidatorów i z kolejnych miesięcy, zwłaszcza po uruchomieniu Europejskiego Portfela Tożsamości Cyfrowej.
+
+### Jak dzielić się wynikami bez ujawniania danych osobowych
+
+Podpisane pliki zawierają imię, nazwisko i PESEL, a tych danych nie da się usunąć bez unieważnienia podpisu. **Nie dodawaj do issue ani PR podpisanych plików, raportów walidacji ani zrzutów ekranu z danymi osobowymi.** Zamiast tego:
+
+1. podpisz wzorzec [`test-document/qes_test_document.pdf`](test-document/qes_test_document.pdf), żeby wyniki były porównywalne,
+2. przeanalizuj plik skryptem [`tools/analyze_pdf_signatures.py`](tools/analyze_pdf_signatures.py), który maskuje dane osobowe, i **przejrzyj wynik przed publikacją**,
+3. dołącz wynik JSON, skrót SHA-256 podpisanego pliku, datę podpisu i opis kroków w interfejsie.
+
+Przy teście polskich znaków nie podawaj samego imienia i nazwiska – wystarczy opis, które znaki wystąpiły, typ pola w certyfikacie i to, czy znaki wyświetlają się poprawnie w sygnaturce i walidatorach.
+
 ## Źródła
 
 - [Jak darmowe podpisy kwalifikowane wyglądają w 2026 roku – Informatyk Zakładowy](https://informatykzakladowy.pl/jak-darmowe-podpisy-kwalifikowane-wygladaja-w-2026-roku/)
