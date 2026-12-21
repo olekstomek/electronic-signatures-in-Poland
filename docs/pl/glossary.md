@@ -167,7 +167,7 @@ Sposób dopisywania zmian na końcu pliku PDF bez naruszania wcześniejszych baj
 Popularny czytnik PDF, który pokazuje status podpisów. Korzysta z własnej kopii list zaufania [EUTL](#eutl--lotl). Nie otwiera plików [XAdES](#xades).
 
 ### EU DSS
-*Digital Signature Service* – otwartoźródłowa biblioteka i walidator podpisów Komisji Europejskiej, zgodny z normami ETSI i [eIDAS](#eidas). Do testu użyto lokalnej aplikacji *standalone*.
+*Digital Signature Service* – otwartoźródłowa biblioteka i walidator podpisów Komisji Europejskiej, zgodny z normami ETSI i [eIDAS](#eidas). Biblioteka: [esig/dss](https://github.com/esig/dss), aplikacje demonstracyjne (webowa i *standalone*): [esig/dss-demonstrations](https://github.com/esig/dss-demonstrations). Do testu użyto lokalnej aplikacji *standalone* w wersji 6.5.1 – patrz [metodologia](methodology.md#walidatory-i-ich-wersje).
 
 ### OpenSSL
 Popularna otwartoźródłowa biblioteka kryptograficzna. Ściśle weryfikuje podpisy RSA i dlatego odrzuca podpis zaufany z niepełnym [DigestInfo](#digestinfo).

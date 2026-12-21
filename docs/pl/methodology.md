@@ -36,12 +36,30 @@ Poziomy w raporcie to ocena na podstawie struktury pliku, a nie wynik certyfikow
 
 Do pełnej walidacji można użyć demonstracyjnego walidatora Komisji Europejskiej (EU DSS) lub Adobe Acrobat Reader.
 
+## Walidatory i ich wersje
+
+EU DSS to dwa osobne repozytoria Komisji Europejskiej (licencja LGPL-2.1):
+
+- [esig/dss](https://github.com/esig/dss) – biblioteka Javy, która tworzy i waliduje podpisy (AdES, listy zaufania, OCSP/CRL). To silnik, z którego korzystają inne aplikacje.
+- [esig/dss-demonstrations](https://github.com/esig/dss-demonstrations) – aplikacje demonstracyjne zbudowane na tej bibliotece: aplikacja webowa (*dss-demo-webapp*, też jako *dss-demo-bundle*) i aplikacja *standalone*. Gotowe paczki są w [wydaniach](https://github.com/esig/dss-demonstrations/releases) tego repozytorium.
+
+Analogia: biblioteka to silnik, a aplikacja demonstracyjna to samochód, w którym ten silnik zamontowano.
+
+Wynik walidacji zależy od wersji DSS, bo nowe wydania zmieniają reguły polityki walidacji i obsługę list zaufania. Dlatego zapisujemy wersję użytą w każdej rundzie:
+
+| Runda | Podpisanie | Walidacja | EU DSS | Adobe Acrobat Reader |
+|---|---|---|---|---|
+| 1 ([wyniki](validation-results.md)) | 30.11.2026 | 4.12.2026 | 6.5.1 (*standalone*) | 26.003.22182 |
+| 2 ([opis](second-round.md)) | 20.12.2026 | 20.12.2026 | 6.5.1 (*standalone*) | nie zapisano |
+
+Obie rundy sprawdzono tą samą wersją EU DSS, więc różnice między nimi nie wynikają ze zmiany walidatora. Wersja 6.5.2 ukazała się 19.12.2026 (według [Maven Central](https://mvnrepository.com/artifact/eu.europa.ec.joinup.sd-dss/sd-dss)), dzień przed drugą rundą, i nie była używana.
+
 ## Jak sprawdzić podpis zaufany w EU DSS i Adobe
 
 Nasza analiza wykazała, że podpis RSA w podpisie zaufanym nie przechodzi ścisłej weryfikacji OpenSSL (brak `NULL` w `DigestInfo`).
 Czy akceptują go walidatory, z których korzystają ludzie i urzędy, można sprawdzić tak:
 
-1. **EU DSS (walidator referencyjny Komisji Europejskiej).** Najbezpieczniej uruchomić go lokalnie: pobrać pakiet demonstracyjny DSS (wersja standalone lub *dss-demo-bundle*) ze strony projektu DSS i otworzyć „Validate a signature”. Wersja online (`ec.europa.eu/digital-building-blocks/DSS/webapp-demo/validation`) też działa, ale wysyła plik na serwery Komisji Europejskiej – podpisany plik zawiera PESEL. W raporcie szczegółowym (*Detailed report*) należy sprawdzić blok *Cryptographic verification* / *Signature intact*: wynik `PASSED` oznacza, że DSS akceptuje taki `DigestInfo`.
+1. **EU DSS (walidator referencyjny Komisji Europejskiej).** Najbezpieczniej uruchomić go lokalnie: pobrać pakiet demonstracyjny DSS (wersja standalone lub *dss-demo-bundle*) z [wydań esig/dss-demonstrations](https://github.com/esig/dss-demonstrations/releases) i otworzyć „Validate a signature”. Wersja online (`ec.europa.eu/digital-building-blocks/DSS/webapp-demo/validation`) też działa, ale wysyła plik na serwery Komisji Europejskiej – podpisany plik zawiera PESEL. W raporcie szczegółowym (*Detailed report*) należy sprawdzić blok *Cryptographic verification* / *Signature intact*: wynik `PASSED` oznacza, że DSS akceptuje taki `DigestInfo`.
 2. **Adobe Acrobat Reader.** Otworzyć PDF, panel „Podpisy”, „Weryfikuj wszystkie”. Komunikat o zmodyfikowanym lub uszkodzonym dokumencie oznaczałby odrzucenie podpisu, a „Dokument nie został zmodyfikowany” – akceptację kryptograficzną. Status tożsamości (zaufany / nieznany) to osobna kwestia: zależy od włączenia list zaufania UE w *Preferencje → Menedżer zaufania*.
 3. Pliki XAdES można sprawdzić w EU DSS tak samo jak PDF; Adobe ich nie obsługuje.
 
