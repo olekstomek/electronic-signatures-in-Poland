@@ -69,7 +69,7 @@ Raport jest plikiem PDF opatrzonym pieczęcią „Certum Seal for QESValidation 
 
 ## 5. Adobe Acrobat Reader zaraz po podpisaniu
 
-Walidacja w ciągu 4 minut od podpisu, Adobe Acrobat Reader z włączonymi listami zaufania UE.
+Walidacja w ciągu 4 minut od podpisu, Adobe Acrobat Reader 26.003.22210 z włączonymi listami zaufania UE.
 
 | | Wynik Adobe 20.12 (certyfikat ważny) | Wynik Adobe 4.12 (certyfikat wygasły) | Łańcuch widoczny w Adobe |
 |---|---|---|---|

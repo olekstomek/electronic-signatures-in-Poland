@@ -167,7 +167,7 @@ An XAdES file with a trusted signature contains the PDF inside; a tool is needed
 A popular PDF reader that shows signature status. It uses its own copy of the [EUTL](#eutl--lotl) trusted lists. It does not open [XAdES](#xades) files.
 
 ### EU DSS
-*Digital Signature Service* – the European Commission's open-source library and signature validator, compliant with ETSI standards and [eIDAS](#eidas). The local *standalone* application was used for the test.
+*Digital Signature Service* – the European Commission's open-source library and signature validator, compliant with ETSI standards and [eIDAS](#eidas). Library: [esig/dss](https://github.com/esig/dss), demo applications (web and *standalone*): [esig/dss-demonstrations](https://github.com/esig/dss-demonstrations). The test used the local *standalone* application, version 6.5.1 – see [methodology](methodology.md#validators-and-their-versions).
 
 ### OpenSSL
 A popular open-source cryptographic library. It verifies RSA signatures strictly and therefore rejects the trusted signature with its incomplete [DigestInfo](#digestinfo).

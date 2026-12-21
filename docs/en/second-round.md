@@ -69,7 +69,7 @@ The report is a PDF sealed with "Certum Seal for QESValidation Report" (Asseco D
 
 ## 5. Adobe Acrobat Reader right after signing
 
-Validation within 4 minutes of signing, Adobe Acrobat Reader with EU trusted lists enabled.
+Validation within 4 minutes of signing, Adobe Acrobat Reader 26.003.22210 with EU trusted lists enabled.
 
 | | Adobe result 12-20 (certificate valid) | Adobe result 12-04 (certificate expired) | Chain shown by Adobe |
 |---|---|---|---|

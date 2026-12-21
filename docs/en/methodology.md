@@ -36,12 +36,30 @@ The levels in this report are an assessment based on the file structure, not the
 
 For full validation, use the European Commission's demo validator (EU DSS) or Adobe Acrobat Reader.
 
+## Validators and their versions
+
+The EU DSS code is in two European Commission GitHub repositories (both LGPL-2.1):
+
+- [esig/dss](https://github.com/esig/dss) – a Java library that creates and validates AdES signatures and handles trusted lists and OCSP/CRL. It is the engine that other applications use.
+- [esig/dss-demonstrations](https://github.com/esig/dss-demonstrations) – demo applications built on that library: the web application (*dss-demo-webapp*; *dss-demo-bundle* is that application packaged with a Tomcat server and a Java runtime) and the *standalone* application. This repository's [release notes](https://github.com/esig/dss-demonstrations/releases) link to the ready-made *dss-demo-bundle* package, while the *standalone* application (used in the test) is downloaded from the [European Commission page](https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/signature-standalone).
+
+Analogy: the library is the engine, and the demo application is the car the engine is built into.
+
+The validation result can depend on the DSS version, because new releases change the validation policy rules and the handling of trusted lists. It also depends on the state of the trusted lists and OCSP/CRL responses on the validation day. That is why we record the version used in each round:
+
+| Round | Signing | Validation | EU DSS | Adobe Acrobat Reader |
+|---|---|---|---|---|
+| 1 ([results](validation-results.md)) | 2026-11-30 | 2026-12-04; re-validated in EU DSS 2026-12-20 | 6.5.1 (*standalone*) | 26.003.22182 |
+| 2 ([description](second-round.md)) | 2026-12-20 | 2026-12-20 | 6.5.1 (*standalone*) | 26.003.22210 |
+
+Both rounds were checked with the same EU DSS version, so differences in the EU DSS results do not come from a change of program version (the trusted lists were, however, downloaded afresh before each validation). Adobe Acrobat Reader updated itself between the rounds. DSS 6.5.2 was released on 2026-12-18 ([release in esig/dss-demonstrations](https://github.com/esig/dss-demonstrations/releases)), two days before the second round, and was not used.
+
 ## How to check the trusted signature in EU DSS and Adobe
 
 Our analysis showed that the RSA signature in the trusted signature fails strict OpenSSL verification (no `NULL` in `DigestInfo`).
 Whether the validators used by people and authorities accept it can be checked as follows:
 
-1. **EU DSS (the European Commission's reference validator).** The safest option is to run it locally: download the DSS demonstration package (standalone version or *dss-demo-bundle*) from the DSS project page and open "Validate a signature". The online version (`ec.europa.eu/digital-building-blocks/DSS/webapp-demo/validation`) also works, but it sends the file to European Commission servers – and the signed file contains the PESEL. In the *Detailed report*, check the *Cryptographic verification* / *Signature intact* block: `PASSED` means DSS accepts this `DigestInfo`.
+1. **EU DSS (the European Commission's reference validator).** The safest option is to run it locally: download the *standalone* application from the [European Commission page](https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/signature-standalone) or the *dss-demo-bundle* package (linked in the [esig/dss-demonstrations release notes](https://github.com/esig/dss-demonstrations/releases)) and open "Validate a signature". The online version (`ec.europa.eu/digital-building-blocks/DSS/webapp-demo/validation`) also works, but it sends the file to European Commission servers – and the signed file contains the PESEL. In the *Detailed report*, check the *Cryptographic verification* / *Signature intact* block: `PASSED` means DSS accepts this `DigestInfo`.
 2. **Adobe Acrobat Reader.** Open the PDF, the "Signatures" panel, "Validate all". A message about a modified or corrupted document would mean the signature is rejected; "Document has not been modified" means it is accepted cryptographically. The identity status (trusted / unknown) is a separate matter: it depends on enabling the EU trusted lists in *Preferences → Trust Manager*.
 3. XAdES files can be checked in EU DSS the same way as PDFs; Adobe does not support them.
 
