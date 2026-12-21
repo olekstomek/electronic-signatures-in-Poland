@@ -50,7 +50,7 @@ The validation result depends on the DSS version, because new releases change th
 | Round | Signing | Validation | EU DSS | Adobe Acrobat Reader |
 |---|---|---|---|---|
 | 1 ([results](validation-results.md)) | 2026-11-30 | 2026-12-04 | 6.5.1 (*standalone*) | 26.003.22182 |
-| 2 ([description](second-round.md)) | 2026-12-20 | 2026-12-20 | 6.5.1 (*standalone*) | not recorded |
+| 2 ([description](second-round.md)) | 2026-12-20 | 2026-12-20 | 6.5.1 (*standalone*) | 26.003.22210 |
 
 Both rounds were checked with the same EU DSS version, so differences between them do not come from a change of validator. Version 6.5.2 was released on 2026-12-19 (according to [Maven Central](https://mvnrepository.com/artifact/eu.europa.ec.joinup.sd-dss/sd-dss)), one day before the second round, and was not used.
 

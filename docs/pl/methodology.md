@@ -50,7 +50,7 @@ Wynik walidacji zależy od wersji DSS, bo nowe wydania zmieniają reguły polity
 | Runda | Podpisanie | Walidacja | EU DSS | Adobe Acrobat Reader |
 |---|---|---|---|---|
 | 1 ([wyniki](validation-results.md)) | 30.11.2026 | 4.12.2026 | 6.5.1 (*standalone*) | 26.003.22182 |
-| 2 ([opis](second-round.md)) | 20.12.2026 | 20.12.2026 | 6.5.1 (*standalone*) | nie zapisano |
+| 2 ([opis](second-round.md)) | 20.12.2026 | 20.12.2026 | 6.5.1 (*standalone*) | 26.003.22210 |
 
 Obie rundy sprawdzono tą samą wersją EU DSS, więc różnice między nimi nie wynikają ze zmiany walidatora. Wersja 6.5.2 ukazała się 19.12.2026 (według [Maven Central](https://mvnrepository.com/artifact/eu.europa.ec.joinup.sd-dss/sd-dss)), dzień przed drugą rundą, i nie była używana.
 
