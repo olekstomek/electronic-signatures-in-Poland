@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Analiza podpisów XAdES (np. podpisu zaufanego z podpis.gov.pl).
-XAdES signature analysis (e.g. the trusted signature from podpis.gov.pl).
+"""XAdES signature analysis (e.g. the Polish trusted signature from podpis.gov.pl).
 
-Użycie / usage:
-    python3 analyze_xades.py ORYGINAL.pdf PODPIS1.xml [PODPIS2.xml ...] > result.json
+Usage:
+    python3 analyze_xades.py ORIGINAL.pdf SIGNATURE1.xml [SIGNATURE2.xml ...] > result.json
 
-Sprawdza offline: skróty referencji, wartość podpisu RSA (ściśle oraz samą zgodność skrótu),
-zgodność osadzonego pliku z oryginałem i strukturę właściwości XAdES.
-Dane osobowe (elementy z danymi podpisującego, numery seryjne, czas podpisu osoby) NIE są wypisywane.
+Checks offline: reference digests, the RSA signature value (strictly, and the digest match alone),
+whether the embedded file matches the original, and the structure of the XAdES properties.
+Personal data (elements with the signer's data, serial numbers, the person's signing time) is NOT printed.
+Output keys are in Polish.
 
-Wymagania / requirements: pip install lxml asn1crypto cryptography
-Obsługiwane: podpisy RSA z SHA-256, referencje: URI="" + XPath Filter 2.0 (subtract Signature),
-transformacja base64 oraz exc-c14n.
+Requirements: pip install lxml asn1crypto cryptography
+Supported: RSA signatures with SHA-256; references: URI="" + XPath Filter 2.0 (subtract Signature),
+base64 transform and exc-c14n.
 """
 import sys
 import json
@@ -69,12 +69,12 @@ def analyze(path, original_sha):
         ok = base64.b64encode(hashlib.sha256(data).digest()).decode() == ref.findtext("ds:DigestValue", namespaces=NS)
         out["referencje"].append({"uri": ref.get("URI")[:40], "typ": ref.get("Type"), "transformacje": transforms,
                                   "skrot": algo, "skrot_zgodny": ok})
-    # osadzony dokument
+    # embedded document
     for el in root.iter():
         if local(el.tag) == "DaneZalacznika" or (local(el.tag) == "Object" and el.text and len(el.text.strip()) > 100):
             data = b64(el.text)
             out["osadzony_plik"] = {"bajty": len(data), "zgodny_z_oryginalem": hashlib.sha256(data).hexdigest() == original_sha}
-    # certyfikat
+    # certificate
     der = b64(sig.findtext(".//ds:X509Certificate", namespaces=NS))
     cert = x509.Certificate.load(der)
     personal = "serial_number" in cert.subject.native
@@ -86,7 +86,7 @@ def analyze(path, original_sha):
                     str(cert["tbs_certificate"]["validity"]["not_after"].native.date())],
         "klucz": f"{cert.public_key.algorithm}-{cert.public_key.bit_size}",
     }
-    # wartość podpisu
+    # signature value
     signed_info = etree.tostring(sig.find("ds:SignedInfo", NS), method="c14n", exclusive=True)
     value = b64(sig.findtext("ds:SignatureValue", namespaces=NS))
     key = cx.load_der_x509_certificate(der).public_key()
@@ -99,7 +99,7 @@ def analyze(path, original_sha):
         out["podpis"] = {"weryfikacja_scisla": False,
                          "skrot_signedinfo_zgodny": em[-32:] == hashlib.sha256(signed_info).digest(),
                          "digestinfo_prefiks": em[-51:-32].lstrip(b"\xff").lstrip(b"\x00").hex()}
-    # właściwości XAdES (tylko nazwy elementów, bez wartości)
+    # XAdES properties (element names only, no values)
     sp = sig.find(".//x:SignedSignatureProperties", NS)
     out["wlasciwosci_podpisane"] = [local(e.tag) for e in sp] if sp is not None else []
     dop = sig.find(".//x:SignedDataObjectProperties", NS)

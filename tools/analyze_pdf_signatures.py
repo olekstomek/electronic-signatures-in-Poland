@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
-"""Analiza techniczna podpisów w plikach PDF (PAdES / PKCS#7).
-Technical analysis of signatures in PDF files (PAdES / PKCS#7).
+"""Technical analysis of signatures in PDF files (PAdES / PKCS#7).
 
-Użycie / usage:
-    python3 analyze_pdf_signatures.py ORYGINAL.pdf PODPISANY1.pdf [PODPISANY2.pdf ...] > result.json
+Usage:
+    python3 analyze_pdf_signatures.py ORIGINAL.pdf SIGNED1.pdf [SIGNED2.pdf ...] > result.json
 
-EN: Works offline (no OCSP/CRL lookups). The signer's personal data (name, PESEL,
-certificate serial number, personal key fingerprint, /Reason) is masked in the output.
+The script sends NOTHING over the network (no online OCSP/CRL lookups).
+The signer's personal data (given name, surname, PESEL, certificate serial number,
+personal key fingerprint, /Reason field) is masked in the output.
 Output keys are in Polish.
 
-Skrypt NIE wysyła niczego do sieci (nie sprawdza OCSP/CRL online).
-Dane osobowe podpisującego (imię, nazwisko, PESEL, numer seryjny certyfikatu,
-odcisk klucza osobistego, pole /Reason) są maskowane w wyniku.
-
-Wymagania: pip install pyhanko pikepdf asn1crypto
+Requirements: pip install pyhanko pikepdf asn1crypto
 """
 import sys
 import json
@@ -56,13 +52,13 @@ def name_dict(name, hide=False):
 
 
 def is_personal(cert):
-    """Certyfikat osoby fizycznej: ma imię/nazwisko albo numer seryjny podmiotu bez identyfikatora organizacji."""
+    """Natural person's certificate: has a given name/surname, or a subject serial number without an organization identifier."""
     subj = cert.subject.native
     return ("given_name" in subj or "surname" in subj
             or ("serial_number" in subj and "organization_identifier" not in subj))
 
 
-# --- minimalny parser DER (do QCStatements) ---
+# --- minimal DER parser (for QCStatements) ---
 def _tlv(b, i=0):
     tag, length, j = b[i], b[i + 1], i + 2
     if length & 0x80:
@@ -201,7 +197,7 @@ def dss_info(root):
 
 
 def integrity(path):
-    """Sprawdzenie kryptograficzne offline (bez łańcucha zaufania)."""
+    """Offline cryptographic check (without the chain of trust)."""
     try:
         from pyhanko.pdf_utils.reader import PdfFileReader
         from pyhanko.sign.validation import validate_pdf_signature, validate_pdf_timestamp
